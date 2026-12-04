@@ -346,7 +346,7 @@ function cards(id){
 
 /* ---------- Gesperrte Stufen (A2–C1): verschlüsselt, Freischaltung per persönlichem Lizenzschlüssel ---------- */
 /* Hier den Payhip-Kauflink und die Adresse des Freischalt-Dienstes (Cloudflare Worker) eintragen. */
-DE.PRO = { buy: "", api: "", file: "werkzeuge/de_pro.bin", key: "de-code" };
+DE.PRO = { buy: "https://payhip.com/b/5K0f8", api: "https://oratio-zugang.oratiokoevi.workers.dev", file: "werkzeuge/de_pro.bin", key: "de-code" };
 var proBusy = false, proBin = null;
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }
 function proB2U(b){ var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
