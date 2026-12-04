@@ -37,7 +37,7 @@ DE.gc = function(s, a, e){ return { k: "gap", s: s, a: [].concat(a), e: e, c: 1 
 DE.gn = function(s, a, e){ return { k: "gap", n: 1, s: s, a: [].concat(a), e: e }; };
 DE.krass = function(items){ return { t: "krass", r: items }; };
 DE.tief = function(title, items){ return { t: "tief", x: title, r: items }; };
-DE.add = function(l){ DE.lessons.push(l); };
+DE.add = function(l){ var i = -1; DE.lessons.forEach(function(x, k){ if (x.id === l.id && x.locked) i = k; }); if (i > -1) DE.lessons[i] = l; else DE.lessons.push(l); };
 
 var LV = DE.LV = [
   ["A1", ["Anfänger", "Débutant"], ["Aussprache, sich vorstellen, Alltag, einfache Sätze und die wichtigsten Verben.", "Prononciation, se présenter, quotidien, phrases simples et verbes essentiels."], "#2f9e44"],
@@ -252,7 +252,7 @@ function pct(k){ var ls = lessonsOf(k); if (!ls.length) return 0; return Math.ro
 function home(){
   var tot = DE.lessons.filter(function(l){ return !isRef(l.lv); }).length, dn = DE.lessons.filter(function(l){ return !isRef(l.lv) && prog[l.id] && prog[l.id].done; }).length;
   root.innerHTML = crumb([[L("Französischkurs", "Cours de français")]]) +
-    '<section class="dhero"><div class="dh-t"><h1>' + L("Französischkurs von A1 bis C1", "Cours de français de A1 à C1") + '</h1><p>' + L("Ein kostenloser Kurs zum Lernen und Nachschlagen für Deutschsprachige: Erklärungen auf Deutsch, Tabellen, französische Beispiele zum Anhören und Übungen mit Sofort-Korrektur. Der Kurs führt von den ersten Wörtern bis zu feinen Stilfragen.", "Un cours gratuit pour germanophones : explications en allemand, tableaux, exemples français à écouter et exercices corrigés tout de suite.") + '</p><div class="dh-s"><span>' + dn + ' / ' + tot + ' ' + L("Lektionen geschafft", "leçons terminées") + '</span></div></div><div class="dh-f" aria-hidden="true"><svg viewBox="0 0 150 100" width="150" height="100"><g transform="rotate(-6 40 40)"><rect x="6" y="14" width="22" height="48" fill="#0055a4"/><rect x="28" y="14" width="22" height="48" fill="#fff"/><rect x="50" y="14" width="22" height="48" fill="#ef4135"/></g><g transform="rotate(5 110 50)"><rect x="76" y="30" width="68" height="16" fill="#111"/><rect x="76" y="46" width="68" height="16" fill="#dd0000"/><rect x="76" y="62" width="68" height="16" fill="#ffce00"/></g><text x="8" y="94" font-family="Georgia,serif" font-weight="800" font-size="26" fill="#fff">é è ç ô</text></svg></div></section>' +
+    '<section class="dhero"><div class="dh-t"><h1>' + L("Französischkurs von A1 bis C1", "Cours de français de A1 à C1") + '</h1><p>' + L("Ein Kurs zum Lernen und Nachschlagen für Deutschsprachige (A1 und Nachschlage-Bereich kostenlos, A2 bis C1 mit Zugang): Erklärungen auf Deutsch, Tabellen, französische Beispiele zum Anhören und Übungen mit Sofort-Korrektur. Der Kurs führt von den ersten Wörtern bis zu feinen Stilfragen.", "Un cours pour germanophones (A1 et référence gratuits, A2 à C1 avec accès) : explications en allemand, tableaux, exemples français à écouter et exercices corrigés tout de suite.") + '</p><div class="dh-s"><span>' + dn + ' / ' + tot + ' ' + L("Lektionen geschafft", "leçons terminées") + '</span></div></div><div class="dh-f" aria-hidden="true"><svg viewBox="0 0 150 100" width="150" height="100"><g transform="rotate(-6 40 40)"><rect x="6" y="14" width="22" height="48" fill="#0055a4"/><rect x="28" y="14" width="22" height="48" fill="#fff"/><rect x="50" y="14" width="22" height="48" fill="#ef4135"/></g><g transform="rotate(5 110 50)"><rect x="76" y="30" width="68" height="16" fill="#111"/><rect x="76" y="46" width="68" height="16" fill="#dd0000"/><rect x="76" y="62" width="68" height="16" fill="#ffce00"/></g><text x="8" y="94" font-family="Georgia,serif" font-weight="800" font-size="26" fill="#fff">é è ç ô</text></svg></div></section>' +
     '<div class="card srch"><input id="dS" class="in" type="search" placeholder="' + L("Suchen: z. B. passé composé, Artikel, être, Konjunktiv …", "Chercher : p. ex. passé composé, article, être, subjonctif …") + '" aria-label="' + L("Suchen", "Chercher") + '"><div id="dSR"></div></div>' +
     '<div class="lvgrid">' + LV.map(function(v){ var ls = lessonsOf(v[0]), p = pct(v[0]); return '<a class="lvcard" href="#/' + v[0] + '" style="--lc:' + v[3] + '">' + badge(v[0]) + '<div><h2>' + esc(v[1][I]) + '</h2><p>' + esc(v[2][I]) + '</p><div class="pb"><i style="width:' + p + '%"></i></div><small>' + (ls.length ? ls.length + ' ' + L(isRef(v[0]) ? "Seiten" : "Lektionen", isRef(v[0]) ? "pages" : "leçons") + (!isRef(v[0]) ? ' · ' + p + ' %' : "") : L("Kommt bald", "Bientôt")) + '</small></div></a>'; }).join("") + '</div>' +
     '<div class="card"><h2 style="margin-top:0">' + L("So lernst du am besten", "Comment bien apprendre") + '</h2><ul class="ul"><li>' + L("**Jeden Tag etwas** ist besser als einmal pro Woche viel: 15 bis 20 Minuten reichen.", "**Un peu chaque jour** vaut mieux que beaucoup une fois par semaine : 15 à 20 minutes suffisent.") + '</li><li>' + L("**Laut sprechen**: Drück auf 🔊, hör den Satz und sprich ihn nach. Französisch wird anders geschrieben, als es klingt – das Ohr muss mitlernen.", "**Parler à voix haute** : appuie sur 🔊, écoute la phrase et répète-la.") + '</li><li>' + L("**Nomen immer mit Artikel lernen** – „la table“, nicht nur „table“. Das Geschlecht lässt sich meist nicht erraten.", "**Toujours apprendre les noms avec leur article** – « la table », pas seulement « table ».") + '</li><li>' + L("**Fehler sind normal.** Die Übungen zeigen dir sofort die richtige Lösung und den Grund. Bei Lückentexten werden fehlende Akzente nicht als Fehler gewertet.", "**Les erreurs sont normales.** Les exercices te montrent aussitôt la bonne réponse et la raison.") + '</li><li>' + L("Der Fortschritt wird nur in diesem Browser gespeichert – nichts wird hochgeladen.", "La progression est enregistrée uniquement dans ce navigateur – rien n'est envoyé.") + '</li></ul>' +
@@ -280,12 +280,13 @@ function level(k){
   var ls = lessonsOf(k);
   root.innerHTML = crumb([[L("Französischkurs", "Cours de français"), "#/"], [k + " – " + v[1][I]]]) +
     '<section class="lvhead" style="--lc:' + v[3] + '">' + badge(k) + '<div><h1>' + (isRef(k) ? "" : k + " – ") + esc(v[1][I]) + '</h1><p>' + esc(v[2][I]) + '</p></div></section>' +
-    (ls.length ? '<ol class="llist">' + ls.map(function(l, i){ var d = prog[l.id] || {}; return '<li><a class="lrow' + (d.done ? " done" : "") + '" href="#/l/' + l.id + '"><span class="ln">' + (isRef(k) ? "•" : i + 1) + '</span><span class="lt"><b>' + esc(l.t[I]) + '</b><small>' + esc(P(l.s || "")) + '</small></span><span class="ls">' + (d.done ? "✓" + (d.best != null ? " " + d.best + " %" : "") : "") + '</span></a></li>'; }).join("") + '</ol>' : '<div class="card"><p>' + L("Dieser Bereich wird gerade gebaut und kommt bald.", "Cette section est en cours de construction et arrive bientôt.") + '</p></div>') +
+    (ls.length ? '<ol class="llist">' + ls.map(function(l, i){ var d = prog[l.id] || {}; return '<li><a class="lrow' + (d.done ? " done" : "") + '" href="#/l/' + l.id + '"><span class="ln">' + (isRef(k) ? "•" : i + 1) + '</span><span class="lt"><b>' + esc(l.t[I]) + '</b><small>' + esc(P(l.s || "")) + '</small></span><span class="ls">' + (l.locked ? "🔒" : d.done ? "✓" + (d.best != null ? " " + d.best + " %" : "") : "") + '</span></a></li>'; }).join("") + '</ol>' : '<div class="card"><p>' + L("Dieser Bereich wird gerade gebaut und kommt bald.", "Cette section est en cours de construction et arrive bientôt.") + '</p></div>') +
     '<p><a class="btn sm" href="#/">← ' + L("Zur Übersicht", "Retour à l'accueil") + '</a></p>';
 }
 
 function lesson(id){
   var l = byId(id); if (!l) return home();
+  if (l.locked) return lockPage(l);
   curL = l;
   var v = lvInfo(l.lv), ls = lessonsOf(l.lv), ix = ls.indexOf(l), d = prog[l.id] || {}, total = countItems(l), correct = 0, answered = 0, voc = vocOf(l);
   root.innerHTML = crumb([[L("Französischkurs", "Cours de français"), "#/"], [isRef(l.lv) ? v[1][I] : l.lv + " – " + v[1][I], "#/" + l.lv], [l.t[I]]]) +
@@ -345,6 +346,73 @@ function cards(id){
   draw();
 }
 
+DE.PRO = { buy: "", api: "https://oratio-zugang.oratiokoevi.workers.dev", file: "werkzeuge/fr_pro.bin", key: "fr-code" };
+var proBusy = false, proBin = null;
+function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }
+function proB2U(b){ var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+function proLoad(){
+  if (!proBin) proBin = fetch(DE.PRO.file + "?v=3").then(function(r){ if (!r.ok) throw new Error("fetch"); return r.arrayBuffer(); }).then(function(b){ return new Uint8Array(b); });
+  return proBin;
+}
+/* Besitzer-Code (nur lokal, nie weitergeben): öffnet den Hauptschlüssel aus der Datei. */
+function proLocal(code, u){
+  var n = u[0], salt = u.slice(1, 17), p = 17, wraps = [];
+  for (var q = 0; q < n; q++) { wraps.push({ iv: u.slice(p, p + 12), ct: u.slice(p + 12, p + 60) }); p += 60; }
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(proNorm(code)), "PBKDF2", false, ["deriveKey"]).then(function(km){
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 200000, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  }).then(function(k){
+    var tryWrap = function(i){ if (i >= wraps.length) throw new Error("bad"); return crypto.subtle.decrypt({ name: "AES-GCM", iv: wraps[i].iv }, k, wraps[i].ct).catch(function(){ return tryWrap(i + 1); }); };
+    return tryWrap(0);
+  });
+}
+/* Käufer: Lizenzschlüssel wird beim Freischalt-Dienst geprüft, der gibt den Hauptschlüssel heraus. */
+function proRemote(lic){
+  if (!DE.PRO.api) return Promise.reject(new Error("bad"));
+  var dev = "", tok = ""; try { dev = localStorage.getItem("de-dev") || ""; if (!dev) { dev = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function(x){ return ("0" + x.toString(16)).slice(-2); }).join(""); localStorage.setItem("de-dev", dev); } tok = localStorage.getItem("de-tok") || ""; } catch(e){}
+  return fetch(DE.PRO.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: lic, dev: dev, tok: tok, course: "fr" }) }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      if (r.status === 403 || r.status === 400) throw new Error(d && d.error === "limit" ? "limit" : "bad");
+      if (!r.ok || !d.mk) throw new Error("fetch");
+      try { if (d.tok) localStorage.setItem("de-tok", d.tok); } catch(e){}
+      return proB2U(d.mk);
+    });
+  });
+}
+function proOpen(code){
+  if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined") return Promise.reject(new Error("nosupport"));
+  var remote = false;
+  return proLoad().then(function(u){
+    return proLocal(code, u).then(function(raw){ return { u: u, raw: raw }; }, function(){
+      return proRemote(String(code).trim()).then(function(raw){ remote = true; return { u: u, raw: raw }; });
+    });
+  }).then(function(o){
+    var n = o.u[0], p = 17 + n * 60, iv = o.u.slice(p, p + 12), ct = o.u.slice(p + 12);
+    return crypto.subtle.importKey("raw", o.raw, "AES-GCM", false, ["decrypt"]).then(function(mk){ return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, mk, ct); }).catch(function(){ throw new Error("fetch"); });
+  }).then(function(plain){
+    var ds = new DecompressionStream("gzip"), w = ds.writable.getWriter(); w.write(new Uint8Array(plain)); w.close();
+    return new Response(ds.readable).text();
+  }).then(function(src){ (0, eval)(src); try { localStorage.setItem(DE.PRO.key, remote ? String(code).trim() : proNorm(code)); } catch(e){} });
+}
+function lockPage(l){
+  var v = lvInfo(l.lv);
+  root.innerHTML = crumb([[L("Französischkurs", "Cours de français"), "#/"], [l.lv + " – " + v[1][I], "#/" + l.lv], [l.t[I]]]) +
+    '<section class="lvhead bk" style="--lc:' + v[3] + '"><div class="kap">' + L("Kapitel", "Chapitre") + ' · ' + l.lv + ' – ' + v[1][I] + '</div><h1>' + esc(l.t[I]) + '</h1><p>' + esc(P(l.s || "")) + '</p><div class="orn">🔒</div></section>' +
+    '<article class="card les"><h3>' + L("Diese Stufe ist freischaltbar", "Ce niveau est à débloquer") + '</h3><p>' + L("A1 und der Nachschlage-Bereich sind kostenlos. Die Stufen A2 bis C1 schaltest du mit deinem persönlichen Lizenzschlüssel frei. Den Schlüssel bekommst du nach dem Kauf per E-Mail.", "A1 et la partie référence sont gratuits. Les niveaux A2 à C1 se débloquent avec ta clé de licence personnelle. Tu reçois la clé par e-mail après l'achat.") + '</p>' +
+    '<div class="row" style="margin:12px 0"><input class="in" id="dCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + L("Lizenzschlüssel", "Clé de licence") + '" aria-label="' + L("Lizenzschlüssel", "Clé de licence") + '" style="max-width:360px"><button class="btn go" id="dUn">' + L("Freischalten", "Débloquer") + '</button></div>' +
+    '<p id="dUe" class="muted" aria-live="polite"></p>' +
+    (DE.PRO.buy ? '<p><a class="btn" href="' + esc(DE.PRO.buy) + '" target="_blank" rel="noopener">' + L("Zugang kaufen", "Acheter l'accès") + '</a></p>' : '<p class="muted">' + L("Der Kauf des Zugangs folgt in Kürze.", "L'achat de l'accès arrive bientôt.") + '</p>') +
+    '</article>';
+  var inp = $("#dCode"), btn = $("#dUn"), msg = $("#dUe");
+  function go(){
+    if (proBusy || !proNorm(inp.value)) return; proBusy = true; btn.disabled = true; msg.textContent = L("Prüfe …", "Vérification …");
+    proOpen(inp.value).then(function(){ proBusy = false; route(); }, function(e){
+      proBusy = false; btn.disabled = false;
+      msg.textContent = e && e.message === "limit" ? L("Dieser Schlüssel wurde auf zu vielen Geräten benutzt. Bitte melde dich beim Anbieter.", "Cette clé a été utilisée sur trop d'appareils. Contacte le vendeur.") : e && e.message === "bad" ? L("Dieser Schlüssel stimmt nicht oder ist gesperrt. Bitte prüfe die Eingabe.", "Cette clé n'est pas correcte ou est bloquée. Vérifie la saisie.") : e && e.message === "nosupport" ? L("Dieser Browser kann die Freischaltung nicht ausführen. Bitte nutze einen aktuellen Browser.", "Ce navigateur ne peut pas effectuer le déblocage. Utilise un navigateur récent.") : L("Die Inhalte konnten nicht geladen werden. Bitte versuche es später noch einmal.", "Le contenu n'a pas pu être chargé. Réessaie plus tard.");
+    });
+  }
+  btn.onclick = go; inp.onkeydown = function(e){ if (e.key === "Enter") go(); };
+}
+
 function route(){
   if (synth) try { synth.cancel(); } catch(e){}
   window.scrollTo(0, 0);
@@ -359,5 +427,7 @@ DE.start = function(){
   root.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".say"); if (b) say(b.getAttribute("data-s")); var t = e.target.closest && e.target.closest("#sayT"); if (t) { SAYON = !SAYON; try { localStorage.setItem("fz_say", SAYON ? "1" : "0"); } catch(x){} var y = window.pageYOffset; route(); window.scrollTo(0, y); } });
   window.addEventListener("hashchange", route);
   route();
+  var sc = null; try { sc = localStorage.getItem(DE.PRO.key); } catch(e){}
+  if (sc && DE.lessons.some(function(x){ return x.locked; })) proOpen(sc).then(function(){ route(); }, function(){ try { localStorage.removeItem(DE.PRO.key); } catch(e){} });
 };
 })();

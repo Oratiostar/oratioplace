@@ -369,7 +369,7 @@ function proLocal(code, u){
 function proRemote(lic){
   if (!DE.PRO.api) return Promise.reject(new Error("bad"));
   var dev = "", tok = ""; try { dev = localStorage.getItem("de-dev") || ""; if (!dev) { dev = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function(x){ return ("0" + x.toString(16)).slice(-2); }).join(""); localStorage.setItem("de-dev", dev); } tok = localStorage.getItem("de-tok") || ""; } catch(e){}
-  return fetch(DE.PRO.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: lic, dev: dev, tok: tok }) }).then(function(r){
+  return fetch(DE.PRO.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: lic, dev: dev, tok: tok, course: "de" }) }).then(function(r){
     return r.json().catch(function(){ return {}; }).then(function(d){
       if (r.status === 403 || r.status === 400) throw new Error(d && d.error === "limit" ? "limit" : "bad");
       if (!r.ok || !d.mk) throw new Error("fetch");
