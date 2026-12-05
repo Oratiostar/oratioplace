@@ -74,11 +74,11 @@ var curL = null;
 /* ---------- Buch: Bildtafel zur Geschichte ---------- */
 var CAST = {
   "Oratio": { skin: "#8a5a3c", hair: "#1c1410", hs: "short", shirt: "#2f5fd0" },
-  "Lena": { skin: "#f2cfae", hair: "#7a4a2a", hs: "long", shirt: "#d9455f" },
+  "Lina": { skin: "#f2cfae", hair: "#7a4a2a", hs: "long", shirt: "#d9455f" },
   "Hugo": { skin: "#efc9a6", hair: "#2a1d16", hs: "short", shirt: "#3a9a5b" },
   "Odile": { skin: "#ecc9ab", hair: "#d8d8dc", hs: "bob", shirt: "#8a3b6a", glasses: 1 },
-  "Karim": { skin: "#c58f64", hair: "#15110e", hs: "short", shirt: "#f2b705" },
-  "Garnier": { skin: "#efcfb0", hair: "#8d8d92", hs: "short", shirt: "#33363d", tie: 1 }
+  "Samir": { skin: "#c58f64", hair: "#15110e", hs: "short", shirt: "#f2b705" },
+  "Delorme": { skin: "#efcfb0", hair: "#8d8d92", hs: "short", shirt: "#33363d", tie: 1 }
 };
 var GEN = [{ skin: "#f0c8a0", hair: "#5a3a22", hs: "short", shirt: "#6d4fc2" }, { skin: "#e6b98f", hair: "#2a1d16", hs: "long", shirt: "#2c9aa8" }, { skin: "#f2cfae", hair: "#b5532a", hs: "bob", shirt: "#e0762d" }];
 function bust(x, c, name){
@@ -128,16 +128,16 @@ function scene(title, paras){
     return "";
   }
   var k = pick(String(title).toLowerCase()) || pick(all) || "";
-  var found = [], names = ["Oratio", "Lena", "Hugo", "Odile", "Karim", "Garnier"];
+  var found = [], names = ["Oratio", "Lina", "Hugo", "Odile", "Samir", "Delorme"];
   names.forEach(function(n){ if (t.indexOf(n.toLowerCase()) > -1 && found.length < 3) found.push(n); });
   if (!found.length) found = ["Oratio"];
   var xs = found.length === 1 ? [200] : found.length === 2 ? [130, 270] : [90, 200, 310];
-  var svg = '<svg viewBox="0 0 400 300" role="img" aria-label="' + esc(plain(title)) + '" preserveAspectRatio="xMidYMid slice">' + backdrop(k) + found.map(function(n, i){ return bust(xs[i], CAST[n], n === "Odile" ? "Mamie Odile" : n === "Garnier" ? "M. Garnier" : n); }).join("") + '</svg>';
+  var svg = '<svg viewBox="0 0 400 300" role="img" aria-label="' + esc(plain(title)) + '" preserveAspectRatio="xMidYMid slice">' + backdrop(k) + found.map(function(n, i){ return bust(xs[i], CAST[n], n === "Odile" ? "Mamie Odile" : n === "Delorme" ? "M. Delorme" : n); }).join("") + '</svg>';
   return svg;
 }
 function storyHtml(b){
   var n = DE.lessons.filter(function(l){ return !isRef(l.lv) && (l.b || []).some(function(x){ return x.t === "story"; }); }).indexOf(curL) + 1;
-  var fl = n ? '<div class="sf">' + L("Oratio in Lyon", "Oratio à Lyon") + ' · ' + L("Folge", "Épisode") + ' ' + n + '</div>' : "";
+  var fl = n ? '<div class="sf">' + L("Oratio in Paris", "Oratio à Paris") + ' · ' + L("Folge", "Épisode") + ' ' + n + '</div>' : "";
   return '<figure class="story"><div class="stx">' + fl + (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + b.r.map(function(r){ return '<p><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + '</p>'; }).join("") + (b.z ? '<p class="tz">' + fmt(b.z) + '</p>' : "") + '</div><div class="pic">' + scene(b.x || "", b.r) + '</div></figure>';
 }
 
@@ -346,15 +346,19 @@ function cards(id){
   draw();
 }
 
-DE.PRO = { buy: "", api: "https://oratio-zugang.oratiokoevi.workers.dev", file: "werkzeuge/fr_pro.bin", key: "fr-code" };
-var proBusy = false, proBin = null;
+/* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
+/* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
+   Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "1", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1"],
+  shop: { a2: { url: "", price: "" }, b1: { url: "", price: "" }, b2: { url: "", price: "" }, c1: { url: "", price: "" }, alle: { url: "", price: "" } } };
+var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }
 function proB2U(b){ var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
-function proLoad(){
-  if (!proBin) proBin = fetch(DE.PRO.file + "?v=3").then(function(r){ if (!r.ok) throw new Error("fetch"); return r.arrayBuffer(); }).then(function(b){ return new Uint8Array(b); });
-  return proBin;
+function proLoad(lv){
+  if (!proBins[lv]) proBins[lv] = fetch(DE.PRO.base + lv + ".bin?v=" + DE.PRO.ver).then(function(r){ if (!r.ok) throw new Error("fetch"); return r.arrayBuffer(); }).then(function(b){ return new Uint8Array(b); });
+  return proBins[lv];
 }
-/* Besitzer-Code (nur lokal, nie weitergeben): öffnet den Hauptschlüssel aus der Datei. */
+/* Besitzer-Code (nur lokal, nie weitergeben): öffnet den Stufen-Schlüssel direkt aus der Datei. */
 function proLocal(code, u){
   var n = u[0], salt = u.slice(1, 17), p = 17, wraps = [];
   for (var q = 0; q < n; q++) { wraps.push({ iv: u.slice(p, p + 12), ct: u.slice(p + 12, p + 60) }); p += 60; }
@@ -365,33 +369,56 @@ function proLocal(code, u){
     return tryWrap(0);
   });
 }
-/* Käufer: Lizenzschlüssel wird beim Freischalt-Dienst geprüft, der gibt den Hauptschlüssel heraus. */
-function proRemote(lic){
-  if (!DE.PRO.api) return Promise.reject(new Error("bad"));
-  var dev = "", tok = ""; try { dev = localStorage.getItem("de-dev") || ""; if (!dev) { dev = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function(x){ return ("0" + x.toString(16)).slice(-2); }).join(""); localStorage.setItem("de-dev", dev); } tok = localStorage.getItem("de-tok") || ""; } catch(e){}
-  return fetch(DE.PRO.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: lic, dev: dev, tok: tok, course: "fr" }) }).then(function(r){
+/* Käufer: Lizenzschlüssel wird beim Freischalt-Dienst geprüft; der gibt die Schlüssel der gekauften Stufen heraus. */
+function proRemote(lic, lv){
+  var dev = "", tok = ""; try { dev = localStorage.getItem("fr-dev") || ""; if (!dev) { dev = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function(x){ return ("0" + x.toString(16)).slice(-2); }).join(""); localStorage.setItem("fr-dev", dev); } tok = localStorage.getItem("fr-tok") || ""; } catch(e){}
+  return fetch(DE.PRO.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: lic, dev: dev, tok: tok, course: DE.PRO.course, level: lv }) }).then(function(r){
     return r.json().catch(function(){ return {}; }).then(function(d){
       if (r.status === 403 || r.status === 400) throw new Error(d && d.error === "limit" ? "limit" : "bad");
-      if (!r.ok || !d.mk) throw new Error("fetch");
-      try { if (d.tok) localStorage.setItem("de-tok", d.tok); } catch(e){}
-      return proB2U(d.mk);
+      if (!r.ok || !d.mks) throw new Error("fetch");
+      try { if (d.tok) localStorage.setItem("fr-tok", d.tok); } catch(e){}
+      return d.mks;
     });
   });
 }
-function proOpen(code){
-  if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined") return Promise.reject(new Error("nosupport"));
-  var remote = false;
-  return proLoad().then(function(u){
-    return proLocal(code, u).then(function(raw){ return { u: u, raw: raw }; }, function(){
-      return proRemote(String(code).trim()).then(function(raw){ remote = true; return { u: u, raw: raw }; });
-    });
-  }).then(function(o){
-    var n = o.u[0], p = 17 + n * 60, iv = o.u.slice(p, p + 12), ct = o.u.slice(p + 12);
-    return crypto.subtle.importKey("raw", o.raw, "AES-GCM", false, ["decrypt"]).then(function(mk){ return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, mk, ct); }).catch(function(){ throw new Error("fetch"); });
-  }).then(function(plain){
+function proRun(u, raw){
+  var n = u[0], p = 17 + n * 60, iv = u.slice(p, p + 12), ct = u.slice(p + 12);
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]).then(function(mk){ return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, mk, ct); }).catch(function(){ throw new Error("fetch"); }).then(function(plain){
     var ds = new DecompressionStream("gzip"), w = ds.writable.getWriter(); w.write(new Uint8Array(plain)); w.close();
     return new Response(ds.readable).text();
-  }).then(function(src){ (0, eval)(src); try { localStorage.setItem(DE.PRO.key, remote ? String(code).trim() : proNorm(code)); } catch(e){} });
+  }).then(function(src){ (0, eval)(src); });
+}
+/* Liste der gespeicherten Codes: { "CODE": ["a2","b1"] } – nur diese Stufen werden beim Start wieder geöffnet. */
+function proSaved(){ try { var r = localStorage.getItem(DE.PRO.key); if (!r) return {}; if (r.charAt(0) === "{") return JSON.parse(r); var o = {}; o[r] = DE.PRO.levels.slice(); return o; } catch(e){ return {}; } }
+function proSave(code, lvs){ try { var o = proSaved(), c = String(code).trim(); o[c] = (o[c] || []).concat(lvs).filter(function(x, i, a){ return a.indexOf(x) === i; }); localStorage.setItem(DE.PRO.key, JSON.stringify(o)); } catch(e){} }
+function proOpen(code, lv){
+  if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined") return Promise.reject(new Error("nosupport"));
+  var mks = null;
+  function remote(){ return mks ? Promise.resolve(mks) : proRemote(String(code).trim(), lv).then(function(m){ mks = m; return m; }); }
+  function open(l){
+    if (proDone[l]) return Promise.resolve();
+    return proLoad(l).then(function(u){
+      return proLocal(code, u).then(function(r){ return r; }, function(){ return remote().then(function(m){ if (!m[l]) throw new Error("bad"); return proB2U(m[l]); }); }).then(function(raw){ return proRun(u, raw); }).then(function(){ proDone[l] = 1; });
+    });
+  }
+  return open(lv).then(function(){
+    var got = [lv], rest = (mks ? Object.keys(mks) : DE.PRO.levels).filter(function(x){ return x !== lv && DE.PRO.levels.indexOf(x) > -1; });
+    return rest.reduce(function(p, l){ return p.then(function(){ return open(l).then(function(){ got.push(l); }, function(){}); }); }, Promise.resolve()).then(function(){ proSave(code, got); });
+  });
+}
+function proStart(){
+  var o = proSaved(), codes = Object.keys(o), ok = 0, bad = 0;
+  if (!codes.length) return;
+  codes.reduce(function(p, c){ return p.then(function(){
+    return o[c].filter(function(l){ return !proDone[l]; }).reduce(function(q, l){ return q.then(function(){ return proOpen(c, l).then(function(){ ok++; }, function(e){ if (e && e.message === "bad") bad++; }); }); }, Promise.resolve());
+  }); }, Promise.resolve()).then(function(){ if (!ok && bad && DE.lessons.some(function(x){ return x.locked; })) { try { localStorage.removeItem(DE.PRO.key); } catch(e){} } route(); });
+}
+function shopHtml(lv){
+  var sh = DE.PRO.shop || {}, one = sh[lv.toLowerCase()] || {}, all = sh.alle || {};
+  function b(o, label, go){ return o.url ? '<a class="btn' + (go ? " go" : "") + '" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + label + (o.price ? " · " + esc(o.price) : "") + '</a>' : ""; }
+  var a = b(one, L("Nur " + lv + " kaufen", "Acheter seulement " + lv), false), c = b(all, L("Alle Stufen A2–C1 kaufen", "Acheter tous les niveaux A2–C1"), true);
+  if (!a && !c) return '<p class="muted">' + L("Der Kauf des Zugangs folgt in Kürze.", "L'achat de l'accès arrive bientôt.") + '</p>';
+  return '<div class="row" style="gap:10px;flex-wrap:wrap;margin:8px 0">' + a + c + '</div>' + (c ? '<p class="muted">' + L("Das Gesamtpaket schaltet A2, B1, B2 und C1 frei.", "Le pack complet débloque A2, B1, B2 et C1.") + '</p>' : "");
 }
 function lockPage(l){
   var v = lvInfo(l.lv);
@@ -400,12 +427,12 @@ function lockPage(l){
     '<article class="card les"><h3>' + L("Diese Stufe ist freischaltbar", "Ce niveau est à débloquer") + '</h3><p>' + L("A1 und der Nachschlage-Bereich sind kostenlos. Die Stufen A2 bis C1 schaltest du mit deinem persönlichen Lizenzschlüssel frei. Den Schlüssel bekommst du nach dem Kauf per E-Mail.", "A1 et la partie référence sont gratuits. Les niveaux A2 à C1 se débloquent avec ta clé de licence personnelle. Tu reçois la clé par e-mail après l'achat.") + '</p>' +
     '<div class="row" style="margin:12px 0"><input class="in" id="dCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + L("Lizenzschlüssel", "Clé de licence") + '" aria-label="' + L("Lizenzschlüssel", "Clé de licence") + '" style="max-width:360px"><button class="btn go" id="dUn">' + L("Freischalten", "Débloquer") + '</button></div>' +
     '<p id="dUe" class="muted" aria-live="polite"></p>' +
-    (DE.PRO.buy ? '<p><a class="btn" href="' + esc(DE.PRO.buy) + '" target="_blank" rel="noopener">' + L("Zugang kaufen", "Acheter l'accès") + '</a></p>' : '<p class="muted">' + L("Der Kauf des Zugangs folgt in Kürze.", "L'achat de l'accès arrive bientôt.") + '</p>') +
+    shopHtml(l.lv) +
     '</article>';
   var inp = $("#dCode"), btn = $("#dUn"), msg = $("#dUe");
   function go(){
     if (proBusy || !proNorm(inp.value)) return; proBusy = true; btn.disabled = true; msg.textContent = L("Prüfe …", "Vérification …");
-    proOpen(inp.value).then(function(){ proBusy = false; route(); }, function(e){
+    proOpen(inp.value, l.lv.toLowerCase()).then(function(){ proBusy = false; route(); }, function(e){
       proBusy = false; btn.disabled = false;
       msg.textContent = e && e.message === "limit" ? L("Dieser Schlüssel wurde auf zu vielen Geräten benutzt. Bitte melde dich beim Anbieter.", "Cette clé a été utilisée sur trop d'appareils. Contacte le vendeur.") : e && e.message === "bad" ? L("Dieser Schlüssel stimmt nicht oder ist gesperrt. Bitte prüfe die Eingabe.", "Cette clé n'est pas correcte ou est bloquée. Vérifie la saisie.") : e && e.message === "nosupport" ? L("Dieser Browser kann die Freischaltung nicht ausführen. Bitte nutze einen aktuellen Browser.", "Ce navigateur ne peut pas effectuer le déblocage. Utilise un navigateur récent.") : L("Die Inhalte konnten nicht geladen werden. Bitte versuche es später noch einmal.", "Le contenu n'a pas pu être chargé. Réessaie plus tard.");
     });
@@ -427,7 +454,6 @@ DE.start = function(){
   root.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".say"); if (b) say(b.getAttribute("data-s")); var t = e.target.closest && e.target.closest("#sayT"); if (t) { SAYON = !SAYON; try { localStorage.setItem("fz_say", SAYON ? "1" : "0"); } catch(x){} var y = window.pageYOffset; route(); window.scrollTo(0, y); } });
   window.addEventListener("hashchange", route);
   route();
-  var sc = null; try { sc = localStorage.getItem(DE.PRO.key); } catch(e){}
-  if (sc && DE.lessons.some(function(x){ return x.locked; })) proOpen(sc).then(function(){ route(); }, function(){ try { localStorage.removeItem(DE.PRO.key); } catch(e){} });
+  proStart();
 };
 })();
