@@ -350,7 +350,7 @@ function cards(id){
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
 DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "1", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1"],
-  shop: { a2: { url: "", price: "" }, b1: { url: "", price: "" }, b2: { url: "", price: "" }, c1: { url: "", price: "" }, alle: { url: "", price: "" } } };
+  shop: { a2: { url: "https://payhip.com/b/T8qjt", price: "9,99 €" }, b1: { url: "https://payhip.com/b/smPrZ", price: "9,99 €" }, b2: { url: "https://payhip.com/b/w3n1m", price: "9,99 €" }, c1: { url: "https://payhip.com/b/p1wNg", price: "9,99 €" }, alle: { url: "https://payhip.com/b/Jaw4F", price: "29,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }
 function proB2U(b){ var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
