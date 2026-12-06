@@ -9,7 +9,7 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 function P(x){ return Array.isArray(x) ? x[I] : x; }
-function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/\n/g, "<br>"); }
+function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/\n/g, "<br>"); }
 function plain(s){ return String(P(s) == null ? "" : P(s)).replace(/\*\*|\{\{|\}\}/g, ""); }
 function norm(s){ return String(s).toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/[.,;:!?„“"'’]/g, "").replace(/\s+/g, " ").trim(); }
 function fold(s){ return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss"); }
@@ -66,6 +66,7 @@ function say(txt){
   if (!synth) return;
   try { synth.cancel(); var u = new SpeechSynthesisUtterance(plain(txt)); u.lang = "de-DE"; if (voice) u.voice = voice; u.rate = .88; synth.speak(u); } catch(e){}
 }
+var HLON = true; try { HLON = localStorage.getItem("de_hl") !== "0"; } catch(e){} document.documentElement.classList.toggle("nohl", !HLON);
 var SAYON = false; try { SAYON = localStorage.getItem("de_say") === "1"; } catch(e){}
 function sayBtn(txt){ return (synth && SAYON) ? ' <button type="button" class="say" data-s="' + esc(plain(txt)) + '" aria-label="' + L("Vorlesen", "Écouter") + '">🔊</button>' : ""; }
 
@@ -243,7 +244,7 @@ function countItems(l){ return (l.x || []).reduce(function(a, g){ return a + g.i
 
 /* ---------- Ansichten ---------- */
 var root, cur = null;
-function crumb(parts){ return '<div class="crumb"><span><a href="index.html">Oratio Place</a> › ' + parts.map(function(p){ return p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : esc(p[0]); }).join(" › ") + '</span>' + (synth ? '<button type="button" class="sayt' + (SAYON ? " on" : "") + '" id="sayT" aria-pressed="' + SAYON + '">🔊 ' + L("Aussprache", "Prononciation") + ': ' + (SAYON ? L("an", "oui") : L("aus", "non")) + '</button>' : "") + '</div>'; }
+function crumb(parts){ return '<div class="crumb"><span><a href="index.html">Oratio Place</a> › ' + parts.map(function(p){ return p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : esc(p[0]); }).join(" › ") + '</span>' + '<span class="ctl"><button type="button" class="sayt' + (HLON ? " on" : "") + '" id="hlT" aria-pressed="' + HLON + '">🖍 ' + L("Markierungen", "Surlignage") + ': ' + (HLON ? L("an", "oui") : L("aus", "non")) + '</button>' + (synth ? '<button type="button" class="sayt' + (SAYON ? " on" : "") + '" id="sayT" aria-pressed="' + SAYON + '">🔊 ' + L("Aussprache", "Prononciation") + ': ' + (SAYON ? L("an", "oui") : L("aus", "non")) + '</button>' : "") + '</span></div>'; }
 function badge(k){ var v = lvInfo(k); return '<span class="lvb" style="--lc:' + v[3] + '">' + (k === "R" ? "📚" : k === "G" ? "📘" : k) + '</span>'; }
 function pct(k){ var ls = lessonsOf(k); if (!ls.length) return 0; return Math.round(100 * ls.filter(function(l){ return prog[l.id] && prog[l.id].done; }).length / ls.length); }
 
@@ -449,7 +450,7 @@ function route(){
 }
 DE.start = function(){
   root = $("#de");
-  root.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".say"); if (b) say(b.getAttribute("data-s")); var t = e.target.closest && e.target.closest("#sayT"); if (t) { SAYON = !SAYON; try { localStorage.setItem("de_say", SAYON ? "1" : "0"); } catch(x){} var y = window.pageYOffset; route(); window.scrollTo(0, y); } });
+  root.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".say"); if (b) say(b.getAttribute("data-s")); var h = e.target.closest && e.target.closest("#hlT"); if (h) { HLON = !HLON; try { localStorage.setItem("de_hl", HLON ? "1" : "0"); } catch(x){} document.documentElement.classList.toggle("nohl", !HLON); h.classList.toggle("on", HLON); h.setAttribute("aria-pressed", HLON); h.textContent = "🖍 " + L("Markierungen", "Surlignage") + ": " + (HLON ? L("an", "oui") : L("aus", "non")); } var t = e.target.closest && e.target.closest("#sayT"); if (t) { SAYON = !SAYON; try { localStorage.setItem("de_say", SAYON ? "1" : "0"); } catch(x){} var y = window.pageYOffset; route(); window.scrollTo(0, y); } });
   window.addEventListener("hashchange", route);
   route();
   proStart();
