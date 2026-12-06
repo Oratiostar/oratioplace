@@ -56,7 +56,7 @@ body{background:linear-gradient(180deg,#fff3d6,#ffe3f0 40%,#e3ecff)!important;ba
 .llist{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
 .lrow{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none}
 @media (hover:hover){.lrow:hover{border-color:var(--acc)}}.lrow.done{border-color:#2f9e44;background:color-mix(in srgb,#2f9e44 8%,var(--card))}
-.lrow .ln{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--accrgb),.15);font-weight:800}
+.lrow .ln{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;padding:0 0 2px;box-sizing:border-box;text-align:center;background:rgba(var(--accrgb),.15);font-weight:800;font-variant-numeric:lining-nums tabular-nums}
 .lrow .lt{flex:1;min-width:0;display:flex;flex-direction:column}.lrow small{color:var(--muted)}.lrow .ls{font-weight:800;color:#2f9e44;white-space:nowrap}
 .les{line-height:1.6}.les h3{margin:22px 0 6px;color:var(--acclink)}.les h4,.xgp h4{margin:16px 0 6px}
 .les>*:first-child{margin-top:0}
@@ -77,7 +77,11 @@ body{background:linear-gradient(180deg,#fff3d6,#ffe3f0 40%,#e3ecff)!important;ba
 .dt td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top}
 .dt tr:nth-child(even) td{background:rgba(var(--accrgb),.04)}
 .dt.voc td.de{font-weight:600;white-space:nowrap}.dt td.nt{color:var(--muted);font-size:14px}
-mark{background:color-mix(in srgb,var(--acc2) 55%,transparent);color:inherit;padding:0 3px;border-radius:4px;font-weight:700}
+mark{background:color-mix(in srgb,var(--acc2) 55%,transparent);color:inherit;padding:0 3px;border-radius:4px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.nohl mark,.nohl .story b{background:none;padding:0}.nohl mark{font-weight:inherit}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.les,.krass,.card{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:560px){.les table.dt{display:block;max-width:100%;overflow-x:auto}}
 .cap{font-size:14px;color:var(--muted);margin:-4px 0 10px}
 .exl{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
 .exl li{padding:8px 12px;border-radius:12px;background:rgba(var(--accrgb),.07);border-left:4px solid var(--acc)}
@@ -137,7 +141,7 @@ article.les h4{font-weight:400;font-style:italic;font-size:1.2em;color:var(--ac)
 .story p{margin:0 0 14px!important;line-height:1.8!important;text-align:left;hyphens:auto}
 .story .de{font-size:1em!important}
 .story p:first-of-type .de::first-letter{float:left;font-size:3.3em;line-height:.8;padding:6px 9px 0 0;color:var(--ac)}
-.story b{font-weight:400;background:linear-gradient(transparent 60%,rgba(242,183,5,.45) 0);padding:0 1px}
+.story b{font-weight:400;background:rgba(242,183,5,.4);padding:0 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .story .tr{margin-top:5px;font-size:.84em;font-style:italic;opacity:.72;border-left:2px solid var(--rule);padding-left:10px}
 .story .tz{font-style:italic;color:var(--ac);border-top:1px solid var(--rule);padding-top:10px;margin-top:6px!important}
 .story .pic{border:6px solid #fff;border-radius:4px;box-shadow:0 6px 18px rgba(40,25,10,.28);transform:rotate(1.2deg);overflow:hidden;background:#fff;position:sticky;top:76px}
@@ -165,7 +169,7 @@ button.gi.gs{min-width:3.6em;text-align:center;cursor:pointer;-webkit-appearance
 <body>
 <main id="de"></main>
 <script src="werkzeuge/wz.js?v=52"></script>
-<script src="werkzeuge/de_engine.js?v=81"></script>
+<script src="werkzeuge/de_engine.js?v=82"></script>
 <script src="werkzeuge/sprech.js?v=53"></script>
 <script src="werkzeuge/de_a1.js?v=73"></script>
 <script src="werkzeuge/de_a1b.js?v=73"></script>
