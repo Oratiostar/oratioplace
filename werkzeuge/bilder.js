@@ -214,5 +214,136 @@ function mail(L){
   s += R(14, 170, 332, 28, C.r, { fo: .15, r: 6 }) + T(24, 183, L.gruss, { a: "start", s: 12, w: 700 }) + T(24, 195, L.name, { a: "start", s: 11, w: 600 });
   return svg(360, 208, s, "E-Mail");
 }
+/* ===== Überarbeitete, detailliertere Zeichnungen ===== */
+var DEFS = '<defs>' +
+ '<radialGradient id="ogBall" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9b9b"/><stop offset=".55" stop-color="#e03131"/><stop offset="1" stop-color="#9c1c1c"/></radialGradient>' +
+ '<linearGradient id="ogWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b877"/><stop offset="1" stop-color="#b5762f"/></linearGradient>' +
+ '<linearGradient id="ogBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a4"/><stop offset="1" stop-color="#d9a055"/></linearGradient>' +
+ '<linearGradient id="ogSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbdcbc"/><stop offset="1" stop-color="#e8b186"/></linearGradient>' +
+ '<linearGradient id="ogShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea3f2"/><stop offset="1" stop-color="#2f6fd0"/></linearGradient>' +
+ '<linearGradient id="ogPants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55648a"/><stop offset="1" stop-color="#2f3b5c"/></linearGradient>' +
+ '<radialGradient id="ogShine" cx="35%" cy="28%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+ '<linearGradient id="ogWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8bec7"/><stop offset="1" stop-color="#8f97a3"/></linearGradient>' +
+ '</defs><style>.obs rect[stroke]:not([stroke="none"]){filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.14))}</style>';
+function svg(w, h, inner, label){ return '<svg class="obs" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label || "") + '" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif">' + DEFS + inner + '</svg>'; }
+function ball(x, y, r, sh){ r = r || 9; return (sh === false ? "" : '<ellipse cx="' + x + '" cy="' + (y + r + 1) + '" rx="' + (r * .9) + '" ry="' + (r * .28) + '" fill="rgba(0,0,0,.18)"/>') + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#ogBall)"/><circle cx="' + (x - r * .35) + '" cy="' + (y - r * .4) + '" r="' + (r * .25) + '" fill="#fff" opacity=".65"/>'; }
+function boxD(x, y, w, h){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="url(#ogBox)" stroke="#a8742f" stroke-width="2"/><rect x="' + (x + w / 2 - 4) + '" y="' + y + '" width="8" height="' + h + '" fill="#fff" opacity=".35"/><line x1="' + x + '" y1="' + (y + 5) + '" x2="' + (x + w) + '" y2="' + (y + 5) + '" stroke="#a8742f" stroke-width="1" opacity=".5"/>'; }
+function tableD(x, y, w, legH){ legH = legH || 34; return '<rect x="' + (x + 5) + '" y="' + (y + 6) + '" width="6" height="' + legH + '" rx="2" fill="#9a6226"/><rect x="' + (x + w - 11) + '" y="' + (y + 6) + '" width="6" height="' + legH + '" rx="2" fill="#9a6226"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="9" rx="3" fill="url(#ogWood)" stroke="#8a5620" stroke-width="1.8"/><line x1="' + (x + 6) + '" y1="' + (y + 3) + '" x2="' + (x + w - 6) + '" y2="' + (y + 3) + '" stroke="#fff" stroke-width="1" opacity=".4"/>'; }
+
+function prep2(L){
+  function cell(i, draw){ var cx = 8 + (i % 3) * 118, cy = 8 + Math.floor(i / 3) * 100; return '<g transform="translate(' + cx + ' ' + cy + ')">' + R(0, 0, 112, 94, "color-mix(in srgb,currentColor 4%,transparent)", { st: "rgba(128,128,128,.32)", sw: 1.5, r: 12 }) + '<line x1="8" y1="72" x2="104" y2="72" stroke="rgba(128,128,128,.35)" stroke-width="1.5"/>' + draw + T(56, 88, L[i], { s: 13, w: 800, f: C.b }) + '</g>'; }
+  var g = [];
+  g[0] = '<rect x="32" y="34" width="48" height="38" rx="3" fill="#b98a4e" stroke="#a8742f" stroke-width="2"/>' + ball(56, 44, 9, false) + '<rect x="32" y="50" width="48" height="22" rx="3" fill="url(#ogBox)" stroke="#a8742f" stroke-width="2"/>';
+  g[1] = tableD(28, 48, 56, 18).replace(/<\/g>$/, "") + ball(56, 38, 9, false) + '<ellipse cx="56" cy="48" rx="8" ry="2" fill="rgba(0,0,0,.2)"/>';
+  g[2] = tableD(24, 14, 64, 52) + ball(56, 62, 9);
+  g[3] = boxD(12, 42, 40, 30) + ball(82, 62, 9);
+  g[4] = boxD(48, 32, 42, 40) + ball(34, 62, 9);
+  g[5] = ball(70, 54, 9, false) + boxD(36, 36, 42, 36);
+  g[6] = boxD(30, 54, 52, 18) + '<line x1="56" y1="34" x2="56" y2="50" stroke="rgba(128,128,128,.7)" stroke-width="1.6" stroke-dasharray="3 3"/>' + ball(56, 22, 9, false);
+  g[7] = boxD(10, 42, 32, 30) + boxD(70, 42, 32, 30) + ball(56, 62, 9);
+  g[8] = '<rect x="84" y="8" width="20" height="64" rx="2" fill="url(#ogWall)"/><line x1="84" y1="22" x2="104" y2="22" stroke="#fff" stroke-width="1" opacity=".4"/><line x1="84" y1="38" x2="104" y2="38" stroke="#fff" stroke-width="1" opacity=".4"/><line x1="84" y1="54" x2="104" y2="54" stroke="#fff" stroke-width="1" opacity=".4"/><circle cx="84" cy="30" r="2.5" fill="#555"/><line x1="84" y1="30" x2="68" y2="42" stroke="#555" stroke-width="1.5"/>' + ball(64, 46, 9, false);
+  var s = ""; for (var i = 0; i < 9; i++) s += cell(i, g[i]);
+  return svg(360, 308, s, "Präpositionen");
+}
+function wohin2(L){
+  var s = R(4, 4, 172, 188, "color-mix(in srgb,currentColor 4%,transparent)", { st: "rgba(128,128,128,.32)", sw: 1.5, r: 14 }) + R(184, 4, 172, 188, "color-mix(in srgb,currentColor 4%,transparent)", { st: "rgba(128,128,128,.32)", sw: 1.5, r: 14 });
+  s += '<line x1="14" y1="136" x2="166" y2="136" stroke="rgba(128,128,128,.35)" stroke-width="1.5"/><line x1="194" y1="136" x2="346" y2="136" stroke="rgba(128,128,128,.35)" stroke-width="1.5"/>';
+  s += tableD(26, 96, 80, 40) + ball(66, 86, 11, false) + '<ellipse cx="66" cy="96" rx="9" ry="2.4" fill="rgba(0,0,0,.2)"/>' + T(122, 30, L.wo, { s: 20, w: 800, f: C.b, a: "middle" }).replace('x="122"', 'x="90"') + T(90, 50, L.dat, { s: 13, w: 700, f: C.k }) + T(90, 158, L.ex1, { s: 12, w: 700 }) + T(90, 178, "⏸", { s: 14 });
+  s += tableD(206, 96, 80, 40) + ball(218, 52, 11, false) + '<path d="M228 60 Q248 62 252 84" fill="none" stroke="' + C.r + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/><path d="M252 84 l-7 -7 m7 7 l7 -7" fill="none" stroke="' + C.r + '" stroke-width="3" stroke-linecap="round" opacity="0"/>' + arrow(246, 74, 254, 88, C.r) + T(270, 30, L.wohin, { s: 20, w: 800, f: C.g }) + T(270, 50, L.akk, { s: 13, w: 700, f: C.k }) + T(270, 158, L.ex2, { s: 12, w: 700 }) + T(270, 178, "➜", { s: 14 });
+  return svg(360, 198, s, "wo? wohin?");
+}
+function body2(L){
+  var sk = 'fill="url(#ogSkin)" stroke="#c98d62" stroke-width="1.5"';
+  var s = '';
+  // Arme
+  s += '<g stroke-linecap="round" fill="none"><line x1="146" y1="96" x2="130" y2="150" stroke="#2f6fd0" stroke-width="19"/><line x1="214" y1="96" x2="230" y2="150" stroke="#2f6fd0" stroke-width="19"/>' +
+       '<line x1="130" y1="150" x2="122" y2="196" stroke="#f0c29c" stroke-width="14"/><line x1="230" y1="150" x2="238" y2="196" stroke="#f0c29c" stroke-width="14"/></g>';
+  s += '<ellipse cx="120" cy="206" rx="8" ry="11" ' + sk + '/><ellipse cx="240" cy="206" rx="8" ry="11" ' + sk + '/>';
+  // Beine
+  s += '<g stroke-linecap="round" fill="none"><line x1="166" y1="192" x2="164" y2="232" stroke="#3a4668" stroke-width="26"/><line x1="194" y1="192" x2="196" y2="232" stroke="#3a4668" stroke-width="26"/>' +
+       '<line x1="164" y1="232" x2="164" y2="262" stroke="#f0c29c" stroke-width="17"/><line x1="196" y1="232" x2="196" y2="262" stroke="#f0c29c" stroke-width="17"/></g>';
+  s += '<path d="M150 266 Q150 258 164 258 Q178 258 178 266 L180 274 L146 274 Z" fill="#3a3f4d"/><path d="M182 266 Q182 258 196 258 Q210 258 210 266 L214 274 L180 274 Z" fill="#3a3f4d"/>';
+  // Hals, Torso
+  s += '<rect x="171" y="62" width="18" height="20" rx="6" ' + sk + '/>';
+  s += '<path d="M146 84 Q180 72 214 84 Q224 92 222 122 L218 196 Q180 206 142 196 L138 122 Q136 92 146 84 Z" fill="url(#ogShirt)" stroke="#2557a8" stroke-width="2"/><path d="M168 80 Q180 92 192 80" fill="none" stroke="#2557a8" stroke-width="2"/><line x1="142" y1="190" x2="218" y2="190" stroke="#1f3f7a" stroke-width="3" opacity=".5"/>';
+  // Kopf
+  s += '<ellipse cx="157" cy="42" rx="4" ry="6" ' + sk + '/><ellipse cx="203" cy="42" rx="4" ry="6" ' + sk + '/>';
+  s += '<ellipse cx="180" cy="40" rx="23" ry="27" ' + sk + '/><path d="M157 38 Q156 14 180 13 Q204 14 203 38 Q196 26 180 25 Q164 26 157 38 Z" fill="#4a3322"/>';
+  s += '<circle cx="171" cy="41" r="2.6" fill="#2b2b2b"/><circle cx="189" cy="41" r="2.6" fill="#2b2b2b"/><path d="M166 35 Q171 32 176 35 M184 35 Q189 32 194 35" fill="none" stroke="#4a3322" stroke-width="1.6" stroke-linecap="round"/><path d="M180 43 L178 50 L182 50" fill="none" stroke="#c98d62" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M173 57 Q180 62 187 57" fill="none" stroke="#b5483f" stroke-width="2" stroke-linecap="round"/>';
+  function lab(tx, ty, px, py, key, anchor){ if (!L[key]) return ""; return Lm(px, py, anchor === "end" ? tx + 3 : tx - 3, ty - 4, C.k, 1.2, "3 3") + Ci(px, py, 3.2, C.r, { st: "#fff", sw: 1.2 }) + T(tx, ty, L[key], { a: anchor, s: 12.5, w: 700 }); }
+  s += lab(116, 16, 180, 16, "kopf", "end") + lab(112, 44, 157, 42, "ohr", "end") + lab(252, 30, 181, 46, "nase", "start") + lab(252, 52, 187, 58, "mund", "start") + lab(252, 76, 189, 72, "hals", "start") +
+    lab(100, 92, 150, 90, "schulter", "end") + lab(252, 112, 204, 112, "brust", "start") + lab(252, 150, 190, 150, "bauch", "start") + lab(80, 150, 128, 150, "arm", "end") + lab(76, 210, 113, 208, "hand", "end") +
+    lab(252, 222, 200, 220, "bein", "start") + lab(100, 236, 156, 234, "knie", "end") + lab(252, 262, 204, 262, "fuss", "start") + lab(100, 278, 152, 270, "zeh", "end");
+  return svg(360, 292, s, "Körper");
+}
+function rooms2(L){
+  var W = "#3d4452";
+  var s = R(8, 8, 344, 200, "color-mix(in srgb,currentColor 5%,transparent)", { st: W, sw: 3.5, r: 6 });
+  function fl(x, y, w, h, c){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '" opacity=".16"/>'; }
+  function lbl(x, y, w, t, c){ var tw = Math.min(w - 6, t.length * 6.6 + 14); return '<rect x="' + (x + (w - tw) / 2) + '" y="' + (y - 11) + '" width="' + tw + '" height="16" rx="8" fill="#fff" opacity=".9"/>' + T(x + w / 2, y, t, { s: 11.5, w: 800, f: c }); }
+  s += fl(12, 12, 120, 90, C.p) + fl(136, 12, 70, 90, C.t) + fl(210, 12, 138, 90, C.o) + fl(12, 106, 190, 98, C.b) + fl(206, 106, 62, 98, C.k) + fl(272, 106, 76, 98, C.g);
+  // Wände
+  s += Lm(134, 10, 134, 102, W, 3) + Lm(208, 10, 208, 102, W, 3) + Lm(10, 104, 352, 104, W, 3) + Lm(204, 104, 204, 206, W, 3) + Lm(270, 104, 270, 206, W, 3);
+  // Schlafzimmer: Bett, Schrank
+  s += '<rect x="22" y="22" width="52" height="56" rx="5" fill="#cdb7e6" stroke="#8e44ad" stroke-width="2"/><rect x="26" y="26" width="19" height="14" rx="4" fill="#fff" stroke="#8e44ad" stroke-width="1.2"/><rect x="51" y="26" width="19" height="14" rx="4" fill="#fff" stroke="#8e44ad" stroke-width="1.2"/><rect x="22" y="46" width="52" height="32" rx="5" fill="#a678d1" opacity=".55"/><rect x="90" y="20" width="36" height="20" rx="3" fill="#d9c7a0" stroke="#8a6d3b" stroke-width="1.6"/><line x1="108" y1="20" x2="108" y2="40" stroke="#8a6d3b" stroke-width="1.4"/>';
+  s += lbl(12, 96, 120, L.schlaf, "#6a2c85");
+  // Bad: Wanne, WC, Waschbecken
+  s += '<rect x="142" y="20" width="58" height="26" rx="10" fill="#fff" stroke="#0a8a8a" stroke-width="2"/><rect x="147" y="25" width="48" height="16" rx="7" fill="#9fe3e3"/><circle cx="154" cy="62" r="7" fill="#fff" stroke="#0a8a8a" stroke-width="2"/><rect x="148" y="52" width="12" height="6" rx="2" fill="#fff" stroke="#0a8a8a" stroke-width="1.5"/><ellipse cx="188" cy="64" rx="10" ry="8" fill="#fff" stroke="#0a8a8a" stroke-width="2"/><circle cx="188" cy="64" r="2" fill="#0a8a8a"/>';
+  s += lbl(136, 96, 70, L.bad, "#087a7a");
+  // Küche: Herd, Spüle, Kühlschrank
+  s += '<rect x="216" y="18" width="124" height="22" rx="3" fill="#d8cdbd" stroke="#8a7a60" stroke-width="1.6"/><rect x="222" y="22" width="34" height="14" rx="3" fill="#444"/><circle cx="231" cy="29" r="3.4" fill="#aaa"/><circle cx="247" cy="29" r="3.4" fill="#aaa"/><rect x="266" y="22" width="26" height="14" rx="4" fill="#cfe7f7" stroke="#6b8fa8" stroke-width="1.4"/><rect x="304" y="18" width="30" height="40" rx="3" fill="#eef2f6" stroke="#8a97a3" stroke-width="1.6"/><line x1="304" y1="34" x2="334" y2="34" stroke="#8a97a3" stroke-width="1.4"/><ellipse cx="258" cy="66" rx="22" ry="10" fill="#e9c58f" stroke="#a8742f" stroke-width="1.6"/>';
+  s += lbl(210, 96, 138, L.kueche, "#b86500");
+  // Wohnzimmer: Sofa, Tisch, TV
+  s += '<rect x="26" y="116" width="86" height="28" rx="9" fill="#8fb4ee" stroke="#2f6fd0" stroke-width="2"/><rect x="26" y="112" width="86" height="12" rx="6" fill="#6b97e6" stroke="#2f6fd0" stroke-width="1.6"/><ellipse cx="69" cy="160" rx="28" ry="11" fill="#e9c58f" stroke="#a8742f" stroke-width="1.6"/><rect x="132" y="116" width="62" height="8" rx="2" fill="#333"/><rect x="136" y="118" width="54" height="4" rx="1" fill="#6fa8dc"/><rect x="120" y="140" width="70" height="40" rx="8" fill="none" stroke="#2f6fd0" stroke-width="1.4" stroke-dasharray="3 4" opacity=".5"/>';
+  s += lbl(12, 198, 190, L.wohn, "#1f4f9e");
+  // Flur: Tür-Schwung
+  s += '<path d="M214 106 A26 26 0 0 1 240 132" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="212" y="104" width="4" height="30" fill="#8a6d3b"/><rect x="216" y="160" width="40" height="14" rx="3" fill="#b9b2a6" stroke="#8a8478" stroke-width="1.4"/>';
+  s += lbl(206, 198, 62, L.flur, "#4b5563");
+  // Balkon: Pflanzen, Geländer
+  s += '<line x1="274" y1="110" x2="346" y2="110" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="2 5"/><path d="M290 160 L286 178 L304 178 L300 160 Z" fill="#c4764a"/><circle cx="295" cy="150" r="11" fill="#4cae5a"/><circle cx="287" cy="156" r="7" fill="#37963f"/><circle cx="304" cy="155" r="8" fill="#37963f"/><circle cx="326" cy="150" r="8" fill="#e8590c"/><rect x="319" y="158" width="14" height="20" rx="3" fill="#c4764a"/>';
+  s += lbl(272, 198, 76, L.balkon, "#237a30");
+  return svg(360, 216, s, "Wohnung");
+}
+function bins2(items){
+  var s = "", w = 360 / items.length;
+  items.forEach(function(it, i){ var x = i * w + w / 2, c = it[0];
+    s += '<ellipse cx="' + x + '" cy="132" rx="26" ry="4" fill="rgba(0,0,0,.14)"/>' +
+      '<path d="M' + (x - 22) + ' 48 L' + (x - 19) + ' 118 Q' + (x - 19) + ' 122 ' + (x - 15) + ' 122 L' + (x + 15) + ' 122 Q' + (x + 19) + ' 122 ' + (x + 19) + ' 118 L' + (x + 22) + ' 48 Z" fill="' + c + '" stroke="rgba(0,0,0,.4)" stroke-width="2"/>' +
+      '<path d="M' + (x - 22) + ' 48 L' + (x - 19) + ' 118 L' + (x - 12) + ' 120 L' + (x - 14) + ' 48 Z" fill="#fff" opacity=".2"/>' +
+      '<line x1="' + (x - 6) + '" y1="56" x2="' + (x - 5) + '" y2="112" stroke="rgba(0,0,0,.18)" stroke-width="2"/><line x1="' + (x + 6) + '" y1="56" x2="' + (x + 5) + '" y2="112" stroke="rgba(0,0,0,.18)" stroke-width="2"/>' +
+      '<rect x="' + (x - 26) + '" y="36" width="52" height="14" rx="5" fill="' + c + '" stroke="rgba(0,0,0,.4)" stroke-width="2"/><rect x="' + (x - 26) + '" y="36" width="52" height="5" rx="3" fill="#fff" opacity=".28"/><rect x="' + (x - 9) + '" y="42" width="18" height="4" rx="2" fill="rgba(0,0,0,.35)"/>' +
+      '<circle cx="' + (x + 15) + '" cy="124" r="6" fill="#2b2f36"/><circle cx="' + (x + 15) + '" cy="124" r="2.3" fill="#9aa1ad"/>' +
+      T(x, 152, it[1], { s: 12, w: 800 }) + wrapT(x, 168, it[2], Math.floor((w - 6) / 6), 10.5); });
+  return svg(360, 214, s, "Mülltonnen");
+}
+function bars2(items, label){
+  var s = "", w = 360 / items.length;
+  s += '<line x1="6" y1="150" x2="354" y2="150" stroke="rgba(128,128,128,.55)" stroke-width="2"/>';
+  items.forEach(function(it, i){ var h = 20 + it[1] * 110, x = i * w + 16, bw = w - 32, c = it[2] || C.b;
+    s += '<rect x="' + x + '" y="' + (150 - h) + '" width="' + bw + '" height="' + h + '" rx="7" fill="' + c + '"/><rect x="' + x + '" y="' + (150 - h) + '" width="' + (bw * .38) + '" height="' + h + '" rx="7" fill="#fff" opacity=".22"/><rect x="' + x + '" y="' + (150 - h) + '" width="' + bw + '" height="7" rx="3.5" fill="#000" opacity=".1"/>' + T(x + bw / 2, 168, it[0], { s: 12.5, w: 800 }); });
+  return svg(360, 178, s, label || "Vergleich");
+}
+function colors2(items){
+  var cw = 360 / Math.min(items.length, 4), s = "";
+  items.forEach(function(c, i){ var x = (i % 4) * cw, y = Math.floor(i / 4) * 78;
+    s += '<ellipse cx="' + (x + cw / 2) + '" cy="' + (y + 55) + '" rx="18" ry="3.6" fill="rgba(0,0,0,.14)"/>' + Ci(x + cw / 2, y + 30, 23, c[0], { st: "rgba(0,0,0,.28)", sw: 1.5 }) + '<circle cx="' + (x + cw / 2) + '" cy="' + (y + 30) + '" r="23" fill="url(#ogShine)"/>' + T(x + cw / 2, y + 72, c[1], { s: 12.5, w: 700 }); });
+  return svg(360, Math.ceil(items.length / 4) * 78 + 4, s, "Farben");
+}
+function map2(L){
+  var s = R(4, 4, 352, 236, "rgba(76,174,90,.10)", { r: 12 });
+  s += '<rect x="4" y="104" width="352" height="30" fill="#7b8190"/><rect x="160" y="4" width="30" height="236" fill="#7b8190"/><rect x="160" y="104" width="30" height="30" fill="#7b8190"/>';
+  s += Lm(10, 119, 156, 119, "#fff", 2, "9 7") + Lm(194, 119, 350, 119, "#fff", 2, "9 7") + Lm(175, 10, 175, 100, "#fff", 2, "9 7") + Lm(175, 138, 175, 232, "#fff", 2, "9 7");
+  s += '<rect x="168" y="106" width="14" height="26" fill="#fff" opacity=".0"/>';
+  function bld(x, y, e, t, c){ return '<rect x="' + (x + 2) + '" y="' + (y + 12) + '" width="62" height="42" rx="4" fill="rgba(0,0,0,.12)"/><rect x="' + x + '" y="' + (y + 8) + '" width="62" height="42" rx="4" fill="' + c + '" opacity=".22" stroke="' + c + '" stroke-width="2"/><rect x="' + x + '" y="' + (y + 8) + '" width="62" height="10" rx="4" fill="' + c + '" opacity=".75"/>' +
+    '<rect x="' + (x + 8) + '" y="' + (y + 24) + '" width="9" height="8" rx="1.5" fill="#fff"/><rect x="' + (x + 45) + '" y="' + (y + 24) + '" width="9" height="8" rx="1.5" fill="#fff"/><rect x="' + (x + 26) + '" y="' + (y + 32) + '" width="10" height="18" rx="2" fill="' + c + '"/>' + Em(x + 31, y + 9, e, 17) + T(x + 31, y + 66, t, { s: 11, w: 800 }); }
+  s += bld(22, 14, "🚉", L.bahnhof, C.b) + bld(92, 14, "📮", L.post, C.o) + bld(214, 14, "🛒", L.markt, C.g) + bld(288, 14, "🏫", L.schule, C.p) + bld(22, 142, "💊", L.apotheke, C.r);
+  s += '<rect x="214" y="150" width="62" height="60" rx="10" fill="#4cae5a" opacity=".3"/><circle cx="232" cy="172" r="11" fill="#3a9a47"/><circle cx="252" cy="168" r="13" fill="#2f8a3b"/><circle cx="244" cy="190" r="10" fill="#47a553"/><rect x="241" y="190" width="5" height="9" fill="#7a5230"/>' + T(245, 224, L.park, { s: 11, w: 800 });
+  s += Ci(175, 214, 11, C.y, { st: C.o, sw: 3 }) + T(206, 218, L.start, { s: 11, w: 800 });
+  s += '<path d="M175 202 L175 128 Q175 119 166 119 L128 119" fill="none" stroke="' + C.r + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 8"/>' + arrow(138, 119, 118, 119, C.r);
+  s += T(160, 172, "↑ " + L.geradeaus, { a: "end", s: 11, f: C.r, w: 800 }) + T(100, 150, "← " + L.links, { s: 11, f: C.r, w: 800 }) + Lm(112, 140, 126, 126, C.r, 1.2, "2 3");
+  return svg(360, 244, s, "Stadtplan");
+}
+
 window.OB = { wohin: wohin, duo: duo, mail: mail, svg: svg, clock: clocks, week: week, months: months, body: body, tree: tree, rooms: rooms, prep: prep, map: map, timeline: timeline, flow: flow, sentence: sentence, klammer: klammer, grid: grid, colors: colors, bars: bars, bins: bins, cards: cards, pillars: pillars, keypad: keypad, money: money };
+window.OB.wohin=wohin2;OB.body=body2;OB.rooms=rooms2;OB.prep=prep2;OB.bins=bins2;OB.bars=bars2;OB.colors=colors2;OB.map=map2;
 })();
