@@ -37,6 +37,19 @@ DE.gc = function(s, a, e){ return { k: "gap", s: s, a: [].concat(a), e: e, c: 1 
 DE.gn = function(s, a, e){ return { k: "gap", n: 1, s: s, a: [].concat(a), e: e }; };
 DE.krass = function(items){ return { t: "krass", r: items }; };
 DE.tief = function(title, items){ return { t: "tief", x: title, r: items }; };
+DE.lz = function(items){ return { t: "lz", r: items }; };
+DE.fehler = function(title, rows){ return { t: "fehler", x: title, r: rows }; };
+DE.box = function(title, items){ return { t: "box", x: title, r: items }; };
+DE.hoer = function(text, q, o, a, e){ return { k: "hoer", s: text, q: q, o: o, a: a, e: e }; };
+DE.sort = function(cats, words, e){ return { k: "sort", c: cats, w: words, e: e }; };
+DE.diktat = function(text, e){ return { k: "diktat", s: text, e: e }; };
+/* Bestehende Lektion in der Tiefe erweitern: neue Blöcke kommen vor „Krass“/„Tief“, neue Übungsgruppen vor die Profi-Aufgaben. */
+DE.extend = function(id, add){
+  var l = DE.lessons.filter(function(x){ return x.id === id && !x.locked; })[0]; if (!l) return;
+  if (add.b && add.b.length) { l.b = l.b || []; var at = -1; l.b.forEach(function(b, k){ if (at < 0 && (b.t === "krass" || b.t === "tief")) at = k; }); if (at < 0) at = l.b.length; l.b.splice.apply(l.b, [at, 0].concat(add.b)); }
+  if (add.x && add.x.length) { l.x = l.x || []; var last = l.x[l.x.length - 1], pro = last && /🔥/.test(String(last.t && last.t[0] || "")); if (pro) l.x.splice.apply(l.x, [l.x.length - 1, 0].concat(add.x)); else l.x = l.x.concat(add.x); }
+  if (add.v && add.v.length) { l.b = l.b || []; var vi = -1; l.b.forEach(function(b, k){ if (b.t === "voc" && b.x === add.v[0].x) vi = k; }); if (vi > -1) l.b[vi].r = l.b[vi].r.concat(add.v[0].r); else { var at2 = -1; l.b.forEach(function(b, k){ if (at2 < 0 && (b.t === "krass" || b.t === "tief")) at2 = k; }); if (at2 < 0) at2 = l.b.length; l.b.splice.apply(l.b, [at2, 0].concat(add.v)); } }
+};
 DE.add = function(l){ var i = -1; DE.lessons.forEach(function(x, k){ if (x.id === l.id && x.locked) i = k; }); if (i > -1) DE.lessons[i] = l; else DE.lessons.push(l); };
 
 var LV = DE.LV = [
@@ -152,6 +165,9 @@ function renderBlock(b){
     case "ex": return '<ul class="exl">' + b.r.map(function(r){ return '<li><div><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (I && r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + (r[2] ? '<span class="nt">' + fmt(r[2]) + '</span>' : "") + '</div></li>'; }).join("") + '</ul>';
     case "story": return storyHtml(b);
     case "krass": return '<aside class="krass"><div class="kh">🤯 ' + L("Krass!", "Dingue !") + '</div>' + b.r.map(function(r){ return '<p>' + fmt(r) + '</p>'; }).join("") + '</aside>';
+    case "lz": return '<aside class="lzb"><div class="lzh">🎯 ' + L("Das kannst du danach", "Tu sauras ensuite") + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></aside>';
+    case "box": return '<aside class="rbox"><div class="rh">💬 ' + fmt(b.x) + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></aside>';
+    case "fehler": return '<section class="fhl"><div class="fh">🛠 ' + fmt(b.x) + '</div><div class="tw"><table class="dt"><thead><tr><th>✗</th><th>✓</th><th>' + L("Warum?", "Pourquoi ?") + '</th></tr></thead><tbody>' + b.r.map(function(r){ return '<tr><td class="bad">' + fmt(r[0]) + '</td><td class="good">' + fmt(r[1]) + '</td><td>' + fmt(r[2]) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
     case "tief": return '<section class="tief"><div class="th">🔬 ' + fmt(b.x) + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></section>';
     case "gl": return (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + '<div class="gls">' + b.r.map(function(r){ return '<div class="gw"><div class="gwh"><b>' + fmt(r[0]) + '</b>' + sayBtn(r[0]) + '</div><div class="gwm">' + fmt(r[1]) + '</div>' + (r[2] ? '<div class="gwe"><span class="de">' + fmt(r[2]) + '</span>' + sayBtn(r[2]) + (I && r[3] ? '<span class="tr">' + fmt(r[3]) + '</span>' : "") + '</div>' : "") + '</div>'; }).join("") + '</div>';
     case "voc": return (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + '<div class="tw"><table class="dt voc"><tbody>' + b.r.map(function(r){ return '<tr><td class="de">' + fmt(r[0]) + sayBtn(r[0]) + '</td>' + (I ? '<td>' + fmt(r[1]) + '</td>' : "") + (r[2] ? '<td class="nt">' + fmt(r[2]) + '</td>' : "") + '</tr>'; }).join("") + '</tbody></table></div>';
@@ -237,6 +253,23 @@ function exItem(it, done){
       else { miss++; a.classList.add("shake"); b.classList.add("shake"); setTimeout(function(){ a.classList.remove("shake"); b.classList.remove("shake"); }, 400); }
       sel = null;
     }; });
+  } else if (it.k === "hoer") {
+    el.innerHTML = '<div class="q">🎧 ' + L("Hör zu und antworte.", "Écoute et réponds.") + ' <button type="button" class="btn sm hpl">▶ ' + L("Anhören", "Écouter") + '</button></div><div class="q">' + fmt(it.q) + '</div><div class="opts">' + it.o.map(function(o, i){ return '<button type="button" class="opt" data-i="' + i + '">' + fmt(o) + '</button>'; }).join("") + '</div><div class="fb"></div>';
+    $(".hpl", el).onclick = function(){ say(it.s); };
+    $$(".opt", el).forEach(function(b){ b.onclick = function(){ if (fin) return; var i = +b.getAttribute("data-i"), ok = i === it.a; $$(".opt", el).forEach(function(x, j){ x.disabled = true; if (j === it.a) x.classList.add("right"); }); if (!ok) b.classList.add("wrong"); fbox(ok, '<div class="why">' + L("Text: ", "Texte : ") + '<i>' + fmt(it.s) + '</i></div>'); res(ok); }; });
+  } else if (it.k === "diktat") {
+    el.innerHTML = '<div class="q">✍️ ' + L("Diktat: Hör zu und schreibe den Satz.", "Dictée : écoute et écris la phrase.") + ' <button type="button" class="btn sm hpl">▶ ' + L("Anhören", "Écouter") + '</button></div><input class="gi dk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%"><div class="row"><button type="button" class="btn sm chk">' + L("Prüfen", "Vérifier") + '</button></div><div class="fb"></div>';
+    $(".hpl", el).onclick = function(){ say(it.s); };
+    $(".chk", el).onclick = function(){ if (fin) return; var v = $(".dk", el), ok = norm(v.value) === norm(plain(it.s)); v.readOnly = true; $(".chk", el).disabled = true; v.classList.add(ok ? "ok" : "bad"); fbox(ok, ok ? "" : "<br>" + L("Richtig wäre: ", "Réponse attendue : ") + '<b>' + esc(plain(it.s)) + '</b>'); res(ok); };
+  } else if (it.k === "sort") {
+    var sw = shuffle(it.w.map(function(w, i){ return { w: w[0], c: w[1], i: i }; })), sel2 = null, left = it.w.length, miss2 = 0;
+    el.innerHTML = '<div class="q">🗂 ' + L("Sortiere: Tippe ein Wort an, dann die passende Gruppe.", "Trie : touche un mot, puis le bon groupe.") + '</div><div class="sbank"></div><div class="scats">' + it.c.map(function(c, i){ return '<div class="scat" data-c="' + i + '"><button type="button" class="sch">' + fmt(c) + '</button><div class="sin"></div></div>'; }).join("") + '</div><div class="fb"></div>';
+    function drawS(){ $(".sbank", el).innerHTML = sw.map(function(x, k){ return '<button type="button" class="wd' + (sel2 === k ? " sel" : "") + '" data-k="' + k + '">' + fmt(x.w) + '</button>'; }).join("");
+      $$(".sbank .wd", el).forEach(function(b){ b.onclick = function(){ if (fin) return; sel2 = +b.getAttribute("data-k"); drawS(); }; }); }
+    $$(".scat", el).forEach(function(cd){ $(".sch", cd).onclick = function(){ if (fin || sel2 === null) return; var x = sw[sel2], ci = +cd.getAttribute("data-c");
+      if (x.c === ci) { var s = document.createElement("span"); s.className = "wd fixd"; s.innerHTML = fmt(x.w); $(".sin", cd).appendChild(s); sw.splice(sel2, 1); sel2 = null; left--; drawS(); if (!left) { fbox(miss2 === 0); res(miss2 === 0); } }
+      else { miss2++; cd.classList.add("shake"); setTimeout(function(){ cd.classList.remove("shake"); }, 400); } }; });
+    drawS();
   }
   return el;
 }
