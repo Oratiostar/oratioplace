@@ -3,29 +3,32 @@
 var C = { b: "#34588f", r: "#a8402f", g: "#4a7a38", o: "#b86e12", p: "#74457f", t: "#2b7a78", y: "#d9a520", k: "#7a6f60" };
 function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function svg(w, h, inner, label){ return '<svg class="obs" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label || "") + '" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif">' + inner + '</svg>'; }
-function T(x, y, s, o){ o = o || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || "middle") + '" font-size="' + (o.s || 12) + '" font-weight="' + (o.w || 600) + '" fill="' + (o.f || "currentColor") + '"' + (o.o ? ' opacity="' + o.o + '"' : "") + '>' + esc(s) + '</text>'; }
-function R(x, y, w, h, f, o){ o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.r == null ? 8 : o.r) + '" fill="' + f + '" stroke="' + (o.st || "none") + '" stroke-width="' + (o.sw || 2) + '"' + (o.fo ? ' fill-opacity="' + o.fo + '"' : "") + '/>'; }
+function T(x, y, s, o){ o = o || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || "middle") + '" font-size="' + (o.s || 12) + '" font-weight="' + (o.w || 600) + '" fill="' + pm(o.f || "currentColor") + '"' + (o.o ? ' opacity="' + o.o + '"' : "") + '>' + esc(s) + '</text>'; }
+function R(x, y, w, h, f, o){ o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.r == null ? 6 : Math.min(o.r, 7)) + '" fill="' + pm(f) + '" stroke="' + pm(o.st || "none") + '" stroke-width="' + (o.sw && o.sw > 2.2 ? o.sw : 1.4) + '"' + (o.fo ? ' fill-opacity="' + o.fo + '"' : "") + '/>'; }
 function Lm(x1, y1, x2, y2, c, w, d){ return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (c || "currentColor") + '" stroke-width="' + (w || 2) + '" stroke-linecap="round"' + (d ? ' stroke-dasharray="' + d + '"' : "") + '/>'; }
 function Ci(x, y, r, f, o){ o = o || {}; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '" stroke="' + (o.st || "none") + '" stroke-width="' + (o.sw || 2) + '"' + (o.fo ? ' fill-opacity="' + o.fo + '"' : "") + '/>'; }
 function Em(x, y, e, s){ return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (s || 28) + '">' + e + '</text>'; }
 function arrow(x1, y1, x2, y2, c){ var a = Math.atan2(y2 - y1, x2 - x1), l = 8; return Lm(x1, y1, x2, y2, c, 3) + '<path d="M' + x2 + ' ' + y2 + ' L' + (x2 - l * Math.cos(a - .5)) + ' ' + (y2 - l * Math.sin(a - .5)) + ' L' + (x2 - l * Math.cos(a + .5)) + ' ' + (y2 - l * Math.sin(a + .5)) + ' Z" fill="' + (c || "currentColor") + '"/>'; }
+var PM = { "#2f6fd0": "#34588f", "#d64545": "#a8402f", "#2f9e44": "#4a7a38", "#f08c00": "#b86e12", "#8e44ad": "#74457f", "#0ca5a5": "#2b7a78", "#f2b705": "#d9a520", "#6b7280": "#7a6f60", "rgba(47,111,208,.12)": "rgba(52,88,143,.12)", "rgba(214,69,69,.14)": "rgba(168,64,47,.12)" };
+function pm(c){ return PM[c] || c; }
 var FILL = "color-mix(in srgb,currentColor 7%,transparent)";
 
 /* Einzelne Uhr als Gruppe (Mittelpunkt cx,cy; Radius r) */
 function clockG(cx, cy, r, h, m){
-  var s = Ci(cx, cy, r, "var(--pp,#fffdf6)", { st: "currentColor", sw: 3 });
-  for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; s += T(cx + (r - 13) * Math.sin(a), cy - (r - 13) * Math.cos(a) + 4.5, i, { s: r > 50 ? 13 : 11, w: 700 }); }
-  for (var j = 0; j < 60; j++) { var b = j * Math.PI / 30, l = j % 5 ? 3 : 6; s += Lm(cx + r * Math.sin(b), cy - r * Math.cos(b), cx + (r - l) * Math.sin(b), cy - (r - l) * Math.cos(b), "currentColor", j % 5 ? 1 : 2); }
+  var s = Ci(cx, cy, r + 3, "color-mix(in srgb,currentColor 14%,transparent)") + Ci(cx, cy, r, "var(--pp,#fffdf6)", { st: "currentColor", sw: 3 }) + Ci(cx, cy, r - 5, "none", { st: "rgba(128,128,128,.35)", sw: 1 });
+  for (var j = 0; j < 60; j++) { var b = j * Math.PI / 30, l = j % 5 ? 2.5 : 6; s += Lm(cx + (r - 6) * Math.sin(b), cy - (r - 6) * Math.cos(b), cx + (r - 6 - l) * Math.sin(b), cy - (r - 6 - l) * Math.cos(b), "currentColor", j % 5 ? .8 : 1.8); }
+  for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; s += T(cx + (r * .70) * Math.sin(a), cy - (r * .70) * Math.cos(a) + r * .1, i, { s: Math.max(8.5, r * .25), w: 700 }); }
   var ha = ((h % 12) + m / 60) * Math.PI / 6, ma = m * Math.PI / 30;
-  s += Lm(cx, cy, cx + r * .5 * Math.sin(ha), cy - r * .5 * Math.cos(ha), C.b, 5) + Lm(cx, cy, cx + r * .76 * Math.sin(ma), cy - r * .76 * Math.cos(ma), C.r, 3) + Ci(cx, cy, 4, "currentColor");
+  function hand(a, len, w, back){ var sx = Math.sin(a), sy = -Math.cos(a), px = -sy, py = sx; return '<path d="M' + (cx - sx * back + px * w) + ' ' + (cy - sy * back + py * w) + ' L' + (cx + sx * len) + ' ' + (cy + sy * len) + ' L' + (cx - sx * back - px * w) + ' ' + (cy - sy * back - py * w) + ' Z" fill="currentColor"/>'; }
+  s += hand(ha, r * .42, Math.max(2.2, r * .055), 5) + hand(ma, r * .6, Math.max(1.5, r * .036), 6) + Ci(cx, cy, 4, C.r) + Ci(cx, cy, 1.6, "var(--pp,#fffdf6)");
   return s;
 }
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 /* list: [{h,m,t}] – t = ausgesprochene Zeit (Zielsprache) */
 function clocks(list, label){
-  var n = list.length, w = 360, cw = w / n, r = Math.min(62, cw / 2 - 8), s = "";
-  list.forEach(function(c, i){ var cx = cw * i + cw / 2; s += clockG(cx, r + 10, r, c.h, c.m) + '<text x="' + cx + '" y="' + (2 * r + 38) + '" text-anchor="middle" font-size="19" font-weight="800" fill="' + C.b + '">' + pad(c.h) + ':' + pad(c.m) + '</text>' + wrapT(cx, 2 * r + 56, c.t, Math.floor(cw / 7.2), 12); });
-  return svg(w, 2 * r + 56 + 16 * 2 + 4, s, label || "Uhren");
+  var n = list.length, w = 360, cols = n > 3 ? Math.ceil(n / 2) : n, rows = Math.ceil(n / cols), cw = w / cols, r = Math.min(60, cw / 2 - 10), rh = 2 * r + 74, s = "";
+  list.forEach(function(c, i){ var cx = cw * (i % cols) + cw / 2, oy = Math.floor(i / cols) * rh; s += clockG(cx, oy + r + 8, r, c.h, c.m) + '<text x="' + cx + '" y="' + (oy + 2 * r + 36) + '" text-anchor="middle" font-size="19" font-weight="800" fill="' + C.b + '">' + pad(c.h) + ':' + pad(c.m) + '</text>' + wrapT(cx, oy + 2 * r + 54, c.t, Math.floor(cw / 7.2), 12.5); });
+  return svg(w, rows * rh + 6, s, label || "Uhren");
 }
 function wrapT(x, y, text, max, size){
   var words = String(text || "").split(" "), lines = [], cur = "";
@@ -143,10 +146,26 @@ function klammer(cells, label){
   if (a && b) { var ax = a[0] + a[1] / 2, bx = b[0] + b[1] / 2; s += '<path d="M' + ax + ' 46 Q' + ((ax + bx) / 2) + ' -6 ' + bx + ' 46" fill="none" stroke="' + C.r + '" stroke-width="3" stroke-linecap="round"/>'; }
   return svg(360, 96, s, label || "Satzklammer");
 }
+/* Gezeichnete Symbole (statt Emoji) – Mittelpunkt 0,0, Rahmen ca. ±24 */
+var ICON = {
+ "🍞": '<path d="M-21 6 Q-24 -12 -8 -15 Q0 -21 8 -15 Q24 -12 21 6 L19 17 Q0 21 -19 17 Z" fill="#dfa95c" stroke="#8f5a22" stroke-width="1.6" stroke-linejoin="round"/><path d="M-18 -4 Q0 -10 18 -4" fill="none" stroke="#b9772f" stroke-width="1.4" stroke-linecap="round"/><path d="M-14 4 Q-8 0 -2 4 M2 4 Q8 0 14 4" fill="none" stroke="#f3d29c" stroke-width="2" stroke-linecap="round"/>',
+ "🧀": '<path d="M-23 11 L22 -2 L22 14 L-23 16 Z" fill="#f0bf2a" stroke="#946d08" stroke-width="1.6" stroke-linejoin="round"/><path d="M-23 11 L22 -2 L8 -15 L-23 -2 Z" fill="#fbe48a" stroke="#946d08" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-8" cy="11" r="3.2" fill="#d79f12"/><circle cx="8" cy="9" r="2.4" fill="#d79f12"/><circle cx="14" cy="4" r="1.8" fill="#d79f12"/><circle cx="-4" cy="-4" r="2" fill="#e9bc3d"/>',
+ "🍎": '<path d="M0 -9 Q-10 -17 -19 -8 Q-25 4 -15 15 Q-8 22 0 18 Q8 22 15 15 Q25 4 19 -8 Q10 -17 0 -9 Z" fill="#cf3a30" stroke="#8c1f19" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 -9 Q1 -16 5 -20" fill="none" stroke="#6a4420" stroke-width="2.2" stroke-linecap="round"/><path d="M4 -15 Q12 -22 19 -16 Q12 -9 4 -15 Z" fill="#4a9a3a" stroke="#2f6a25" stroke-width="1.2"/><path d="M-14 -3 Q-16 4 -11 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>',
+ "🥛": '<path d="M-12 -18 L12 -18 L9 18 Q0 21 -9 18 Z" fill="#e8f2f9" stroke="#5d7f96" stroke-width="1.6" stroke-linejoin="round"/><path d="M-11 -8 L11 -8 L9 18 Q0 21 -9 18 Z" fill="#fff" stroke="#5d7f96" stroke-width="1.2"/><path d="M-6 -3 L-5 13" stroke="#cfe0ea" stroke-width="2.4" stroke-linecap="round"/>',
+ "☕": '<ellipse cx="0" cy="15" rx="22" ry="5" fill="#d8d2c4" stroke="#8a8478" stroke-width="1.4"/><path d="M-15 -6 L15 -6 L12 11 Q0 16 -12 11 Z" fill="#fff" stroke="#6f6a5e" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="0" cy="-6" rx="15" ry="4" fill="#6a3f1f" stroke="#6f6a5e" stroke-width="1.4"/><path d="M15 -2 Q24 -1 22 5 Q20 10 13 8" fill="none" stroke="#6f6a5e" stroke-width="2"/><path d="M-6 -12 Q-9 -17 -6 -21 M2 -12 Q-1 -17 2 -21 M9 -12 Q6 -17 9 -21" fill="none" stroke="#9aa1ad" stroke-width="1.6" stroke-linecap="round"/>',
+ "🍝": '<ellipse cx="0" cy="8" rx="23" ry="11" fill="#fff" stroke="#8a8478" stroke-width="1.6"/><ellipse cx="0" cy="6" rx="15" ry="7" fill="#f0d27a" stroke="#b9962d" stroke-width="1.3"/><path d="M-11 5 Q-4 -1 3 5 T14 5 M-9 8 Q-2 2 5 8 T12 8" fill="none" stroke="#b9962d" stroke-width="1.2" stroke-linecap="round"/><circle cx="0" cy="1" r="5" fill="#c93a2c" stroke="#8c1f19" stroke-width="1.2"/><path d="M-1 -4 Q3 -9 7 -6 Q3 -2 -1 -4 Z" fill="#4a9a3a"/>',
+ "👕": '<path d="M-10 -18 Q0 -12 10 -18 L23 -10 L17 2 L11 -2 L11 18 L-11 18 L-11 -2 L-17 2 L-23 -10 Z" fill="#5f93e0" stroke="#2c5aa0" stroke-width="1.6" stroke-linejoin="round"/><path d="M-10 -18 Q0 -10 10 -18" fill="none" stroke="#2c5aa0" stroke-width="1.6"/><path d="M-6 6 L6 6" stroke="#fff" stroke-width="1.4" opacity=".5"/>',
+ "👖": '<path d="M-14 -19 L14 -19 L18 20 L5 20 L0 -2 L-5 20 L-18 20 Z" fill="#4c6fae" stroke="#2a416f" stroke-width="1.6" stroke-linejoin="round"/><rect x="-14" y="-19" width="28" height="6" fill="#3b5a92" stroke="#2a416f" stroke-width="1.4"/><path d="M0 -13 L0 -2" stroke="#2a416f" stroke-width="1.2"/><path d="M-9 -9 Q-5 -6 -3 -9" fill="none" stroke="#e6c34a" stroke-width="1.2"/>',
+ "👗": '<path d="M-6 -20 L-3 -10 L-9 -4 L-22 20 L22 20 L9 -4 L3 -10 L6 -20 L2 -20 L0 -14 L-2 -20 Z" fill="#b44a7a" stroke="#7a2851" stroke-width="1.6" stroke-linejoin="round"/><path d="M-9 -4 L9 -4" stroke="#7a2851" stroke-width="1.6"/><path d="M-12 8 Q0 12 12 8 M-16 14 Q0 18 16 14" fill="none" stroke="#fff" stroke-width="1.2" opacity=".45"/>',
+ "🧥": '<path d="M-8 -19 L0 -12 L8 -19 L22 -12 L24 14 L16 15 L14 -2 L14 20 L-14 20 L-14 -2 L-16 15 L-24 14 L-22 -12 Z" fill="#6f8a4e" stroke="#42562c" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 -12 L0 20" stroke="#42562c" stroke-width="1.6"/><path d="M-8 -19 L-3 -7 L0 -12 L3 -7 L8 -19" fill="#8aa563" stroke="#42562c" stroke-width="1.4" stroke-linejoin="round"/><rect x="-11" y="6" width="7" height="6" rx="1.5" fill="none" stroke="#42562c" stroke-width="1.2"/><rect x="4" y="6" width="7" height="6" rx="1.5" fill="none" stroke="#42562c" stroke-width="1.2"/>',
+ "👟": '<path d="M-23 4 L-23 14 L23 14 L23 8 Q23 4 17 3 L6 -1 Q2 -3 0 -8 L-4 -14 Q-9 -12 -14 -9 Q-20 -5 -23 4 Z" fill="#d9503f" stroke="#8c261b" stroke-width="1.6" stroke-linejoin="round"/><path d="M-23 11 L23 11 L23 16 Q23 19 19 19 L-19 19 Q-23 19 -23 15 Z" fill="#f4f1ea" stroke="#8a8478" stroke-width="1.5" stroke-linejoin="round"/><path d="M-4 -8 L-1 -3 M0 -6 L3 -1 M4 -4 L7 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>',
+ "🧦": '<path d="M-9 -20 L9 -20 L9 2 L20 9 Q24 14 18 18 L8 19 Q2 19 -2 14 L-9 6 Z" fill="#e8e3d6" stroke="#7a7466" stroke-width="1.6" stroke-linejoin="round"/><rect x="-9" y="-20" width="18" height="6" fill="#c0463a" stroke="#7a7466" stroke-width="1.2"/><path d="M-9 -9 L9 -9 M-9 -4 L9 -4" stroke="#c0463a" stroke-width="2"/>'
+};
+
 /* Emoji-Raster mit Beschriftung: items [emoji, text, "m"|"f"|"n"|""], cols */
 function grid(items, cols, label){
   cols = cols || 3; var cw = 360 / cols, rows = Math.ceil(items.length / cols), s = "", gc = { m: C.b, f: C.r, n: C.g, pl: C.p, "": "currentColor" };
-  items.forEach(function(it, i){ var x = (i % cols) * cw + cw / 2, y = Math.floor(i / cols) * 86; s += R((i % cols) * cw + 5, y + 4, cw - 10, 78, FILL, { st: "rgba(128,128,128,.25)", sw: 1.2, r: 12 }) + Em(x, y + 40, it[0], 30) + T(x, y + 68, it[1], { s: Math.min(13, (cw - 14) / (String(it[1]).length * .62)), w: 700, f: gc[it[2] || ""] }); });
+  items.forEach(function(it, i){ var x = (i % cols) * cw + cw / 2, y = Math.floor(i / cols) * 86; s += R((i % cols) * cw + 5, y + 4, cw - 10, 78, FILL, { st: "rgba(128,128,128,.25)", sw: 1.2, r: 12 }) + (ICON[it[0]] ? '<g transform="translate(' + x + ' ' + (y + 33) + ') scale(.88)">' + ICON[it[0]] + '</g>' : Em(x, y + 40, it[0], 30)) + T(x, y + 68, it[1], { s: Math.min(13, (cw - 14) / (String(it[1]).length * .62)), w: 700, f: gc[it[2] || ""] }); });
   return svg(360, rows * 86 + 6, s, label || "Bilder");
 }
 /* Farben: items [[hex, name]] */
@@ -223,8 +242,9 @@ var DEFS = '<defs>' +
  '<linearGradient id="ogShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea3f2"/><stop offset="1" stop-color="#2f6fd0"/></linearGradient>' +
  '<linearGradient id="ogPants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55648a"/><stop offset="1" stop-color="#2f3b5c"/></linearGradient>' +
  '<radialGradient id="ogShine" cx="35%" cy="28%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+ '<linearGradient id="ogBarShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>' +
  '<linearGradient id="ogWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8bec7"/><stop offset="1" stop-color="#8f97a3"/></linearGradient>' +
- '</defs><style>.obs rect[stroke]:not([stroke="none"]){filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.14))}</style>';
+ '</defs><style>.obs text{paint-order:normal}</style>';
 function svg(w, h, inner, label){ return '<svg class="obs" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label || "") + '" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif">' + DEFS + inner + '</svg>'; }
 function ball(x, y, r, sh){ r = r || 9; return (sh === false ? "" : '<ellipse cx="' + x + '" cy="' + (y + r + 1) + '" rx="' + (r * .9) + '" ry="' + (r * .28) + '" fill="rgba(0,0,0,.18)"/>') + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#ogBall)"/><circle cx="' + (x - r * .35) + '" cy="' + (y - r * .4) + '" r="' + (r * .25) + '" fill="#fff" opacity=".65"/>'; }
 function boxD(x, y, w, h){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="url(#ogBox)" stroke="#a8742f" stroke-width="2"/><rect x="' + (x + w / 2 - 4) + '" y="' + y + '" width="8" height="' + h + '" fill="#fff" opacity=".35"/><line x1="' + x + '" y1="' + (y + 5) + '" x2="' + (x + w) + '" y2="' + (y + 5) + '" stroke="#a8742f" stroke-width="1" opacity=".5"/>'; }
@@ -318,9 +338,9 @@ function bins2(items){
 }
 function bars2(items, label){
   var s = "", w = 360 / items.length;
-  s += '<line x1="6" y1="150" x2="354" y2="150" stroke="rgba(128,128,128,.55)" stroke-width="2"/>';
-  items.forEach(function(it, i){ var h = 20 + it[1] * 110, x = i * w + 16, bw = w - 32, c = it[2] || C.b;
-    s += '<rect x="' + x + '" y="' + (150 - h) + '" width="' + bw + '" height="' + h + '" rx="7" fill="' + c + '"/><rect x="' + x + '" y="' + (150 - h) + '" width="' + (bw * .38) + '" height="' + h + '" rx="7" fill="#fff" opacity=".22"/><rect x="' + x + '" y="' + (150 - h) + '" width="' + bw + '" height="7" rx="3.5" fill="#000" opacity=".1"/>' + T(x + bw / 2, 168, it[0], { s: 12.5, w: 800 }); });
+  s += '<line x1="6" y1="150" x2="354" y2="150" stroke="rgba(128,128,128,.55)" stroke-width="1.6"/>';
+  items.forEach(function(it, i){ var h = 20 + it[1] * 110, x = i * w + 18, bw = w - 36, c = pm(it[2] || C.b);
+    s += '<rect x="' + x + '" y="' + (150 - h) + '" width="' + bw + '" height="' + h + '" rx="4" fill="' + c + '"/><rect x="' + x + '" y="' + (150 - h) + '" width="' + bw + '" height="' + h + '" rx="4" fill="url(#ogBarShade)"/>' + T(x + bw / 2, 168, it[0], { s: 12.5, w: 800 }); });
   return svg(360, 178, s, label || "Vergleich");
 }
 function colors2(items){
