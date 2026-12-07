@@ -417,7 +417,7 @@ D.add({ id: "a1-praesens", lv: "A1", t: ["Verben im Präsens", "Les verbes au pr
       gn("arbeiten → Du ___ viel. (du)", "arbeitest", "Stamm auf -t: du arbeitest."),
       gn("fahren → Er ___ nach Köln. (er)", "fährt", "a → ä bei er."),
       gn("sprechen → Du ___ gut Deutsch. (du)", "sprichst", "e → i bei du."),
-      mc("Welcher Satz ist richtig?", ["Du heißst Koffi.", "Du heißt Koffi.", "Du heißest Koffi."], 1, "Stamm auf ß: nur -t."),
+      mc("Welcher Satz ist richtig?", ["Du heißst Oratio.", "Du heißt Oratio.", "Du heißest Oratio."], 1, "Stamm auf ß: nur -t."),
       mc("Ich ___, wo das Museum ist.", ["kenne", "weiß", "wissen"], 1, "wissen für Fakten: Ich weiß, wo ...")
     ])
   ] });

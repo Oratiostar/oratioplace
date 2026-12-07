@@ -33,7 +33,7 @@ D.add({ id: "a1-possessiv", lv: "A1", t: ["Familie und Possessivartikel", "La fa
     D.tief(["Vertiefung: Possessivartikel richtig deklinieren", "Approfondissement : décliner les possessifs"], [
       ["Possessivartikel werden wie **ein/kein** dekliniert: mein**en** Bruder (Akk. mask.), mein**e** Schwester, mein Kind, mein**e** Eltern.", "Les possessifs se déclinent comme **ein/kein** : mein**en** Bruder (acc. masc.)."],
       ["Im Nominativ Maskulin und Neutrum gibt es **keine** Endung: mein Vater, mein Haus. Im Plural und Femininum ist es **-e**: meine Mutter, meine Eltern.", "Au nominatif masculin et neutre : **pas** de terminaison. Féminin et pluriel : **-e**."],
-      ["Den Besitz zeigt man auch mit **von + Dativ** („das Auto von Koffi“) oder, geschrieben, mit **-s**: „Koffis Auto“. Kein Apostroph im Deutschen! („Koffi's Auto“ ist ein Fehler.)", "On exprime aussi la possession avec **von + datif** ou **-s** : « Koffis Auto ». Pas d'apostrophe !"],
+      ["Den Besitz zeigt man auch mit **von + Dativ** („das Auto von Oratio“) oder, geschrieben, mit **-s**: „Oratios Auto“. Kein Apostroph im Deutschen! („Oratio's Auto“ ist ein Fehler.)", "On exprime aussi la possession avec **von + datif** ou **-s** : « Oratios Auto ». Pas d'apostrophe !"],
       ["Merke die Familien: **die Eltern** = Vater + Mutter, **die Geschwister** = Brüder + Schwestern, **die Großeltern**. „Eltern“ gibt es nur im Plural.", "Retiens : **die Eltern**, **die Geschwister**, **die Großeltern** – pluriel seulement."]
     ])
   ],
@@ -63,7 +63,7 @@ D.add({ id: "a1-possessiv", lv: "A1", t: ["Familie und Possessivartikel", "La fa
       gn("Ich liebe ___ Frau. (Possessiv, er → sie gehört ihm)", "seine", "Besitzer er → sein-, Frau feminin → seine."),
       gn("Das ist ___ Haus. (wir; neutrum)", "unser", "Neutrum Nominativ: keine Endung."),
       gn("Wo sind ___ Kinder? (ihr, Plural)", "eure", "euer + e: eure Kinder."),
-      mc("Welche Schreibung ist richtig?", ["Koffi's Auto", "Koffis Auto", "Koffies Auto"], 1, "Kein Apostroph beim Genitiv-s."),
+      mc("Welche Schreibung ist richtig?", ["Oratio's Auto", "Oratios Auto", "Oratioes Auto"], 1, "Kein Apostroph beim Genitiv-s."),
       mc("„Ihr Hund“, groß geschrieben, bedeutet …", ["Hund von ihr", "Hund von ihnen", "Hund von Ihnen (formell)"], 2, "Groß = Sie-Form.")
     ])
   ] });

@@ -142,7 +142,7 @@ D.add({ id: "a1-vorstellen", lv: "A1", t: ["Bonjour ! Begrüßen und sich vorste
       ["ils / elles", "ils sont", "ils s'appellent"]
     ]),
     ex([
-      ["Je m'appelle Koffi.", "Ich heiße Koffi."],
+      ["Je m'appelle Oratio.", "Ich heiße Oratio."],
       ["Comment tu t'appelles ? – Comment vous appelez-vous ?", "Wie heißt du? – Wie heißen Sie?"],
       ["Je suis allemand. / Je suis allemande.", "Ich bin Deutscher. / Ich bin Deutsche.", "Bei Nationalität und Beruf wird die weibliche Form meist mit -e gebildet."],
       ["J'habite à Berlin.", "Ich wohne in Berlin."],
