@@ -46,7 +46,7 @@ body{background:linear-gradient(180deg,#fff3d6,#ffe3f0 40%,#e3ecff)!important;ba
 @media (hover:hover){.hits a:hover{border-color:var(--acc);background:rgba(var(--accrgb),.08)}}
 .lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:14px}
 .lvcard{position:relative;display:flex;gap:12px;padding:14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--lc) 50%,var(--card));background:linear-gradient(150deg,color-mix(in srgb,var(--lc) 14%,var(--card)),var(--card));color:var(--fg);text-decoration:none;transition:transform .15s,box-shadow .15s}
-.lkb{position:absolute;top:8px;right:12px;font-size:20px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.lvl{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;width:52px}.lkb{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;font-size:28px;line-height:1;background:color-mix(in srgb,var(--lc) 14%,var(--card));border:2px solid color-mix(in srgb,var(--lc) 45%,transparent)}
 .lvcard:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px color-mix(in srgb,var(--lc) 30%,transparent);border-color:var(--lc)}@media (hover:hover){.lvcard:hover{transform:translateY(-3px);box-shadow:0 8px 20px color-mix(in srgb,var(--lc) 30%,transparent);border-color:var(--lc)}}
 .lvcard h2{margin:0 0 4px;font-size:18px}.lvcard p{margin:0 0 8px;font-size:14px;color:var(--muted);line-height:1.4}.lvcard small{color:var(--muted)}
 .lvcard>div{min-width:0}
@@ -182,14 +182,13 @@ button.gi.gs{min-width:3.6em;text-align:center;cursor:pointer;-webkit-appearance
 <body>
 <main id="de"></main>
 <script src="werkzeuge/wz.js?v=52"></script>
-<script src="werkzeuge/fr_engine.js?v=77"></script>
+<script src="werkzeuge/fr_engine.js?v=78"></script>
 <script src="werkzeuge/sprech.js?v=53"></script>
 <script src="werkzeuge/fr_a1.js?v=66"></script>
 <script src="werkzeuge/fr_a1b.js?v=66"></script>
 <script src="werkzeuge/fr_a1c.js?v=2"></script>
 <script src="werkzeuge/fr_a1x.js?v=1"></script>
-<script src="werkzeuge/fr_stub.js?v=3"></script>
-<script src="werkzeuge/fr_ref.js?v=65"></script>
+<script src="werkzeuge/fr_stub.js?v=4"></script>
 <script>
 WZ.kopf("sprachkurse");
 document.documentElement.lang = WZ.lang === "fr" ? "fr" : "de";
