@@ -17,6 +17,7 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 function P(x){ return Array.isArray(x) ? x[I] : x; }
+function oth(x){ if (Array.isArray(x)) return x.map(oth); if (typeof x !== "string" || WZ.lang !== "de") return x; var parts = x.split(/(?<=[.!?])\s+/), keep = parts.filter(function(p){ return !/s'appeler|chauffer|Französisch|französisch|franz\.|frz\.|[Ff]rançais|faux amis|«/.test(p); }); if (keep.length === parts.length) return x; return keep.join(" ").replace(/^\s*(Und|Et)\s*:\s*/, "").replace(/^\*\*[^*]+:\*\*\s*/, ""); }
 function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/\n/g, "<br>"); }
 function plain(s){ return String(P(s) == null ? "" : P(s)).replace(/\*\*|\{\{|\}\}/g, ""); }
 
@@ -183,8 +184,8 @@ function renderBlock(b){
   switch (b.t) {
     case "p": return '<p>' + fmt(b.x) + '</p>';
     case "h": return '<h3>' + fmt(b.x) + '</h3>';
-    case "tip": return '<div class="note tip"><span>💡</span><div>' + fmt(b.x) + '</div></div>';
-    case "warn": return '<div class="note warn"><span>⚠️</span><div>' + fmt(b.x) + '</div></div>';
+    case "tip": return '<div class="note tip"><span>💡</span><div>' + fmt(oth(b.x)) + '</div></div>';
+    case "warn": return '<div class="note warn"><span>⚠️</span><div>' + fmt(oth(b.x)) + '</div></div>';
     case "ul": return '<ul class="ul">' + b.r.map(function(x){ return '<li>' + fmt(x) + '</li>'; }).join("") + '</ul>';
     case "tb": var tbh = b.h.map(function(c){ return noGl(P(c)); }), keep = tbh.map(function(c, i){ return !(IMM && (GLH.test(String(c).replace(/\*/g, "").trim()) || frCol(b.r, i))); });
       if (IMM && !keep.some(Boolean)) keep = keep.map(function(){ return true; });
