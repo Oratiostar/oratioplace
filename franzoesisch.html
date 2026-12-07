@@ -95,7 +95,7 @@ mark{background:color-mix(in srgb,var(--acc2) 55%,transparent);color:inherit;pad
 .nohl mark,.nohl .story b{background:none;padding:0}.nohl mark{font-weight:inherit}
 .ctl{display:flex;gap:8px;flex-wrap:wrap}
 .les,.krass,.card{overflow-wrap:break-word;hyphens:auto}
-@media (max-width:560px){.les table.dt{display:block;max-width:100%;overflow-x:auto}}
+
 .cap{font-size:14px;color:var(--muted);margin:-4px 0 10px}
 .exl{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
 .exl li{padding:8px 12px;border-radius:12px;background:rgba(var(--accrgb),.07);border-left:4px solid var(--acc)}
@@ -184,6 +184,18 @@ button.gi.gs{min-width:3.6em;text-align:center;cursor:pointer;-webkit-appearance
 .gq button.gi.gs,.gq .gi.gs{min-width:2.6em;padding:0 8px 1px;font-size:.88em;line-height:1.25;height:1.45em;border-bottom-width:2px;vertical-align:.1em}
 .gq button.gi.gs.act{box-shadow:0 0 0 1.5px var(--acc)}
 .gq .gi.ok,.gq .gi.bad{border-bottom-width:2px}
+/* Oratio-Update: Tabellen über die ganze Breite, keine Silbentrennung in Tabellen/Dialogen, ruhige Dialogfarben */
+.les table.dt,article.les table.dt{display:table!important;width:100%;max-width:100%}
+.les .dt th,.les .dt td,.dlg .ln,.fhl td,.rbox li{hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:break-word;word-break:normal}
+.dt.c2 td:first-child,.dt.c2 th:first-child{width:38%}
+.dt td:empty::after{content:"";}
+@media (max-width:560px){.les .dt th,.les .dt td{padding:6px 7px;font-size:13.5px;line-height:1.35}.les .dt th{white-space:normal}.les .dt td.de,.les .dt.voc td{white-space:normal}}
+.ln.a{background:color-mix(in srgb,#3f7fc4 13%,var(--card));border-left:4px solid #3f7fc4;border-radius:6px 16px 16px 16px}
+.ln.b{background:color-mix(in srgb,#e39b2d 18%,var(--card));border-right:4px solid #e39b2d;border-radius:16px 6px 16px 16px}
+.ln.a>b{color:#2b6cb0;opacity:1}.ln.b>b{color:#b45f06;opacity:1}
+:root[data-theme="dark"] .ln.a>b{color:#8db8ea}:root[data-theme="dark"] .ln.b>b{color:#f0b862}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ln.a>b{color:#8db8ea}:root:not([data-theme="light"]) .ln.b>b{color:#f0b862}}
+.dlg .de{font-weight:500}.dlg .ln{padding:8px 14px 10px}
 </style>
 <style id="bildbuch">
 article.les figure.bild,.bild{margin:26px auto;padding:14px 4px 12px;border:0;border-top:1px solid var(--rule,#d8cba9);border-bottom:1px solid var(--rule,#d8cba9);border-radius:0;background:transparent;max-width:680px;text-align:center}
@@ -200,7 +212,7 @@ article.les figure.bild,.bild{margin:26px auto;padding:14px 4px 12px;border:0;bo
 <body>
 <main id="de"></main>
 <script src="werkzeuge/wz.js?v=55"></script>
-<script src="werkzeuge/en_core.js?v=2"></script><script>if(WZ.lang==="en"){document.write('<script src="werkzeuge/en_ui.js?v=2"><\/script><script src="werkzeuge/en_fr_a1.js?v=2"><\/script><script src="werkzeuge/en_fr_stub.js?v=1"><\/script>')}</script><script src="werkzeuge/fr_engine.js?v=97"></script>
+<script src="werkzeuge/en_core.js?v=3"></script><script>if(WZ.lang==="en"){document.write('<script src="werkzeuge/en_ui.js?v=2"><\/script><script src="werkzeuge/en_fr_a1.js?v=3"><\/script><script src="werkzeuge/en_fr_stub.js?v=1"><\/script>')}</script><script>if(WZ.lang==="fr"){document.write('<script src="werkzeuge/fx_fr_a1.js?v=2"><\/script>')}</script><script src="werkzeuge/fr_engine.js?v=98"></script>
 <script src="werkzeuge/sprech.js?v=53"></script>
 <script src="werkzeuge/fr_a1.js?v=67"></script>
 <script src="werkzeuge/fr_a1b.js?v=66"></script>

@@ -2451,3 +2451,32 @@
 "1pkmnq6":"French numbers are said in groups of two: 06 12 34 56 78 = zéro six, douze, trente-quatre …",
 "9kfexk":"Age is expressed with **avoir**, not être!"
 }); })();
+/*SX-BEGIN*/
+EN.add({"h94mzu":"For nationality and profession the feminine is mostly formed with -e.",
+"1barv0o":"Useful phrases: getting to know each other",
+"6hvrum":"Only the first is called **le premier**, otherwise the normal number is used: le deux, le trois …",
+"1xrvius":"He starts on Tuesday (demain).",
+"1lw5uy3":"24-hour clock = official.",
+"1f19ib0":"In spoken French the ne is often dropped: Je parle pas allemand.",
+"lkuazl":"He asks what Oratio is ordering.",
+"12kdbxy":"Est-ce que + statement.",
+"1chg9nc":"Question word + est-ce que + statement.",
+"o58m5d":"de + name = possession.",
+"96unec":"Colours come after the noun.",
+"ihumuu":"**savoir** = to have learnt something (ability), **pouvoir** = possibility/permission.",
+"h6weo":"The class applauds.",
+"1j5f2hk":"Useful phrases: daily routine",
+"ut1o5s":"ne + reflexive pronoun + verb + pas.",
+"mjmi83":"After quantities: de without an article.",
+"rykcmj":"More about housing",
+"1nck92t":"Useful phrases: on the way",
+"4dt14f":"Stations without an article.",
+"1mgos1s":"tout droit = straight ahead.",
+"1wuy8n6":"Yes: 38 degrees.",
+"3qcrsz":"green cross.",
+"flbaa3":"Get well soon.",
+"160tfo8":"Useful phrases: shopping",
+"si1nic":"black.",
+"1umxwn7":"France: day/month/year.",
+"wgweui":"Day/month/year."});
+/*SX-END*/
