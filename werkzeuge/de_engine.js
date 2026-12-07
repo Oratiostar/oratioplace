@@ -38,7 +38,7 @@ DE.gn = function(s, a, e){ return { k: "gap", n: 1, s: s, a: [].concat(a), e: e 
 DE.krass = function(items){ return { t: "krass", r: items }; };
 DE.tief = function(title, items){ return { t: "tief", x: title, r: items }; };
 DE.lz = function(items){ return { t: "lz", r: items }; };
-DE.bild = function(title, svg, cap){ return { t: "bild", x: title, svg: svg, c: cap }; };
+DE.bild = function(title, svg, cap, after, off){ return { t: "bild", x: title, svg: svg, c: cap, after: after, off: off }; };
 DE.fehler = function(title, rows){ return { t: "fehler", x: title, r: rows }; };
 DE.box = function(title, items){ return { t: "box", x: title, r: items }; };
 DE.hoer = function(text, q, o, a, e){ return { k: "hoer", s: text, q: q, o: o, a: a, e: e }; };
@@ -47,6 +47,8 @@ DE.diktat = function(text, e){ return { k: "diktat", s: text, e: e }; };
 /* Bestehende Lektion in der Tiefe erweitern: neue Blöcke kommen vor „Krass“/„Tief“, neue Übungsgruppen vor die Profi-Aufgaben. */
 DE.extend = function(id, add){
   var l = DE.lessons.filter(function(x){ return x.id === id && !x.locked; })[0]; if (!l) return;
+  if (add.b && add.b.length) { l.b = l.b || []; var pos = add.b.filter(function(b){ return b.after; }); add = { b: add.b.filter(function(b){ return !b.after; }), x: add.x, v: add.v };
+    pos.forEach(function(p){ var k = -1; l.b.forEach(function(b, j){ if (k < 0 && b.t !== "bild" && b.t !== "story" && b.t !== "lz" && JSON.stringify(b).indexOf(p.after) > -1) k = j; }); if (k < 0) { var kk = -1; l.b.forEach(function(b, j){ if (kk < 0 && (b.t === "krass" || b.t === "tief")) kk = j; }); k = (kk < 0 ? l.b.length : kk) - 1; } l.b.splice(k + 1 + (p.off || 0), 0, p); }); }
   if (add.b && add.b.length) { l.b = l.b || []; var at = -1; l.b.forEach(function(b, k){ if (at < 0 && (b.t === "krass" || b.t === "tief")) at = k; }); if (at < 0) at = l.b.length; l.b.splice.apply(l.b, [at, 0].concat(add.b)); }
   if (add.x && add.x.length) { l.x = l.x || []; var last = l.x[l.x.length - 1], pro = last && /🔥/.test(String(last.t && last.t[0] || "")); if (pro) l.x.splice.apply(l.x, [l.x.length - 1, 0].concat(add.x)); else l.x = l.x.concat(add.x); }
   if (add.v && add.v.length) { l.b = l.b || []; var vi = -1; l.b.forEach(function(b, k){ if (b.t === "voc" && b.x === add.v[0].x) vi = k; }); if (vi > -1) l.b[vi].r = l.b[vi].r.concat(add.v[0].r); else { var at2 = -1; l.b.forEach(function(b, k){ if (at2 < 0 && (b.t === "krass" || b.t === "tief")) at2 = k; }); if (at2 < 0) at2 = l.b.length; l.b.splice.apply(l.b, [at2, 0].concat(add.v)); } }
