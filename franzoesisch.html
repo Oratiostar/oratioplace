@@ -102,9 +102,9 @@ mark{background:color-mix(in srgb,var(--acc2) 55%,transparent);color:inherit;pad
 .exl .de,.dlg .de{font-weight:600}.tr{display:block;color:var(--muted);font-size:14.5px}.nt{display:block;font-size:14px;color:var(--muted);font-style:italic}
 .say{border:0;background:transparent;cursor:pointer;font-size:16px;padding:0 4px;border-radius:8px;vertical-align:middle}@media (hover:hover){.say:hover{background:rgba(var(--accrgb),.18)}}
 .dlg{display:grid;gap:6px;margin:10px 0}
-.ln{display:flex;gap:10px;padding:8px 12px;border-radius:14px;max-width:92%}
+.ln{display:flex;flex-direction:column;gap:0;padding:9px 14px 10px;border-radius:14px;max-width:92%}
 .ln.a{background:rgba(var(--accrgb),.1);justify-self:start}.ln.b{background:color-mix(in srgb,var(--acc2) 20%,var(--card));justify-self:end}
-.ln>b{flex:none;min-width:2.2em}.ln>div{min-width:0}
+.ln>b{flex:none;line-height:1.2;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);opacity:.9}.ln.b>b{text-align:right}.ln.b>div{text-align:left}.ln>div{min-width:0}
 .exs .xgp{margin-bottom:18px}
 .ei{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card)}
 .ei.ok{border-color:#2f9e44}.ei.bad{border-color:#e03131}
@@ -199,19 +199,19 @@ article.les figure.bild,.bild{margin:26px auto;padding:14px 4px 12px;border:0;bo
 </head>
 <body>
 <main id="de"></main>
-<script src="werkzeuge/wz.js?v=53"></script>
-<script src="werkzeuge/fr_engine.js?v=88"></script>
+<script src="werkzeuge/wz.js?v=55"></script>
+<script src="werkzeuge/en_core.js?v=2"></script><script>if(WZ.lang==="en"){document.write('<script src="werkzeuge/en_ui.js?v=2"><\/script><script src="werkzeuge/en_fr_a1.js?v=2"><\/script><script src="werkzeuge/en_fr_stub.js?v=1"><\/script>')}</script><script src="werkzeuge/fr_engine.js?v=97"></script>
 <script src="werkzeuge/sprech.js?v=53"></script>
-<script src="werkzeuge/fr_a1.js?v=66"></script>
+<script src="werkzeuge/fr_a1.js?v=67"></script>
 <script src="werkzeuge/fr_a1b.js?v=66"></script>
 <script src="werkzeuge/fr_a1c.js?v=2"></script>
-<script src="werkzeuge/emoji.js?v=2"></script><script src="werkzeuge/bilder.js?v=6"></script>
+<script src="werkzeuge/emoji.js?v=2"></script><script src="werkzeuge/bilder.js?v=7"></script>
 <script src="werkzeuge/fr_a1x.js?v=1"></script>
 <script src="werkzeuge/fr_a1z.js?v=2"></script><script src="werkzeuge/fr_a1v.js?v=1"></script>
 <script src="werkzeuge/fr_stub.js?v=7"></script>
 <script>
 WZ.kopf("sprachkurse");
-document.documentElement.lang = WZ.lang === "fr" ? "fr" : "de";
+document.documentElement.lang = WZ.lang;
 FZ.start();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
