@@ -48,7 +48,7 @@ DE.diktat = function(text, e){ return { k: "diktat", s: text, e: e }; };
 DE.extend = function(id, add){
   var l = DE.lessons.filter(function(x){ return x.id === id && !x.locked; })[0]; if (!l) return;
   if (add.b && add.b.length) { l.b = l.b || []; var pos = add.b.filter(function(b){ return b.after; }); add = { b: add.b.filter(function(b){ return !b.after; }), x: add.x, v: add.v };
-    pos.forEach(function(p){ var k = -1; l.b.forEach(function(b, j){ if (k < 0 && b.t !== "bild" && b.t !== "story" && b.t !== "lz" && JSON.stringify(b).indexOf(p.after) > -1) k = j; }); if (k < 0) { var kk = -1; l.b.forEach(function(b, j){ if (kk < 0 && (b.t === "krass" || b.t === "tief")) kk = j; }); k = (kk < 0 ? l.b.length : kk) - 1; } l.b.splice(k + 1 + (p.off || 0), 0, p); }); }
+    pos.forEach(function(p){ if (l.b.some(function(q){ return q.t === "bild" && q.svg === p.svg && JSON.stringify(q.x) === JSON.stringify(p.x); })) return; var k = -1; l.b.forEach(function(b, j){ if (k < 0 && b.t !== "bild" && b.t !== "story" && b.t !== "lz" && JSON.stringify(b).indexOf(p.after) > -1) k = j; }); if (k < 0) { var kk = -1; l.b.forEach(function(b, j){ if (kk < 0 && (b.t === "krass" || b.t === "tief")) kk = j; }); k = (kk < 0 ? l.b.length : kk) - 1; } l.b.splice(k + 1 + (p.off || 0), 0, p); }); }
   if (add.b && add.b.length) { l.b = l.b || []; var at = -1; l.b.forEach(function(b, k){ if (at < 0 && (b.t === "krass" || b.t === "tief")) at = k; }); if (at < 0) at = l.b.length; l.b.splice.apply(l.b, [at, 0].concat(add.b)); }
   if (add.x && add.x.length) { l.x = l.x || []; var last = l.x[l.x.length - 1], pro = last && /🔥/.test(String(last.t && last.t[0] || "")); if (pro) l.x.splice.apply(l.x, [l.x.length - 1, 0].concat(add.x)); else l.x = l.x.concat(add.x); }
   if (add.v && add.v.length) { l.b = l.b || []; var vi = -1; l.b.forEach(function(b, k){ if (b.t === "voc" && b.x === add.v[0].x) vi = k; }); if (vi > -1) l.b[vi].r = l.b[vi].r.concat(add.v[0].r); else { var at2 = -1; l.b.forEach(function(b, k){ if (at2 < 0 && (b.t === "krass" || b.t === "tief")) at2 = k; }); if (at2 < 0) at2 = l.b.length; l.b.splice.apply(l.b, [at2, 0].concat(add.v)); } }
@@ -389,7 +389,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "4", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "5", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "", price: "15,99 €" }, a2: { url: "https://payhip.com/b/T8qjt", price: "9,99 €" }, b1: { url: "https://payhip.com/b/smPrZ", price: "9,99 €" }, b2: { url: "https://payhip.com/b/w3n1m", price: "9,99 €" }, c1: { url: "https://payhip.com/b/p1wNg", price: "9,99 €" }, alle: { url: "https://payhip.com/b/Jaw4F", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

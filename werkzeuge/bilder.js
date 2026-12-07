@@ -130,7 +130,7 @@ function sentence(cells, label){
   var s = "", x = 8, pos = 1;
   var tot = cells.reduce(function(a, c){ return a + Math.max(48, String(c.t).length * 8.4 + 22); }, 0) + (cells.length - 1) * 6, k = tot > 344 ? 344 / tot : 1;
   cells.forEach(function(c){ var w = Math.max(48, String(c.t).length * 8.4 + 22) * k, col = c.r === "v" ? C.r : c.r === "s" ? C.b : c.r === "o" ? C.o : C.k;
-    s += R(x, 30, w, 38, col, { fo: .17, st: col, r: 9 }) + T(x + w / 2, 54, c.t, { s: 13 * (k < .9 ? .88 : 1), w: 700 }) + T(x + w / 2, 20, c.n || pos, { s: 12, w: 800, f: col }) ; x += w + 6 * k; pos++; });
+    s += R(x, 30, w, 38, col, { fo: .17, st: col, r: 9 }) + T(x + w / 2, 54, c.t, { s: 13 * (k < .9 ? .88 : 1), w: 700 }) + T(x + w / 2, 20, c.n != null ? c.n : pos, { s: 12, w: 800, f: col }) ; x += w + 6 * k; pos++; });
   return svg(360, 84, s, label || "Satzbau");
 }
 /* Satzklammer: cells [{t, r}] – r "a" erstes Verb, "b" zweites Verb */
@@ -184,5 +184,35 @@ function pillars(items, roof){
 function keypad(){ var s = R(110, 4, 140, 190, FILL, { st: "currentColor", sw: 3, r: 20 }) + R(122, 16, 116, 28, C.b, { fo: .15, r: 6 }) + T(180, 36, "0151 …", { s: 14, w: 800 }), k = ["1", "2 ABC", "3 DEF", "4 GHI", "5 JKL", "6 MNO", "7 PQRS", "8 TUV", "9 WXYZ", "*", "0", "#"]; k.forEach(function(t, i){ var x = 122 + (i % 3) * 40, y = 52 + Math.floor(i / 3) * 34; s += R(x, y, 36, 30, "rgba(128,128,128,.18)", { r: 8 }) + T(x + 18, y + 20, t.split(" ")[0], { s: 14, w: 800 }) + (t.split(" ")[1] ? T(x + 18, y + 27, t.split(" ")[1], { s: 5.5, w: 600, o: .7 }) : ""); }); return svg(360, 200, s, "Telefon"); }
 /* Wage / Geld */
 function money(items){ var s = "", n = items.length, w = 360 / n; items.forEach(function(it, i){ var x = i * w + w / 2; s += it[2] === "c" ? Ci(x, 40, 24, C.y, { st: C.o, sw: 3 }) + T(x, 46, it[0], { s: 15, w: 800, f: "#6b4a00" }) : R(x - 34, 16, 68, 40, C.g, { fo: .22, st: C.g, r: 6 }) + T(x, 42, it[0], { s: 16, w: 800 }) + T(x, 84, it[1], { s: 11.5, w: 700 }); if (it[2] === "c") s += T(x, 84, it[1], { s: 11.5, w: 700 }); }); return svg(360, 96, s, "Geld"); }
-window.OB = { svg: svg, clock: clocks, week: week, months: months, body: body, tree: tree, rooms: rooms, prep: prep, map: map, timeline: timeline, flow: flow, sentence: sentence, klammer: klammer, grid: grid, colors: colors, bars: bars, bins: bins, cards: cards, pillars: pillars, keypad: keypad, money: money };
+
+/* wo? / wohin? : L = {wo, wohin, dat, akk, ex1, ex2} */
+function wohin(L){
+  function table(x){ return R(x, 92, 76, 10, "rgba(240,140,0,.4)", { st: C.o, sw: 2.5, r: 3 }) + Lm(x + 8, 102, x + 8, 134, C.o, 4) + Lm(x + 68, 102, x + 68, 134, C.o, 4); }
+  var s = R(4, 4, 172, 188, FILL, { st: "rgba(128,128,128,.35)", sw: 1.5, r: 12 }) + R(184, 4, 172, 188, FILL, { st: "rgba(128,128,128,.35)", sw: 1.5, r: 12 });
+  s += table(26) + Ci(64, 80, 11, C.r, { st: "#8b1e1e", sw: 1.5 }) + T(90, 30, L.wo, { s: 20, w: 800, f: C.b }) + T(90, 50, L.dat, { s: 13, w: 700, f: C.k }) + T(90, 158, L.ex1, { s: 12, w: 700 }) + T(90, 176, "⏸", { s: 14 });
+  s += table(206) + Ci(214, 56, 11, C.r, { st: "#8b1e1e", sw: 1.5 }) + arrow(226, 62, 246, 84, C.r) + T(270, 30, L.wohin, { s: 20, w: 800, f: C.g }) + T(270, 50, L.akk, { s: 13, w: 700, f: C.k }) + T(270, 158, L.ex2, { s: 12, w: 700 }) + T(270, 176, "➜", { s: 14 });
+  return svg(360, 198, s, "wo? wohin?");
+}
+function rowCells(cells, y){
+  var tot = cells.reduce(function(a, c){ return a + Math.max(44, String(c.t).length * 8.2 + 20); }, 0) + (cells.length - 1) * 6, k = tot > 344 ? 344 / tot : 1, x = 8, s = "";
+  cells.forEach(function(c){ var w = Math.max(44, String(c.t).length * 8.2 + 20) * k, col = c.r === "v" ? C.r : c.r === "s" ? C.b : c.r === "o" ? C.o : c.r === "g" ? C.g : C.k;
+    s += R(x, y + 14, w, 34, col, { fo: .17, st: col, r: 9 }) + T(x + w / 2, y + 36, c.t, { s: 12.5 * (k < .9 ? .88 : 1), w: 700 }) + (c.n ? T(x + w / 2, y + 9, c.n, { s: 10, w: 800, f: col }) : ""); x += w + 6 * k; });
+  return s;
+}
+/* zwei Sätze untereinander mit Pfeil: a, b = Zellen; la, lb = Beschriftungen */
+function duo(a, b, la, lb, mid){
+  var s = T(8, 12, la, { a: "start", s: 11.5, w: 800, f: C.k }) + rowCells(a, 22) + arrow(180, 78, 180, 100, C.k) + T(196, 94, mid || "", { a: "start", s: 11, w: 700, f: C.k }) + T(8, 118, lb, { a: "start", s: 11.5, w: 800, f: C.k }) + rowCells(b, 128);
+  return svg(360, 186, s, "Umformung");
+}
+/* E-Mail: L = {betreff, anrede, text, gruss, name, von, an, bt} */
+function mail(L){
+  var s = R(8, 6, 344, 196, "var(--card,#fff)", { st: "currentColor", sw: 2.5, r: 10 }) + R(8, 6, 344, 28, C.b, { fo: .15, r: 10 }) + T(20, 25, "✉️  " + L.bt, { a: "start", s: 13, w: 800 });
+  s += T(20, 52, L.an, { a: "start", s: 11.5, w: 600, o: .75 }) + Lm(20, 60, 340, 60, C.k, 1);
+  s += R(14, 66, 332, 22, C.o, { fo: .18, r: 6 }) + T(24, 82, L.betreff, { a: "start", s: 12, w: 800 });
+  s += R(14, 96, 332, 22, C.g, { fo: .18, r: 6 }) + T(24, 112, L.anrede, { a: "start", s: 12, w: 700 });
+  s += R(14, 124, 332, 40, C.b, { fo: .1, r: 6 }) + T(24, 140, L.text, { a: "start", s: 12, w: 600 }) + Lm(24, 150, 250, 150, C.k, 2, "2 4") + Lm(24, 157, 200, 157, C.k, 2, "2 4");
+  s += R(14, 170, 332, 28, C.r, { fo: .15, r: 6 }) + T(24, 183, L.gruss, { a: "start", s: 12, w: 700 }) + T(24, 195, L.name, { a: "start", s: 11, w: 600 });
+  return svg(360, 208, s, "E-Mail");
+}
+window.OB = { wohin: wohin, duo: duo, mail: mail, svg: svg, clock: clocks, week: week, months: months, body: body, tree: tree, rooms: rooms, prep: prep, map: map, timeline: timeline, flow: flow, sentence: sentence, klammer: klammer, grid: grid, colors: colors, bars: bars, bins: bins, cards: cards, pillars: pillars, keypad: keypad, money: money };
 })();
