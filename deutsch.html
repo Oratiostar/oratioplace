@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Oratio">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Deutschkurs von A1 bis C1 für Französischsprachige: A1, Grammatik und Nachschlage-Bereich kostenlos, A2–C1 mit Zugang. Cours d'allemand : A1 gratuit, A2–C1 avec accès.">
+<meta name="description" content="Deutschkurs von A1 bis C1 für Französischsprachige: A1 und Nachschlage-Bereich kostenlos, Grammatik und A2–C1 mit Zugang. Cours d'allemand : A1 gratuit, grammaire et A2–C1 avec accès.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oratio Place">
 <meta property="og:title" content="Deutschkurs – Oratio Place">
@@ -45,7 +45,8 @@ body{background:linear-gradient(180deg,#fff3d6,#ffe3f0 40%,#e3ecff)!important;ba
 .hits a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--fg)}
 @media (hover:hover){.hits a:hover{border-color:var(--acc);background:rgba(var(--accrgb),.08)}}
 .lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:14px}
-.lvcard{display:flex;gap:12px;padding:14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--lc) 50%,var(--card));background:linear-gradient(150deg,color-mix(in srgb,var(--lc) 14%,var(--card)),var(--card));color:var(--fg);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.lvcard{position:relative;display:flex;gap:12px;padding:14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--lc) 50%,var(--card));background:linear-gradient(150deg,color-mix(in srgb,var(--lc) 14%,var(--card)),var(--card));color:var(--fg);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.lkb{position:absolute;top:8px;right:12px;font-size:20px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .lvcard:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px color-mix(in srgb,var(--lc) 30%,transparent);border-color:var(--lc)}@media (hover:hover){.lvcard:hover{transform:translateY(-3px);box-shadow:0 8px 20px color-mix(in srgb,var(--lc) 30%,transparent);border-color:var(--lc)}}
 .lvcard h2{margin:0 0 4px;font-size:18px}.lvcard p{margin:0 0 8px;font-size:14px;color:var(--muted);line-height:1.4}.lvcard small{color:var(--muted)}
 .lvcard>div{min-width:0}
@@ -169,18 +170,13 @@ button.gi.gs{min-width:3.6em;text-align:center;cursor:pointer;-webkit-appearance
 <body>
 <main id="de"></main>
 <script src="werkzeuge/wz.js?v=52"></script>
-<script src="werkzeuge/de_engine.js?v=82"></script>
+<script src="werkzeuge/de_engine.js?v=83"></script>
 <script src="werkzeuge/sprech.js?v=53"></script>
 <script src="werkzeuge/de_a1.js?v=73"></script>
 <script src="werkzeuge/de_a1b.js?v=73"></script>
-<script src="werkzeuge/de_stub.js?v=1"></script>
+<script src="werkzeuge/de_stub.js?v=2"></script>
 <script src="werkzeuge/de_ref.js?v=52"></script>
 <script src="werkzeuge/de_ref2.js?v=53"></script>
-<script src="werkzeuge/de_g1.js?v=52"></script>
-<script src="werkzeuge/de_g2.js?v=52"></script>
-<script src="werkzeuge/de_g3.js?v=52"></script>
-<script src="werkzeuge/de_g4.js?v=52"></script>
-<script src="werkzeuge/de_g5.js?v=61"></script>
 <script>
 WZ.kopf("deutsch");
 document.documentElement.lang = WZ.lang === "fr" ? "fr" : "de";

@@ -251,9 +251,9 @@ function pct(k){ var ls = lessonsOf(k); if (!ls.length) return 0; return Math.ro
 function home(){
   var tot = DE.lessons.filter(function(l){ return !isRef(l.lv); }).length, dn = DE.lessons.filter(function(l){ return !isRef(l.lv) && prog[l.id] && prog[l.id].done; }).length;
   root.innerHTML = crumb([[L("Deutschkurs", "Cours d'allemand")]]) +
-    '<section class="dhero"><div class="dh-t"><h1>' + L("Deutschkurs von A1 bis C1", "Cours d'allemand de A1 à C1") + '</h1><p>' + L("Ein Kurs zum Lernen und Nachschlagen (A1, Grammatik und Nachschlage-Bereich kostenlos, A2 bis C1 mit Zugangscode): Erklärungen, Tabellen, Beispiele zum Anhören und Übungen mit Sofort-Korrektur. Gemacht für Französischsprachige – die höheren Stufen, die komplette Grammatik und der Nachschlage-Bereich helfen auch Muttersprachlern.", "Un cours pour apprendre et consulter (A1, grammaire et référence gratuits, A2 à C1 avec code d\'accès) : explications, tableaux, exemples à écouter et exercices corrigés tout de suite. Conçu pour les francophones – les niveaux avancés, la grammaire complète et la section Référence aident aussi les germanophones.") + '</p><div class="dh-s"><span>' + dn + ' / ' + tot + ' ' + L("Lektionen geschafft", "leçons terminées") + '</span></div></div><div class="dh-f" aria-hidden="true"><svg viewBox="0 0 150 100" width="150" height="100"><g transform="rotate(-6 40 40)"><rect x="6" y="14" width="68" height="16" fill="#111"/><rect x="6" y="30" width="68" height="16" fill="#dd0000"/><rect x="6" y="46" width="68" height="16" fill="#ffce00"/></g><g transform="rotate(5 110 50)"><rect x="76" y="30" width="22" height="48" fill="#0055a4"/><rect x="98" y="30" width="22" height="48" fill="#fff"/><rect x="120" y="30" width="22" height="48" fill="#ef4135"/></g><text x="8" y="94" font-family="Georgia,serif" font-weight="800" font-size="26" fill="#fff">Ä ö ß ü</text></svg></div></section>' +
+    '<section class="dhero"><div class="dh-t"><h1>' + L("Deutschkurs von A1 bis C1", "Cours d'allemand de A1 à C1") + '</h1><p>' + L("Ein Kurs zum Lernen und Nachschlagen (A1 und Nachschlage-Bereich kostenlos, Grammatik und A2 bis C1 mit Zugangscode): Erklärungen, Tabellen, Beispiele zum Anhören und Übungen mit Sofort-Korrektur. Gemacht für Französischsprachige – die höheren Stufen, die komplette Grammatik und der Nachschlage-Bereich helfen auch Muttersprachlern.", "Un cours pour apprendre et consulter (A1 et référence gratuits, grammaire et A2 à C1 avec code d\'accès) : explications, tableaux, exemples à écouter et exercices corrigés tout de suite. Conçu pour les francophones – les niveaux avancés, la grammaire complète et la section Référence aident aussi les germanophones.") + '</p><div class="dh-s"><span>' + dn + ' / ' + tot + ' ' + L("Lektionen geschafft", "leçons terminées") + '</span></div></div><div class="dh-f" aria-hidden="true"><svg viewBox="0 0 150 100" width="150" height="100"><g transform="rotate(-6 40 40)"><rect x="6" y="14" width="68" height="16" fill="#111"/><rect x="6" y="30" width="68" height="16" fill="#dd0000"/><rect x="6" y="46" width="68" height="16" fill="#ffce00"/></g><g transform="rotate(5 110 50)"><rect x="76" y="30" width="22" height="48" fill="#0055a4"/><rect x="98" y="30" width="22" height="48" fill="#fff"/><rect x="120" y="30" width="22" height="48" fill="#ef4135"/></g><text x="8" y="94" font-family="Georgia,serif" font-weight="800" font-size="26" fill="#fff">Ä ö ß ü</text></svg></div></section>' +
     '<div class="card srch"><input id="dS" class="in" type="search" placeholder="' + L("Suchen: z. B. Dativ, Konjunktiv, Perfekt, weil, Artikel …", "Chercher : p. ex. datif, subjonctif, parfait, weil, article …") + '" aria-label="' + L("Suchen", "Chercher") + '"><div id="dSR"></div></div>' +
-    '<div class="lvgrid">' + LV.map(function(v){ var ls = lessonsOf(v[0]), p = pct(v[0]); return '<a class="lvcard" href="#/' + v[0] + '" style="--lc:' + v[3] + '">' + badge(v[0]) + '<div><h2>' + esc(v[1][I]) + '</h2><p>' + esc(v[2][I]) + '</p><div class="pb"><i style="width:' + p + '%"></i></div><small>' + (ls.length ? ls.length + ' ' + L(isRef(v[0]) ? "Seiten" : "Lektionen", isRef(v[0]) ? "pages" : "leçons") + (!isRef(v[0]) ? ' · ' + p + ' %' : "") : L("Kommt bald", "Bientôt")) + '</small></div></a>'; }).join("") + '</div>' +
+    '<div class="lvgrid">' + LV.map(function(v){ var ls = lessonsOf(v[0]), p = pct(v[0]); return '<a class="lvcard" href="#/' + v[0] + '" style="--lc:' + v[3] + '">' + (ls.some(function(x){ return x.locked; }) ? '<span class="lkb" aria-hidden="true">🔒</span>' : "") + badge(v[0]) + '<div><h2>' + esc(v[1][I]) + '</h2><p>' + esc(v[2][I]) + '</p><div class="pb"><i style="width:' + p + '%"></i></div><small>' + (ls.length ? ls.length + ' ' + (v[0] === "G" ? L("Kapitel", "chapitres") : L(isRef(v[0]) ? "Seiten" : "Lektionen", isRef(v[0]) ? "pages" : "leçons")) + (!isRef(v[0]) ? ' · ' + p + ' %' : "") + (ls.some(function(x){ return x.locked; }) ? ' · 🔒 ' + L("gesperrt", "verrouillé") : "") : L("Kommt bald", "Bientôt")) + '</small></div></a>'; }).join("") + '</div>' +
     '<div class="card"><h2 style="margin-top:0">' + L("So lernst du am besten", "Comment bien apprendre") + '</h2><ul class="ul"><li>' + L("**Jeden Tag etwas** ist besser als einmal pro Woche viel: 15 bis 20 Minuten reichen.", "**Un peu chaque jour** vaut mieux que beaucoup une fois par semaine : 15 à 20 minutes suffisent.") + '</li><li>' + L("**Laut sprechen**: Schalte oben rechts „Aussprache“ ein, dann erscheint bei jedem Satz ein 🔊 zum Anhören.", "**Parler à voix haute** : active « Prononciation » en haut à droite, un 🔊 apparaît alors à chaque phrase.") + '</li><li>' + L("**Nomen immer mit Artikel lernen** – „der Tisch“, nicht nur „Tisch“.", "**Toujours apprendre les noms avec leur article** – « der Tisch », pas seulement « Tisch ».") + '</li><li>' + L("**Fehler sind normal.** Die Übungen zeigen dir sofort die richtige Lösung und den Grund.", "**Les erreurs sont normales.** Les exercices te montrent aussitôt la bonne réponse et la raison.") + '</li><li>' + L("Der Fortschritt wird nur in diesem Browser gespeichert – nichts wird hochgeladen.", "La progression est enregistrée uniquement dans ce navigateur – rien n'est envoyé.") + '</li></ul>' +
     '<div class="row"><a class="btn sm" href="#/k/all">🃏 ' + L("Vokabelkarten (alle)", "Cartes de vocabulaire (toutes)") + '</a> <a class="btn sm" href="#/l/r-redewendungen">💬 ' + L("Redewendungen", "Expressions idiomatiques") + '</a> <a class="btn sm" href="#/l/r-sprichwoerter">📜 ' + L("Sprichwörter", "Proverbes") + '</a><button class="btn sm" id="dRst">' + L("Fortschritt zurücksetzen", "Réinitialiser la progression") + '</button></div></div>';
   root.innerHTML = root.innerHTML.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -279,8 +279,10 @@ function level(k){
   var ls = lessonsOf(k);
   root.innerHTML = crumb([[L("Deutschkurs", "Cours d'allemand"), "#/"], [k + " – " + v[1][I]]]) +
     '<section class="lvhead" style="--lc:' + v[3] + '">' + badge(k) + '<div><h1>' + (isRef(k) ? "" : k + " – ") + esc(v[1][I]) + '</h1><p>' + esc(v[2][I]) + '</p></div></section>' +
+    (ls.some(function(x){ return x.locked; }) ? '<article class="card les">' + unlockBox(k) + '</article>' : "") +
     (ls.length ? '<ol class="llist">' + ls.map(function(l, i){ var d = prog[l.id] || {}; return '<li><a class="lrow' + (d.done ? " done" : "") + '" href="#/l/' + l.id + '"><span class="ln">' + (isRef(k) ? "•" : i + 1) + '</span><span class="lt"><b>' + esc(l.t[I]) + '</b><small>' + esc(P(l.s || "")) + '</small></span><span class="ls">' + (l.locked ? "🔒" : d.done ? "✓" + (d.best != null ? " " + d.best + " %" : "") : "") + '</span></a></li>'; }).join("") + '</ol>' : '<div class="card"><p>' + L("Dieser Bereich wird gerade gebaut und kommt bald.", "Cette section est en cours de construction et arrive bientôt.") + '</p></div>') +
     '<p><a class="btn sm" href="#/">← ' + L("Zur Übersicht", "Retour à l'accueil") + '</a></p>';
+  if (ls.some(function(x){ return x.locked; })) bindUnlock(k);
 }
 
 function lesson(id){
@@ -348,8 +350,8 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "1", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1"],
-  shop: { a2: { url: "https://payhip.com/b/UO5mh", price: "9,99 €" }, b1: { url: "https://payhip.com/b/yId6z", price: "9,99 €" }, b2: { url: "https://payhip.com/b/3w6NP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/kF2E3", price: "9,99 €" }, alle: { url: "https://payhip.com/b/5K0f8", price: "29,99 €" } } };
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "1", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g"],
+  shop: { g: { url: "", price: "15,99 €" }, a2: { url: "https://payhip.com/b/UO5mh", price: "9,99 €" }, b1: { url: "https://payhip.com/b/yId6z", price: "9,99 €" }, b2: { url: "https://payhip.com/b/3w6NP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/kF2E3", price: "9,99 €" }, alle: { url: "https://payhip.com/b/5K0f8", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }
 function proB2U(b){ var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
@@ -415,28 +417,34 @@ function proStart(){
 function shopHtml(lv){
   var sh = DE.PRO.shop || {}, one = sh[lv.toLowerCase()] || {}, all = sh.alle || {};
   function b(o, label, go){ return o.url ? '<a class="btn' + (go ? " go" : "") + '" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + label + (o.price ? " · " + esc(o.price) : "") + '</a>' : ""; }
-  var a = b(one, L("Nur " + lv + " kaufen", "Acheter seulement " + lv), false), c = b(all, L("Alle Stufen A2–C1 kaufen", "Acheter tous les niveaux A2–C1"), true);
+  var gr = lv === "G", a = b(one, gr ? L("Nur die Grammatik kaufen", "Acheter seulement la grammaire") : L("Nur " + lv + " kaufen", "Acheter seulement " + lv), false), c = b(all, L("Gesamtpaket kaufen (A2–C1 + Grammatik)", "Acheter le pack complet (A2–C1 + grammaire)"), true);
   if (!a && !c) return '<p class="muted">' + L("Der Kauf des Zugangs folgt in Kürze.", "L'achat de l'accès arrive bientôt.") + '</p>';
-  return '<div class="row" style="gap:10px;flex-wrap:wrap;margin:8px 0">' + a + c + '</div>' + (c ? '<p class="muted">' + L("Das Gesamtpaket schaltet A2, B1, B2 und C1 frei.", "Le pack complet débloque A2, B1, B2 et C1.") + '</p>' : "");
+  return '<div class="row" style="gap:10px;flex-wrap:wrap;margin:8px 0">' + a + c + '</div>' + (c ? '<p class="muted">' + L("Das Gesamtpaket schaltet A2, B1, B2, C1 und die komplette Grammatik frei.", "Le pack complet débloque A2, B1, B2, C1 et toute la grammaire.") + '</p>' : "");
 }
-function lockPage(l){
-  var v = lvInfo(l.lv);
-  root.innerHTML = crumb([[L("Deutschkurs", "Cours d'allemand"), "#/"], [l.lv + " – " + v[1][I], "#/" + l.lv], [l.t[I]]]) +
-    '<section class="lvhead bk" style="--lc:' + v[3] + '"><div class="kap">' + L("Kapitel", "Chapitre") + ' · ' + l.lv + ' – ' + v[1][I] + '</div><h1>' + esc(l.t[I]) + '</h1><p>' + esc(P(l.s || "")) + '</p><div class="orn">🔒</div></section>' +
-    '<article class="card les"><h3>' + L("Diese Stufe ist freischaltbar", "Ce niveau est à débloquer") + '</h3><p>' + L("A1, die komplette Grammatik und der Nachschlage-Bereich sind kostenlos. Die Stufen A2 bis C1 schaltest du mit deinem persönlichen Lizenzschlüssel frei. Den Schlüssel bekommst du nach dem Kauf per E-Mail.", "A1, la grammaire complète et la partie référence sont gratuits. Les niveaux A2 à C1 se débloquent avec ta clé de licence personnelle. Tu reçois la clé par e-mail après l'achat.") + '</p>' +
+function unlockBox(lv){
+  var g = lv === "G";
+  return '<h3>' + (g ? L("Die Grammatik ist freischaltbar", "La grammaire est à débloquer") : L("Diese Stufe ist freischaltbar", "Ce niveau est à débloquer")) + '</h3><p>' + L("A1 und der Nachschlage-Bereich sind kostenlos. Die komplette Grammatik und die Stufen A2 bis C1 schaltest du mit deinem persönlichen Lizenzschlüssel frei. Den Schlüssel bekommst du nach dem Kauf per E-Mail.", "A1 et la partie référence sont gratuits. La grammaire complète et les niveaux A2 à C1 se débloquent avec ta clé de licence personnelle. Tu reçois la clé par e-mail après l\'achat.") + '</p>' +
     '<div class="row" style="margin:12px 0"><input class="in" id="dCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + L("Lizenzschlüssel", "Clé de licence") + '" aria-label="' + L("Lizenzschlüssel", "Clé de licence") + '" style="max-width:360px"><button class="btn go" id="dUn">' + L("Freischalten", "Débloquer") + '</button></div>' +
     '<p id="dUe" class="muted" aria-live="polite"></p>' +
-    shopHtml(l.lv) +
-    '</article>';
-  var inp = $("#dCode"), btn = $("#dUn"), msg = $("#dUe");
+    shopHtml(lv);
+}
+function bindUnlock(lv){
+  var inp = $("#dCode"), btn = $("#dUn"), msg = $("#dUe"); if (!inp || !btn) return;
   function go(){
     if (proBusy || !proNorm(inp.value)) return; proBusy = true; btn.disabled = true; msg.textContent = L("Prüfe …", "Vérification …");
-    proOpen(inp.value, l.lv.toLowerCase()).then(function(){ proBusy = false; route(); }, function(e){
+    proOpen(inp.value, lv.toLowerCase()).then(function(){ proBusy = false; route(); }, function(e){
       proBusy = false; btn.disabled = false;
       msg.textContent = e && e.message === "limit" ? L("Dieser Schlüssel wurde auf zu vielen Geräten benutzt. Bitte melde dich beim Anbieter.", "Cette clé a été utilisée sur trop d'appareils. Contacte le vendeur.") : e && e.message === "bad" ? L("Dieser Schlüssel stimmt nicht oder ist gesperrt. Bitte prüfe die Eingabe.", "Cette clé n'est pas correcte ou est bloquée. Vérifie la saisie.") : e && e.message === "nosupport" ? L("Dieser Browser kann die Freischaltung nicht ausführen. Bitte nutze einen aktuellen Browser.", "Ce navigateur ne peut pas effectuer le déblocage. Utilise un navigateur récent.") : L("Die Inhalte konnten nicht geladen werden. Bitte versuche es später noch einmal.", "Le contenu n'a pas pu être chargé. Réessaie plus tard.");
     });
   }
   btn.onclick = go; inp.onkeydown = function(e){ if (e.key === "Enter") go(); };
+}
+function lockPage(l){
+  var v = lvInfo(l.lv);
+  root.innerHTML = crumb([[L("Deutschkurs", "Cours d'allemand"), "#/"], [l.lv + " – " + v[1][I], "#/" + l.lv], [l.t[I]]]) +
+    '<section class="lvhead bk" style="--lc:' + v[3] + '"><div class="kap">' + L("Kapitel", "Chapitre") + ' · ' + l.lv + ' – ' + v[1][I] + '</div><h1>' + esc(l.t[I]) + '</h1><p>' + esc(P(l.s || "")) + '</p><div class="orn">🔒</div></section>' +
+    '<article class="card les">' + unlockBox(l.lv) + '</article>';
+  bindUnlock(l.lv);
 }
 
 function route(){
