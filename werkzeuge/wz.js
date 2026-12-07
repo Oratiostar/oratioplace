@@ -212,6 +212,35 @@ window.WZ = {
       function setL(v){ document.body.classList.toggle("lstil", v === "an"); try { localStorage.setItem("kurs-lstil", v); } catch(e){} sw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); }); }
       sw.querySelectorAll("button").forEach(function(b){ b.onclick = function(){ setL(b.dataset.v); }; });
       h.querySelector(".bar").appendChild(sw); setL(lt);
+      /* Lese-Designs für das Buch (Deutsch- und Französischkurs) */
+      (function(){
+        var TH = [["papier", "Papier", "Papier", "#fbf6e9", "#2a2118", "Georgia,serif"], ["antik", "Antik", "Ancien", "#efe0bf", "#3b2a14", "Palatino,'Palatino Linotype','Book Antiqua',serif"], ["modern", "Modern", "Moderne", "#ffffff", "#1d2433", "system-ui,-apple-system,'Segoe UI',sans-serif"], ["sepia", "Sepia", "Sépia", "#f1e4c8", "#433422", "Charter,'Iowan Old Style',Georgia,serif"], ["salbei", "Salbei", "Sauge", "#e6f1e1", "#1f3326", "Charter,Georgia,serif"], ["nacht", "Nacht", "Nuit", "#171c2b", "#e6e9f5", "Georgia,serif"]];
+        var css = document.createElement("style"); css.id = "leseCSS";
+        css.textContent =
+          "#lLese .lsw{display:block;width:22px;height:18px;border-radius:5px;border:1.5px solid rgba(0,0,0,.35);font:700 11px/15px Georgia,serif;text-align:center}" +
+          "html[data-lese=antik]:root{--pp:#efe0bf;--ink:#3b2a14;--rule:#c9b184;--ac:#7a2e1d;--lf:Palatino,'Palatino Linotype','Book Antiqua','Iowan Old Style',Georgia,serif}" +
+          "html[data-lese=modern]:root{--pp:#ffffff;--ink:#1d2433;--rule:#dfe4ee;--ac:#2f6bff;--lf:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
+          "html[data-lese=sepia]:root{--pp:#f1e4c8;--ink:#433422;--rule:#d9c9a3;--ac:#b0561d;--lf:Charter,'Iowan Old Style',Georgia,serif}" +
+          "html[data-lese=salbei]:root{--pp:#e6f1e1;--ink:#1f3326;--rule:#c0d8b8;--ac:#2d7a4a;--lf:Charter,Georgia,serif}" +
+          "html[data-lese=nacht]:root{--pp:#171c2b;--ink:#e6e9f5;--rule:#2e3650;--ac:#8fb0ff;--lf:Georgia,'Iowan Old Style',serif}" +
+          "html[data-lese]:root .lvhead.bk,html[data-lese]:root article.les,html[data-lese]:root section.exs{font-family:var(--lf);--g-fg:var(--ink);color:var(--ink)}" +
+          "html[data-lese=antik]:root article.les,html[data-lese=antik]:root .lvhead.bk{background-image:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.35),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(120,80,20,.14),transparent 70%)!important}" +
+          "html[data-lese=antik]:root article.les h3,html[data-lese=antik]:root .lvhead.bk h1{font-variant:small-caps;letter-spacing:.03em}" +
+          "html[data-lese=modern]:root article.les,html[data-lese=modern]:root section.exs{line-height:1.7;border-radius:16px!important}" +
+          "html[data-lese=modern]:root article.les h3,html[data-lese=modern]:root article.les h4,html[data-lese=modern]:root section.exs h2,html[data-lese=modern]:root section.exs .xgp h4,html[data-lese=modern]:root .lvhead.bk h1,html[data-lese=modern]:root .story h4{font-style:normal!important;font-weight:700!important;letter-spacing:-.01em}" +
+          "html[data-lese=modern]:root .lvhead.bk p,html[data-lese=modern]:root .story .tr,html[data-lese=modern]:root .story .tz{font-style:normal}" +
+          "html[data-lese=modern]:root .story b{background:rgba(47,107,255,.16)}" +
+          "html[data-lese=nacht]:root article.les,html[data-lese=nacht]:root section.exs,html[data-lese=nacht]:root .lvhead.bk{box-shadow:none;--fg:#e6e9f5;--muted:#aab3cf;--card:#1f2640;--line:#2e3650;--acc:#8fb0ff;--accrgb:143,176,255;color-scheme:dark}" +
+          "html[data-lese=nacht]:root .story b{background:rgba(143,176,255,.22)}" +
+          "html[data-lese=nacht]:root article.les .bild,html[data-lese=nacht]:root article.les figure.bild{filter:brightness(.92)}";
+        document.head.appendChild(css);
+        var fr1 = WZ.lang === "fr", cur = "papier"; try { cur = localStorage.getItem("kurs-lese") || "papier"; } catch(e){}
+        var lw = document.createElement("div"); lw.className = "seg"; lw.id = "lLese"; lw.setAttribute("role", "group"); lw.setAttribute("aria-label", fr1 ? "Design de lecture" : "Lese-Design");
+        lw.innerHTML = TH.map(function(t){ return '<button type="button" data-v="' + t[0] + '" aria-label="' + (fr1 ? t[2] : t[1]) + '" title="' + (fr1 ? "Lecture : " + t[2] : "Lese-Design: " + t[1]) + '"><i class="lsw" style="background:' + t[3] + ';color:' + t[4] + ';font-family:' + t[5].replace(/"/g, "'") + '">Aa</i></button>'; }).join("");
+        function setLese(v){ if (v === "papier") document.documentElement.removeAttribute("data-lese"); else document.documentElement.setAttribute("data-lese", v); try { localStorage.setItem("kurs-lese", v); } catch(e){} lw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); }); }
+        lw.querySelectorAll("button").forEach(function(b){ b.onclick = function(){ setLese(b.dataset.v); }; });
+        h.querySelector(".bar").appendChild(lw); setLese(cur);
+      })();
       /* lvhead-lc */ function lc(){ var a = document.querySelector(".lvhead"), l = document.querySelector(".les"); if (a && l) { var v = a.style.getPropertyValue("--lc"); if (v) l.style.setProperty("--lc", v); } } new MutationObserver(lc).observe(document.body, {childList:true, subtree:true}); lc();
     }
     var b = h.querySelector("#wzTheme"), bl = h.querySelector("#wzLang");
