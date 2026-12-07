@@ -15,9 +15,81 @@ function noGl(c){ return IMM ? String(c).replace(GLP, "") : c; }
 var L = DE.L = function(de, fr, en){ return WZ.lang === "en" ? EN.ui2(de, fr, en) : I ? fr : de; };
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+var esc = function(s){ return String(s == null ? "" : immClean(s)).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 function P(x){ return Array.isArray(x) ? x[I] : x; }
 function oth(x){ if (Array.isArray(x)) return x.map(oth); if (typeof x !== "string" || WZ.lang !== "de") return x; var parts = x.split(/(?<=[.!?])\s+/), keep = parts.filter(function(p){ return !/s'appeler|chauffer|Französisch|französisch|franz\.|frz\.|[Ff]rançais|faux amis|«/.test(p); }); if (keep.length === parts.length) return x; return keep.join(" ").replace(/^\s*(Und|Et)\s*:\s*/, "").replace(/^\*\*[^*]+:\*\*\s*/, ""); }
+/* Immersion (Deutsch gewählt): keine Hinweise auf andere Sprachen – feste Ersetzungen + Entfernen von Vergleichssätzen */
+var IMMX = {
+"wie französisch **è** (lang oder kurz)": "offenes e, lang oder kurz",
+"wie in **peu / heure** – Lippen rund, Zunge bei „é“": "Lippen rund, Zunge wie bei „e“",
+"wie französisch **u** (rue)": "Lippen rund, Zunge wie bei „i“",
+"wie **aï** (ail)": "a + i zusammen (nein)",
+"wie **oï**": "o + i zusammen (neu)",
+"wie **aou**": "a + u zusammen (Haus)",
+"hart, im Hals wie spanisch **j** (Bach)": "hart, im Hals (Bach)",
+"wie französisch **ch**": "stimmloser Zischlaut (Schule)",
+"stimmhaft wie französisch **z**": "stimmhaft, summend (Sonne)",
+"stimmlos wie französisch **ss**": "stimmlos, scharf (Haus, Wasser)",
+"wie französisch **v**": "stimmhaft, Lippen und Zähne (Wasser)",
+"wie französisch **y** (yeux)": "weich, Zunge am Gaumen (ja)",
+"hinten im Hals, weicher als im Französischen; am Silbenende fast wie „a“": "hinten im Hals, weich; am Silbenende fast wie „a“",
+"wie französisch ch": "stimmloser Zischlaut (Schule)",
+"wie französisch w (oui)": "Lippen und Zähne (wir)",
+"wie französisch v": "stimmhaft, Lippen und Zähne (Wasser)",
+"Achtung: **ie** ist ein langes „i“ (Bier = [bir]), **ei** ist „aï“ (nein = [naïn]). Viele Anfänger verwechseln das!": "Achtung: **ie** ist ein langes „i“ (Bier), **ei** klingt wie „a“ + „i“ (nein). Viele Anfänger verwechseln das!",
+"„ie“ ist ein langes i. „ei“ wäre [aï].": "„ie“ ist ein langes i. „ei“ ist ein Doppellaut (a + i).",
+"wie frz. *u* in *lune* (Lippen gerundet, Zunge wie bei i)": "Lippen gerundet, Zunge wie bei i",
+"wie eu in peu": "Lippen gerundet, Zunge wie bei e",
+"wie *eu* in *peur* (Lippen gerundet, Zunge wie bei e)": "Lippen gerundet, Zunge wie bei e",
+"wie *aou*": "a + u zusammen",
+"wie frz. *ch*": "stimmloser Zischlaut",
+"stimmhaft wie frz. *z*": "stimmhaft, summend",
+"stimmlos wie frz. *ss*": "stimmlos, scharf",
+"wie frz. *v*": "stimmhaft, Lippen und Zähne",
+"wie frz. *y* (in *yeux*)": "weich, Zunge am Gaumen",
+"**ei** = [aï]; **eu / äu** = [oï]": "**ei** = a + i; **eu / äu** = o + i",
+"Laute, Umlaute, ch/sch, r, Auslautverhärtung, Wort- und Satzakzent – für Französischsprachige.": "Laute, Umlaute, ch/sch, r, Auslautverhärtung, Wort- und Satzakzent.",
+"Konsonanten, die für Französischsprachige schwierig sind": "Konsonanten, die oft schwierig sind",
+"Typische Unterschiede zum Französischen": "Typische Muster",
+"Achtung: **warten auf + Akk.** ≠ frz. attendre (ohne Präp.). **denken an + Akk.** ≠ penser à. **telefonieren mit + Dat.** ≠ téléphoner à. **fragen nach** ≠ demander (ohne Präp.). Lerne diese Fälle **als Block**.": "Achtung: **warten auf + Akk.**, **denken an + Akk.**, **telefonieren mit + Dat.**, **fragen nach + Dat.** – lerne diese Verben **als Block**.",
+"Merke: Im Deutschen steht das **Verb immer an Position 2** im Hauptsatz und **am Ende** im Nebensatz. Das ist die **wichtigste Regel**, wenn du Französisch sprichst – die Wortstellung ist **ganz anders**.": "Merke: Im Deutschen steht das **Verb immer an Position 2** im Hauptsatz und **am Ende** im Nebensatz. Das ist die **wichtigste Regel** der Wortstellung.",
+"**Eigentlich schon.** – En fait, oui.": "**Eigentlich schon.**",
+"Wichtige Begriffe, wie sie in Lehrbüchern und Kursen vorkommen – mit französischer Entsprechung.": "Wichtige Begriffe, wie sie in Lehrbüchern und Kursen vorkommen.",
+"Über 140 Ausdrücke, die man in Deutschland täglich hört – mit Bedeutung und französischer Entsprechung.": "Über 140 Ausdrücke, die man in Deutschland täglich hört – mit Bedeutung.",
+"Über 70 bekannte deutsche Sprichwörter nach Themen – mit französischer Entsprechung.": "Über 70 bekannte deutsche Sprichwörter nach Themen.",
+"Wer macht was? Bürgeramt, Ausländerbehörde, Finanzamt, Krankenkasse … mit Begriffen und französischen Entsprechungen.": "Wer macht was? Bürgeramt, Ausländerbehörde, Finanzamt, Krankenkasse … mit Begriffen.",
+"Listen: reine Dativverben, Verben mit festen Präpositionen (warten auf, denken an …) mit Fall und Französisch.": "Listen: reine Dativverben, Verben mit festen Präpositionen (warten auf, denken an …) mit Fall.",
+"Bedeutung / Französisch": "Bedeutung"
+};
+var IMMR = [
+  [/, nicht im Genitiv wie im Französischen/, ""],
+  [/ = bien que \/ même si/, ""],
+
+  [/^(?=.*\b(quelques|plusieurs|certains|beaucoup|très|chaque|tous|peu)\b)[\p{L}' \/,\-.]+$/iu, "–"],
+  [/ = beaucoup/, ""],
+  [/^wie \*{0,2}aï\*{0,2}$/, "a + i zusammen"], [/^wie \*{0,2}oï\*{0,2}$/, "o + i zusammen"],
+  [/, \*{0,2}nicht\*{0,2} im Genitiv wie im Französischen/, ""],
+
+  [/Auf Französisch gibt es „tu“ und „vous“; auf Deutsch gibt es/, "Im Deutschen gibt es"],
+  [/ im Englischen oder Französischen/, " in anderen Sprachen"],
+  [/,? die nicht immer der französischen entspricht/, ""],
+  [/^\[aï\]$/, "a + i"], [/^\[oï\]$/, "o + i"], [/^wie aï$/, "a + i zusammen"], [/^wie oï$/, "o + i zusammen"],
+  [/Welches Wort klingt wie „aï“\?/, "Welches Wort hat den Doppellaut „ei“?"],
+  [/^(un peu \/ quelques|beaucoup \/ peu( \(zählbar\)| \(unzählbar\))?|un peu de|un peu, donc|peu \/ beaucoup|Annäherung frz\.)$/, "–"],
+  [/^Typische Fehler Französisch-Sprechender$/, "Typische Fehler"],
+  [/^Falsche Freunde Deutsch – Französisch$/, "Falsche Freunde"],
+  [/^frz\. J'ai (25 ans|froid) → /, ""]
+];
+var FRCMP = /(im|auf|vom|zum|zur|dem|aus dem|als im|wie im|anders als im|Unterschied zum|gegenüber dem) Französisch(en|e|es)?\b|[Ff]ranzösische[nrms]? (Entsprechung|Wort|Konstruktion|Witz|Wörter)|Französischsprachige[nrm]?|Französisch-Sprechender|frz\.|wie französisch|Französisch vs|Falle für Französisch|Vergleich zu Französisch|nicht (mit )?dem Französischen|im Französischen|auf Französisch gibt|aus dem Französischen|im Gegensatz zum Französischen|anders als im Französischen|Muttersprach-Vorteil|\bsavoir\b|\bconnaître\b|Auf Französisch|französische \d+|im Englischen/i;
+function immClean(x){
+  if (!IMM || typeof x !== "string") return x;
+  if (Object.prototype.hasOwnProperty.call(IMMX, x)) return IMMX[x];
+  IMMR.forEach(function(r){ x = x.replace(r[0], r[1]); });
+  if (!FRCMP.test(x)) return x;
+  var parts = x.split(/(?<=[.!?][“”"»]?)\s+/), keep = parts.filter(function(p){ return !FRCMP.test(p); });
+  if (!keep.length) return x;
+  return keep.join(" ").replace(/^\s*(Und|Aber)\s*:\s*/, "");
+}
 function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/\n/g, "<br>"); }
 function plain(s){ return String(P(s) == null ? "" : P(s)).replace(/\*\*|\{\{|\}\}/g, ""); }
 
@@ -94,7 +166,7 @@ var prog = {};
 try { prog = JSON.parse(localStorage.getItem("de-prog") || "{}") || {}; } catch(e){ prog = {}; }
 function save(){ try { localStorage.setItem("de-prog", JSON.stringify(prog)); } catch(e){} }
 function isRef(k){ return k === "R" || k === "G"; }
-function lessonsOf(k){ return DE.lessons.filter(function(l){ return l.lv === k; }); }
+function lessonsOf(k){ return DE.lessons.filter(function(l){ return l.lv === k && !(IMM && l.id === "r-ff"); }); }
 function byId(id){ return DE.lessons.filter(function(l){ return l.id === id; })[0]; }
 
 /* ---------- Vorlesen ---------- */

@@ -171,7 +171,7 @@ function scene(title, paras){
 function storyHtml(b){
   var n = DE.lessons.filter(function(l){ return !isRef(l.lv) && (l.b || []).some(function(x){ return x.t === "story"; }); }).indexOf(curL) + 1;
   var fl = n ? '<div class="sf">' + L("Oratio in London", "Oratio à Londres", "Oratio in London") + ' · ' + L("Folge", "Épisode", "Episode") + ' ' + n + '</div>' : "";
-  return '<figure class="story"><div class="stx">' + fl + (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + b.r.map(function(r){ return '<p><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (I && r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + '</p>'; }).join("") + (b.z ? '<p class="tz">' + fmt(b.z) + '</p>' : "") + '</div><div class="pic">' + scene(b.x || "", b.r) + '</div></figure>';
+  return '<figure class="story"><div class="stx">' + fl + (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + b.r.map(function(r){ return '<p><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (I && r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + '</p>'; }).join("") + (b.z ? '<p class="tz">' + fmt(b.z) + '</p>' : "") + '</div></figure>';
 }
 
 var curL = null;
