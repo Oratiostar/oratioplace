@@ -38,6 +38,7 @@ DE.gn = function(s, a, e){ return { k: "gap", n: 1, s: s, a: [].concat(a), e: e 
 DE.krass = function(items){ return { t: "krass", r: items }; };
 DE.tief = function(title, items){ return { t: "tief", x: title, r: items }; };
 DE.lz = function(items){ return { t: "lz", r: items }; };
+DE.bild = function(title, svg, cap){ return { t: "bild", x: title, svg: svg, c: cap }; };
 DE.fehler = function(title, rows){ return { t: "fehler", x: title, r: rows }; };
 DE.box = function(title, items){ return { t: "box", x: title, r: items }; };
 DE.hoer = function(text, q, o, a, e){ return { k: "hoer", s: text, q: q, o: o, a: a, e: e }; };
@@ -168,6 +169,7 @@ function renderBlock(b){
     case "ex": return '<ul class="exl">' + b.r.map(function(r){ return '<li><div><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + (r[2] ? '<span class="nt">' + fmt(r[2]) + '</span>' : "") + '</div></li>'; }).join("") + '</ul>';
     case "story": return storyHtml(b);
     case "krass": return '<aside class="krass"><div class="kh">🤯 ' + L("Krass!", "Dingue !") + '</div>' + b.r.map(function(r){ return '<p>' + fmt(r) + '</p>'; }).join("") + '</aside>';
+    case "bild": return '<figure class="bild"><div class="bh">🖼️ ' + fmt(Array.isArray(b.x) ? L(b.x[0], b.x[1]) : b.x) + '</div>' + (typeof b.svg === "function" ? b.svg() : b.svg) + (b.c ? '<figcaption>' + fmt(Array.isArray(b.c) ? L(b.c[0], b.c[1]) : b.c) + '</figcaption>' : "") + '</figure>';
     case "lz": return '<aside class="lzb"><div class="lzh">🎯 ' + L("Das kannst du danach", "Tu sauras ensuite") + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></aside>';
     case "box": return '<aside class="rbox"><div class="rh">💬 ' + fmt(b.x) + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></aside>';
     case "fehler": return '<section class="fhl"><div class="fh">🛠 ' + fmt(b.x) + '</div><div class="tw"><table class="dt"><thead><tr><th>✗</th><th>✓</th><th>' + L("Warum?", "Pourquoi ?") + '</th></tr></thead><tbody>' + b.r.map(function(r){ return '<tr><td class="bad">' + fmt(r[0]) + '</td><td class="good">' + fmt(r[1]) + '</td><td>' + fmt(r[2]) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
