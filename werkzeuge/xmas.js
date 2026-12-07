@@ -313,7 +313,7 @@ XM.start = function(){
   root = $("#xm");
   window.addEventListener("hashchange", route);
   route();
-  var f = $("footer"); if (f) f.innerHTML = L("Alles läuft in deinem Browser – nichts wird hochgeladen. · Hobbyprojekt, ohne Gewähr. · ", "Tout fonctionne dans ton navigateur – rien n'est envoyé. · Projet de loisir, sans garantie. · ") + '<a href="impressum.html">' + L("Impressum &amp; Datenschutz", "Mentions légales et confidentialité") + '</a>';
+  var f = $("footer"); if (f) f.innerHTML = L("Alles läuft in deinem Browser – nichts wird hochgeladen. · Angaben ohne Gewähr. · ", "Tout fonctionne dans ton navigateur – rien n'est envoyé. · Informations sans garantie. · ") + '<a href="impressum.html">' + L("Impressum &amp; Datenschutz", "Mentions légales et confidentialité") + '</a>';
   snow();
 };
 // leichter Schnee im Hintergrund der Startseite

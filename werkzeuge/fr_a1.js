@@ -589,7 +589,7 @@ D.add({ id: "a1-possessiv", lv: "A1", t: ["Familie und Possessivbegleiter", "La 
     p("Mit Possessivbegleitern sagt man, wem etwas gehört: „mein“, „dein“, „sein“ … Im Französischen richten sie sich nach dem **Besitztum** (männlich/weiblich/Plural), nicht nach dem Besitzer!"),
     tb(["", "m. Sg.", "w. Sg.", "Plural", "Deutsch"], [
       ["ich", "mon", "ma", "mes", "mein"],
-      ["du", "ton", "ta", "tes", "dein"],
+      ["du (Sg.)", "ton", "ta", "tes", "dein"],
       ["er / sie / es", "son", "sa", "ses", "sein / ihr"],
       ["wir", "notre", "notre", "nos", "unser"],
       ["ihr / Sie", "votre", "votre", "vos", "euer / Ihr"],

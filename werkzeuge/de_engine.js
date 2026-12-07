@@ -2,9 +2,9 @@
 // Inhalte stehen in de_a1.js … de_ref.js und rufen DE.add(...) auf. Erklärungen sind Paare [Deutsch, Französisch].
 (function(){
 "use strict";
-var I = WZ.lang === "fr" ? 1 : 0;
+var I = WZ.lang === "fr" || WZ.lang === "en" ? 1 : 0;
 var DE = window.DE = { I: I, lessons: [] };
-var L = DE.L = function(de, fr){ return I ? fr : de; };
+var L = DE.L = function(de, fr, en){ return WZ.lang === "en" ? EN.ui2(de, fr, en) : I ? fr : de; };
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
@@ -58,7 +58,7 @@ DE.hoer = function(text, q, o, a, e){ return { k: "hoer", s: text, q: q, o: o, a
 DE.sort = function(cats, words, e){ return { k: "sort", c: cats, w: words, e: e }; };
 DE.diktat = function(text, e){ return { k: "diktat", s: text, e: e }; };
 /* Bestehende Lektion in der Tiefe erweitern: neue Blöcke kommen vor „Krass“/„Tief“, neue Übungsgruppen vor die Profi-Aufgaben. */
-DE.extend = function(id, add){
+DE.extend = function(id, add){ EN.tr(add);
   var l = DE.lessons.filter(function(x){ return x.id === id && !x.locked; })[0]; if (!l) return;
   if (add.b && add.b.length) { l.b = l.b || []; var pos = add.b.filter(function(b){ return b.after; }); add = { b: add.b.filter(function(b){ return !b.after; }), x: add.x, v: add.v };
     pos.forEach(function(p){ if (l.b.some(function(q){ return q.t === "bild" && q.svg === p.svg && JSON.stringify(q.x) === JSON.stringify(p.x); })) return; var k = -1; l.b.forEach(function(b, j){ if (k < 0 && b.t !== "bild" && b.t !== "story" && b.t !== "lz" && JSON.stringify(b).indexOf(p.after) > -1) k = j; }); if (k < 0) { var kk = -1; l.b.forEach(function(b, j){ if (kk < 0 && (b.t === "krass" || b.t === "tief")) kk = j; }); k = (kk < 0 ? l.b.length : kk) - 1; } l.b.splice(k + 1 + (p.off || 0), 0, p); }); }
@@ -66,7 +66,7 @@ DE.extend = function(id, add){
   if (add.x && add.x.length) { l.x = l.x || []; var last = l.x[l.x.length - 1], pro = last && /🔥/.test(String(last.t && last.t[0] || "")); if (pro) l.x.splice.apply(l.x, [l.x.length - 1, 0].concat(add.x)); else l.x = l.x.concat(add.x); }
   if (add.v && add.v.length) { l.b = l.b || []; var vi = -1; l.b.forEach(function(b, k){ if (b.t === "voc" && b.x === add.v[0].x) vi = k; }); if (vi > -1) l.b[vi].r = l.b[vi].r.concat(add.v[0].r); else { var at2 = -1; l.b.forEach(function(b, k){ if (at2 < 0 && (b.t === "krass" || b.t === "tief")) at2 = k; }); if (at2 < 0) at2 = l.b.length; l.b.splice.apply(l.b, [at2, 0].concat(add.v)); } }
 };
-DE.add = function(l){ var i = -1; DE.lessons.forEach(function(x, k){ if (x.id === l.id && x.locked) i = k; }); if (i > -1) DE.lessons[i] = l; else DE.lessons.push(l); };
+DE.add = function(l){ EN.tr(l); var i = -1; DE.lessons.forEach(function(x, k){ if (x.id === l.id && x.locked) i = k; }); if (i > -1) DE.lessons[i] = l; else DE.lessons.push(l); };
 
 var LV = DE.LV = [
   ["A1", ["Anfänger", "Débutant"], ["Erste Schritte: Aussprache, Vorstellen, Alltag, einfache Sätze.", "Premiers pas : prononciation, se présenter, vie quotidienne, phrases simples."], "#2f9e44"],
@@ -77,6 +77,7 @@ var LV = DE.LV = [
   ["G", ["Grammatik komplett", "Grammaire complète"], ["Die ganze deutsche Grammatik auf einen Blick – unabhängig vom Niveau, vom Satzbau bis zu Funktionsverbgefügen.", "Toute la grammaire allemande en un coup d'œil – quel que soit le niveau, de la syntaxe aux Funktionsverbgefüge."], "#d6336c"],
   ["R", ["Nachschlagen", "Référence"], ["Tabellen und Listen zum schnellen Nachschlagen – auch für Muttersprachler.", "Tableaux et listes pour consulter rapidement – aussi pour les germanophones."], "#0ca5a5"]
 ];
+EN.tr(LV);
 function lvInfo(k){ return LV.filter(function(x){ return x[0] === k; })[0]; }
 
 /* ---------- Fortschritt ---------- */
@@ -181,7 +182,7 @@ function renderBlock(b){
     case "ex": return '<ul class="exl">' + b.r.map(function(r){ return '<li><div><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (I && r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + (r[2] ? '<span class="nt">' + fmt(r[2]) + '</span>' : "") + '</div></li>'; }).join("") + '</ul>';
     case "story": return storyHtml(b);
     case "krass": return '<aside class="krass"><div class="kh">🤯 ' + L("Krass!", "Dingue !") + '</div>' + b.r.map(function(r){ return '<p>' + fmt(r) + '</p>'; }).join("") + '</aside>';
-    case "bild": return '<figure class="bild"><div class="bh">' + fmt(Array.isArray(b.x) ? L(b.x[0], b.x[1]) : b.x) + '</div>' + (typeof b.svg === "function" ? b.svg() : b.svg) + (b.c ? '<figcaption>' + fmt(Array.isArray(b.c) ? L(b.c[0], b.c[1]) : b.c) + '</figcaption>' : "") + '</figure>';
+    case "bild": return '<figure class="bild"><div class="bh">' + fmt(Array.isArray(b.x) ? L(b.x[0], b.x[1], b.x[1]) : b.x) + '</div>' + (typeof b.svg === "function" ? b.svg() : b.svg) + (b.c ? '<figcaption>' + fmt(Array.isArray(b.c) ? L(b.c[0], b.c[1], b.c[1]) : b.c) + '</figcaption>' : "") + '</figure>';
     case "lz": return '<aside class="lzb"><div class="lzh">🎯 ' + L("Das kannst du danach", "Tu sauras ensuite") + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></aside>';
     case "box": return '<aside class="rbox"><div class="rh">💬 ' + fmt(b.x) + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></aside>';
     case "fehler": return '<section class="fhl"><div class="fh">🛠 ' + fmt(b.x) + '</div><div class="tw"><table class="dt"><thead><tr><th>✗</th><th>✓</th><th>' + L("Warum?", "Pourquoi ?") + '</th></tr></thead><tbody>' + b.r.map(function(r){ return '<tr><td class="bad">' + fmt(r[0]) + '</td><td class="good">' + fmt(r[1]) + '</td><td>' + fmt(r[2]) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
@@ -393,7 +394,7 @@ function cards(id){
   }
   $("#kC").onclick = function(){ if (q.length) { side = side ? 0 : 1; draw(); } };
   $("#kC").onkeydown = function(e){ if (e.key === " " || e.key === "Enter") { e.preventDefault(); this.click(); } };
-  var D = $("#kD"); function dl(){ D.textContent = dirFr ? L("Richtung: Französisch → Deutsch", "Sens : français → allemand") : L("Richtung: Deutsch → Französisch", "Sens : allemand → français"); } dl();
+  var D = $("#kD"); function dl(){ D.textContent = dirFr ? L("Richtung: Französisch → Deutsch", "Sens : français → allemand", "Direction: English → German") : L("Richtung: Deutsch → Französisch", "Sens : allemand → français", "Direction: German → English"); } dl();
   D.onclick = function(){ dirFr = !dirFr; side = 0; dl(); draw(); };
   draw();
 }
@@ -401,7 +402,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "9", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "15", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/12yXc", price: "14,99 €" }, a2: { url: "https://payhip.com/b/UO5mh", price: "9,99 €" }, b1: { url: "https://payhip.com/b/yId6z", price: "9,99 €" }, b2: { url: "https://payhip.com/b/3w6NP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/kF2E3", price: "9,99 €" }, alle: { url: "https://payhip.com/b/5K0f8", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

@@ -21,13 +21,16 @@
   window.WZ_farbe(n || "blau");
 })();
 window.WZ_FLAGGE = function(l){
-  var s = l === "fr"
+  var s = l === "en"
+    ? '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.4"/>'
+    : l === "fr"
     ? '<rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/>'
     : '<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="6" fill="#dd0000"/><rect y="13" width="30" height="7" fill="#ffce00"/>';
   return '<svg class="flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true">' + s + '</svg>';
 };
 window.WZ = {
-  lang: (function(){ var l = null; try { l = localStorage.getItem("lang"); } catch(e){} return l || ((navigator.language||"").indexOf("fr")===0 ? "fr" : "de"); })(),
+  t: function(de, fr, en){ return WZ.lang === "fr" ? fr : (WZ.lang === "en" && en != null ? en : de); },
+  lang: (function(){ var l = null; try { l = localStorage.getItem("lang"); } catch(e){} if (l !== "de" && l !== "fr" && l !== "en") l = null; return l || ((navigator.language||"").indexOf("fr")===0 ? "fr" : "de"); })(),
   _re: null,
   t: function(s){
     if (WZ.lang !== "fr" || !window.WZ_FR || typeof s !== "string" || !/[A-Za-zÄÖÜäöü]/.test(s)) return s;
@@ -214,27 +217,42 @@ window.WZ = {
       h.querySelector(".bar").appendChild(sw); setL(lt);
       /* Lese-Designs für das Buch (Deutsch- und Französischkurs) */
       (function(){
-        var TH = [["papier", "Papier", "Papier", "#fbf6e9", "#2a2118", "Georgia,serif"], ["antik", "Antik", "Ancien", "#efe0bf", "#3b2a14", "Palatino,'Palatino Linotype','Book Antiqua',serif"], ["modern", "Modern", "Moderne", "#ffffff", "#1d2433", "system-ui,-apple-system,'Segoe UI',sans-serif"], ["sepia", "Sepia", "Sépia", "#f1e4c8", "#433422", "Charter,'Iowan Old Style',Georgia,serif"], ["salbei", "Salbei", "Sauge", "#e6f1e1", "#1f3326", "Charter,Georgia,serif"], ["nacht", "Nacht", "Nuit", "#171c2b", "#e6e9f5", "Georgia,serif"]];
+        var TH = [["papier", "Papier", "Papier", "#fbf6e9", "#2a2118", "Georgia,serif"], ["zeitung", "Zeitung", "Journal", "#e9e9e6", "#111", "'Times New Roman',Times,serif"], ["schreib", "Schreibmaschine", "Machine à écrire", "#f4f1ea", "#222", "'Courier New',Courier,monospace"], ["hand", "Handschrift", "Écriture", "#fff7c2", "#2b3a8c", "'Bradley Hand','Segoe Print','Marker Felt','Comic Sans MS',cursive"], ["modern", "Modern", "Moderne", "#ffffff", "#0b1b3a", "'Helvetica Neue',Helvetica,Arial,sans-serif"], ["terminal", "Terminal", "Terminal", "#06130a", "#3dff7a", "Menlo,Consolas,'Courier New',monospace"], ["nacht", "Nacht", "Nuit", "#171c2b", "#e6e9f5", "Georgia,serif"]];
         var css = document.createElement("style"); css.id = "leseCSS";
+        var K = "html[data-lese=", Z = "]:root ", C = "article.les,", H = "section.exs";
+        function R(t, sel, decl){ return sel.split(",").map(function(x){ return K + t + Z + x; }).join(",") + "{" + decl + "}"; }
         css.textContent =
-          "#lLese .lsw{display:block;width:22px;height:18px;border-radius:5px;border:1.5px solid rgba(0,0,0,.35);font:700 11px/15px Georgia,serif;text-align:center}" +
-          "html[data-lese=antik]:root{--pp:#efe0bf;--ink:#3b2a14;--rule:#c9b184;--ac:#7a2e1d;--lf:Palatino,'Palatino Linotype','Book Antiqua','Iowan Old Style',Georgia,serif}" +
-          "html[data-lese=modern]:root{--pp:#ffffff;--ink:#1d2433;--rule:#dfe4ee;--ac:#2f6bff;--lf:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
-          "html[data-lese=sepia]:root{--pp:#f1e4c8;--ink:#433422;--rule:#d9c9a3;--ac:#b0561d;--lf:Charter,'Iowan Old Style',Georgia,serif}" +
-          "html[data-lese=salbei]:root{--pp:#e6f1e1;--ink:#1f3326;--rule:#c0d8b8;--ac:#2d7a4a;--lf:Charter,Georgia,serif}" +
-          "html[data-lese=nacht]:root{--pp:#171c2b;--ink:#e6e9f5;--rule:#2e3650;--ac:#8fb0ff;--lf:Georgia,'Iowan Old Style',serif}" +
+          "#lLese .lsw{display:block;width:24px;height:18px;border-radius:5px;border:1.5px solid rgba(0,0,0,.35);font:700 11px/15px Georgia,serif;text-align:center}" +
           "html[data-lese]:root .lvhead.bk,html[data-lese]:root article.les,html[data-lese]:root section.exs{font-family:var(--lf);--g-fg:var(--ink);color:var(--ink)}" +
-          "html[data-lese=antik]:root article.les,html[data-lese=antik]:root .lvhead.bk{background-image:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.35),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(120,80,20,.14),transparent 70%)!important}" +
-          "html[data-lese=antik]:root article.les h3,html[data-lese=antik]:root .lvhead.bk h1{font-variant:small-caps;letter-spacing:.03em}" +
-          "html[data-lese=modern]:root article.les,html[data-lese=modern]:root section.exs{line-height:1.7;border-radius:16px!important}" +
-          "html[data-lese=modern]:root article.les h3,html[data-lese=modern]:root article.les h4,html[data-lese=modern]:root section.exs h2,html[data-lese=modern]:root section.exs .xgp h4,html[data-lese=modern]:root .lvhead.bk h1,html[data-lese=modern]:root .story h4{font-style:normal!important;font-weight:700!important;letter-spacing:-.01em}" +
-          "html[data-lese=modern]:root .lvhead.bk p,html[data-lese=modern]:root .story .tr,html[data-lese=modern]:root .story .tz{font-style:normal}" +
-          "html[data-lese=modern]:root .story b{background:rgba(47,107,255,.16)}" +
-          "html[data-lese=nacht]:root article.les,html[data-lese=nacht]:root section.exs,html[data-lese=nacht]:root .lvhead.bk{box-shadow:none;--fg:#e6e9f5;--muted:#aab3cf;--card:#1f2640;--line:#2e3650;--acc:#8fb0ff;--accrgb:143,176,255;color-scheme:dark}" +
-          "html[data-lese=nacht]:root .story b{background:rgba(143,176,255,.22)}" +
-          "html[data-lese=nacht]:root article.les .bild,html[data-lese=nacht]:root article.les figure.bild{filter:brightness(.92)}";
+          /* Zeitung: Times, Grauton, Blocksatz, Kapitälchen */
+          K + "zeitung" + "]:root{--pp:#e9e9e6;--ink:#111;--rule:#222;--ac:#a30000;--lf:'Times New Roman',Times,serif}" +
+          R("zeitung", "article.les,section.exs,.lvhead.bk", "line-height:1.5;font-size:1.04em;border-radius:2px!important;border:1px solid #222") +
+          R("zeitung", "article.les h3,.lvhead.bk h1,section.exs h2", "font-variant:small-caps;text-transform:none;letter-spacing:.06em;text-align:left;border-bottom:3px double #111;padding-bottom:4px") +
+          /* Schreibmaschine: Courier */
+          K + "schreib" + "]:root{--pp:#f4f1ea;--ink:#222;--rule:#999;--ac:#5a5a5a;--lf:'Courier New',Courier,monospace}" +
+          R("schreib", "article.les,section.exs,.lvhead.bk", "line-height:1.75;font-size:.95em;letter-spacing:.01em;border-radius:0!important;border:1px dashed #888") +
+          R("schreib", "article.les h3,.lvhead.bk h1,section.exs h2", "text-transform:uppercase;letter-spacing:.12em;font-weight:700") +
+          /* Handschrift: Schreibschrift, gelbes Heft */
+          K + "hand" + "]:root{--pp:#fff7c2;--ink:#2b3a8c;--rule:#e3b8b8;--ac:#c2185b;--lf:'Bradley Hand','Segoe Print','Marker Felt','Comic Sans MS',cursive}" +
+          R("hand", "article.les,section.exs,.lvhead.bk", "font-size:1.12em;line-height:1.9;background-image:repeating-linear-gradient(transparent 0 calc(1.9em - 1px),rgba(70,110,200,.28) calc(1.9em - 1px) 1.9em)!important;border-left:4px solid #e57373") +
+          /* Modern: serifenlos, weiß, fett, blau */
+          K + "modern" + "]:root{--pp:#ffffff;--ink:#0b1b3a;--rule:#dfe4ee;--ac:#2f6bff;--lf:'Helvetica Neue',Helvetica,Arial,sans-serif}" +
+          R("modern", "article.les,section.exs,.lvhead.bk", "line-height:1.7;font-size:1.02em;border-radius:22px!important;box-shadow:0 10px 40px rgba(20,40,100,.12)") +
+          R("modern", "article.les h3,article.les h4,section.exs h2,section.exs .xgp h4,.lvhead.bk h1,.story h4", "font-style:normal!important;font-weight:800!important;letter-spacing:-.02em;color:#2f6bff") +
+          R("modern", ".lvhead.bk p,.story .tr,.story .tz", "font-style:normal") +
+          R("modern", ".story b", "background:rgba(47,107,255,.16)") +
+          /* Terminal: schwarz, grün, Monospace */
+          K + "terminal" + "]:root{--pp:#06130a;--ink:#3dff7a;--rule:#1c6b36;--ac:#ffd84a;--lf:Menlo,Consolas,'Courier New',monospace}" +
+          R("terminal", "article.les,section.exs,.lvhead.bk", "--fg:#3dff7a;--muted:#2fbf5c;--card:#0a2212;--line:#1c6b36;--acc:#ffd84a;--accrgb:255,216,74;color-scheme:dark;box-shadow:0 0 0 1px #1c6b36,0 0 24px rgba(61,255,122,.18);border-radius:6px!important;font-size:.95em;line-height:1.7;text-shadow:0 0 6px rgba(61,255,122,.35)") +
+          R("terminal", "article.les h3,.lvhead.bk h1,section.exs h2", "color:#ffd84a;text-shadow:none") +
+          R("terminal", ".story b", "background:rgba(255,216,74,.2)") +
+          /* Nacht: dunkles Buch */
+          K + "nacht" + "]:root{--pp:#171c2b;--ink:#e6e9f5;--rule:#2e3650;--ac:#8fb0ff;--lf:Georgia,'Iowan Old Style',serif}" +
+          R("nacht", "article.les,section.exs,.lvhead.bk", "box-shadow:none;--fg:#e6e9f5;--muted:#aab3cf;--card:#1f2640;--line:#2e3650;--acc:#8fb0ff;--accrgb:143,176,255;color-scheme:dark") +
+          R("nacht", ".story b", "background:rgba(143,176,255,.22)") +
+          R("nacht", "article.les .bild,article.les figure.bild", "filter:brightness(.92)");
         document.head.appendChild(css);
-        var fr1 = WZ.lang === "fr", cur = "papier"; try { cur = localStorage.getItem("kurs-lese") || "papier"; } catch(e){}
+        var fr1 = WZ.lang === "fr", cur = "papier"; try { cur = localStorage.getItem("kurs-lese") || "papier"; } catch(e){} if (!TH.some(function(t){ return t[0] === cur; })) cur = "papier";
         var lw = document.createElement("div"); lw.className = "seg"; lw.id = "lLese"; lw.setAttribute("role", "group"); lw.setAttribute("aria-label", fr1 ? "Design de lecture" : "Lese-Design");
         lw.innerHTML = TH.map(function(t){ return '<button type="button" data-v="' + t[0] + '" aria-label="' + (fr1 ? t[2] : t[1]) + '" title="' + (fr1 ? "Lecture : " + t[2] : "Lese-Design: " + t[1]) + '"><i class="lsw" style="background:' + t[3] + ';color:' + t[4] + ';font-family:' + t[5].replace(/"/g, "'") + '">Aa</i></button>'; }).join("");
         function setLese(v){ if (v === "papier") document.documentElement.removeAttribute("data-lese"); else document.documentElement.setAttribute("data-lese", v); try { localStorage.setItem("kurs-lese", v); } catch(e){} lw.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); }); }
@@ -244,11 +262,11 @@ window.WZ = {
       /* lvhead-lc */ function lc(){ var a = document.querySelector(".lvhead"), l = document.querySelector(".les"); if (a && l) { var v = a.style.getPropertyValue("--lc"); if (v) l.style.setProperty("--lc", v); } } new MutationObserver(lc).observe(document.body, {childList:true, subtree:true}); lc();
     }
     var b = h.querySelector("#wzTheme"), bl = h.querySelector("#wzLang");
-    function zeigeL(){ bl.innerHTML = ["de","fr"].map(function(l){ return '<button type="button" data-l="' + l + '" class="' + (WZ.lang === l ? "on" : "") + '" aria-pressed="' + (WZ.lang === l) + '">' + WZ_FLAGGE(l) + ' ' + l.toUpperCase() + '</button>'; }).join(""); bl.querySelectorAll("button").forEach(function(x){ x.onclick = function(){ if (WZ.lang === x.dataset.l) return; try { localStorage.setItem("lang", x.dataset.l); } catch(e){} location.reload(); }; }); }
+    function zeigeL(){ bl.innerHTML = ["de","fr","en"].map(function(l){ return '<button type="button" data-l="' + l + '" class="' + (WZ.lang === l ? "on" : "") + '" aria-pressed="' + (WZ.lang === l) + '">' + WZ_FLAGGE(l) + ' ' + l.toUpperCase() + '</button>'; }).join(""); bl.querySelectorAll("button").forEach(function(x){ x.onclick = function(){ if (WZ.lang === x.dataset.l) return; try { localStorage.setItem("lang", x.dataset.l); } catch(e){} location.reload(); }; }); }
     function zeige(){ var a = document.documentElement.getAttribute("data-theme") || "auto"; b.innerHTML = [["auto", "🖥️", "Auto"], ["light", "☀️", "Hell"], ["dark", "🌙", "Dunkel"]].map(function(x){ return '<button type="button" data-t="' + x[0] + '" class="' + (a === x[0] ? "on" : "") + '" aria-pressed="' + (a === x[0]) + '" title="' + x[2] + '" aria-label="' + x[2] + '" data-nt>' + x[1] + '</button>'; }).join(""); b.querySelectorAll("button").forEach(function(x){ x.onclick = function(){ var n = x.dataset.t; if (n === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", n); try { if (n === "auto") { localStorage.removeItem("wz-theme"); localStorage.setItem("theme", "auto"); } else { localStorage.setItem("wz-theme", n); localStorage.setItem("theme", n); } } catch(e){} zeige(); }; }); }
     zeigeL(); zeige();
     var f = document.createElement("footer");
-    f.innerHTML = 'Alles läuft in deinem Browser – deine Dateien werden nicht hochgeladen. · Hobbyprojekt, ohne Gewähr. · <a href="impressum.html">Impressum &amp; Datenschutz</a>';
+    f.innerHTML = 'Alles läuft in deinem Browser – deine Dateien werden nicht hochgeladen. · Angaben ohne Gewähr. · <a href="impressum.html">Impressum &amp; Datenschutz</a>';
     document.body.appendChild(f);
     if (window.OratioGlas) OratioGlas.fuellen();
     WZ.uebersetze();

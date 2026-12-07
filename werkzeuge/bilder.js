@@ -37,10 +37,13 @@ function wrapT(x, y, text, max, size){
   return lines.map(function(l, i){ return T(x, y + i * (size + 3), l, { s: size, w: 600 }); }).join("");
 }
 function week(days, weekendFrom, note){
-  var s = "", w = 360, cw = 46;
-  days.forEach(function(d, i){ var we = i >= (weekendFrom == null ? 5 : weekendFrom), x = 8 + i * (cw + 4); s += R(x, 18, cw, 64, we ? "rgba(214,69,69,.14)" : "rgba(47,111,208,.12)", { st: we ? C.r : C.b, sw: 2 }) + T(x + cw / 2, 46, d.slice(0, 2).toUpperCase(), { s: 17, w: 800, f: we ? C.r : C.b }) + T(x + cw / 2, 68, d.length > 8 ? d.slice(0, 7) + "." : d, { s: d.length > 7 ? 9 : 10.5 }); });
-  if (note) { s += R(8, 96, 4 * (cw + 4) + cw - 4 - 0, 22, "rgba(47,111,208,.12)", { r: 6 }) + T(8 + (5 * cw + 16) / 2 - 6, 111, note[0], { s: 11 }) + R(8 + 5 * (cw + 4) - 4 + 2, 96, 2 * cw + 6, 22, "rgba(214,69,69,.14)", { r: 6 }) + T(8 + 5 * (cw + 4) + cw + 1, 111, note[1], { s: 11 }); }
-  return svg(w, 128, s, "Woche");
+  var wf = weekendFrom == null ? 5 : weekendFrom, n = wf, gap = 6, cw = Math.floor((344 - (n - 1) * gap) / n), s = "", ml = 0;
+  days.forEach(function(d){ ml = Math.max(ml, d.length); });
+  var fs = Math.min(13, Math.floor(cw * .84 / (ml * .6) * 10) / 10);
+  function box(i, x, y){ var we = i >= wf, d = days[i]; return R(x, y, cw, 64, we ? "rgba(214,69,69,.14)" : "rgba(47,111,208,.12)", { st: we ? C.r : C.b, sw: 2 }) + T(x + cw / 2, y + 28, d.slice(0, 2).toUpperCase(), { s: 18, w: 800, f: we ? C.r : C.b }) + T(x + cw / 2, y + 50, d, { s: fs }); }
+  days.forEach(function(d, i){ if (i < wf) s += box(i, 8 + i * (cw + gap), 12); else s += box(i, 8 + (i - wf) * (cw + gap), note ? 120 : 92); });
+  if (note) { s += R(8, 84, n * cw + (n - 1) * gap, 24, "rgba(47,111,208,.12)", { r: 6 }) + T(8 + (n * cw + (n - 1) * gap) / 2, 101, note[0], { s: 12 }); var m = days.length - wf; s += R(8, 192, m * cw + (m - 1) * gap, 24, "rgba(214,69,69,.14)", { r: 6 }) + T(8 + (m * cw + (m - 1) * gap) / 2, 209, note[1], { s: 12 }); }
+  return svg(360, note ? 224 : 164, s, "Woche");
 }
 /* months: 12 Namen; seasons: 4 Namen (Winter, Frühling, Sommer, Herbst) */
 function months(m, seasons){
