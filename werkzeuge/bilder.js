@@ -15,12 +15,12 @@ var FILL = "color-mix(in srgb,currentColor 7%,transparent)";
 
 /* Einzelne Uhr als Gruppe (Mittelpunkt cx,cy; Radius r) */
 function clockG(cx, cy, r, h, m){
-  var s = Ci(cx, cy, r + 3, "color-mix(in srgb,currentColor 14%,transparent)") + Ci(cx, cy, r, "var(--pp,#fffdf6)", { st: "currentColor", sw: 3 }) + Ci(cx, cy, r - 5, "none", { st: "rgba(128,128,128,.35)", sw: 1 });
-  for (var j = 0; j < 60; j++) { var b = j * Math.PI / 30, l = j % 5 ? 2.5 : 6; s += Lm(cx + (r - 6) * Math.sin(b), cy - (r - 6) * Math.cos(b), cx + (r - 6 - l) * Math.sin(b), cy - (r - 6 - l) * Math.cos(b), "currentColor", j % 5 ? .8 : 1.8); }
-  for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; s += T(cx + (r * .70) * Math.sin(a), cy - (r * .70) * Math.cos(a) + r * .1, i, { s: Math.max(8.5, r * .25), w: 700 }); }
+  var s = '<circle cx="' + cx + '" cy="' + (cy + 1.5) + '" r="' + (r + 4) + '" fill="rgba(0,0,0,.16)"/>' + Ci(cx, cy, r + 3, "#eceef2", { st: "#c7cbd3", sw: 1 }) + Ci(cx, cy, r - 2, "#ffffff", { st: "#d7dae0", sw: 1 });
+  for (var j = 0; j < 60; j++) { var b = j * Math.PI / 30, big = j % 5 === 0, l = big ? r * .1 : r * .045; s += Lm(cx + (r - 5) * Math.sin(b), cy - (r - 5) * Math.cos(b), cx + (r - 5 - l) * Math.sin(b), cy - (r - 5 - l) * Math.cos(b), "#1b1d22", big ? Math.max(1.8, r * .035) : .8); }
+  for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; s += '<text x="' + (cx + r * .70 * Math.sin(a)) + '" y="' + (cy - r * .70 * Math.cos(a) + r * .095) + '" text-anchor="middle" font-size="' + Math.max(9, r * .27) + '" font-weight="800" fill="#1b1d22" style="font-family:-apple-system,\'Helvetica Neue\',Arial,sans-serif">' + i + '</text>'; }
   var ha = ((h % 12) + m / 60) * Math.PI / 6, ma = m * Math.PI / 30;
-  function hand(a, len, w, back){ var sx = Math.sin(a), sy = -Math.cos(a), px = -sy, py = sx; return '<path d="M' + (cx - sx * back + px * w) + ' ' + (cy - sy * back + py * w) + ' L' + (cx + sx * len) + ' ' + (cy + sy * len) + ' L' + (cx - sx * back - px * w) + ' ' + (cy - sy * back - py * w) + ' Z" fill="currentColor"/>'; }
-  s += hand(ha, r * .42, Math.max(2.2, r * .055), 5) + hand(ma, r * .6, Math.max(1.5, r * .036), 6) + Ci(cx, cy, 4, C.r) + Ci(cx, cy, 1.6, "var(--pp,#fffdf6)");
+  function hand(a, len, w, back){ var sx = Math.sin(a), sy = -Math.cos(a), px = -sy, py = sx; return '<path d="M' + (cx - sx * back + px * w) + ' ' + (cy - sy * back + py * w) + ' L' + (cx + sx * len + px * w * .35) + ' ' + (cy + sy * len + py * w * .35) + ' L' + (cx + sx * len - px * w * .35) + ' ' + (cy + sy * len - py * w * .35) + ' L' + (cx - sx * back - px * w) + ' ' + (cy - sy * back - py * w) + ' Z" fill="#1b1d22"/>'; }
+  s += hand(ha, r * .45, Math.max(2.4, r * .06), r * .1) + hand(ma, r * .66, Math.max(1.8, r * .045), r * .12) + Ci(cx, cy, Math.max(3.5, r * .07), "#d63031") + Ci(cx, cy, 1.4, "#fff");
   return s;
 }
 function pad(n){ return (n < 10 ? "0" : "") + n; }
@@ -64,6 +64,20 @@ function body(L){
     lab(250, 210, 197, 210, "bein", "start") + lab(100, 235, 168, 235, "knie", "end") + lab(250, 275, 200, 270, "fuss", "start") + lab(110, 275, 160, 270, "zeh", "end");
   return svg(360, 290, s, "Körper");
 }
+
+function body3(L){
+  var half = 'M180 60 L171 60 Q170 68 154 72 Q130 77 124 96 L113 150 Q109 168 108 180 Q108 190 117 190 Q125 190 125 180 L136 132 Q140 124 143 134 L146 180 Q148 200 150 222 L148 268 Q147 278 150 288 L150 300 Q150 306 160 306 L172 306 Q179 306 179 298 L179 222 L180 214';
+  var fillP = '<path d="' + half + ' L180 60 Z" fill="url(#ogSil)" stroke="none"/>', strokeP = '<path d="' + half + '" fill="none" stroke="#3d6fb4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  var sil = fillP + strokeP + '<g transform="translate(360 0) scale(-1 1)">' + fillP + strokeP + '</g>';
+  var head = '<circle cx="180" cy="36" r="24" fill="url(#ogSil)" stroke="#3d6fb4" stroke-width="1.6"/><rect x="172" y="54" width="16" height="12" rx="5" fill="#8fb4e4"/>';
+  var face = '<circle cx="171" cy="35" r="2.2" fill="#2c4f86"/><circle cx="189" cy="35" r="2.2" fill="#2c4f86"/><path d="M172 46 Q180 52 188 46" fill="none" stroke="#2c4f86" stroke-width="1.8" stroke-linecap="round"/><path d="M180 38 L178 43 L182 43" fill="none" stroke="#2c4f86" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  var s = sil + head + face;
+  function lab(tx, ty, px, py, key, anchor){ if (!L[key]) return ""; return Lm(px, py, anchor === "end" ? tx + 3 : tx - 3, ty - 4, C.k, 1.1, "3 3") + Ci(px, py, 3.2, C.r, { st: "#fff", sw: 1.2 }) + T(tx, ty, L[key], { a: anchor, s: 12.5, w: 700 }); }
+  s += lab(112, 14, 180, 14, "kopf", "end") + lab(110, 38, 156, 38, "ohr", "end") + lab(252, 28, 181, 41, "nase", "start") + lab(252, 52, 186, 48, "mund", "start") + lab(252, 76, 186, 63, "hals", "start") +
+    lab(96, 90, 148, 84, "schulter", "end") + lab(252, 112, 208, 112, "brust", "start") + lab(252, 160, 196, 160, "bauch", "start") + lab(76, 140, 120, 140, "arm", "end") + lab(70, 196, 114, 186, "hand", "end") +
+    lab(252, 230, 204, 230, "bein", "start") + lab(100, 252, 158, 252, "knie", "end") + lab(252, 296, 200, 296, "fuss", "start") + lab(100, 300, 156, 300, "zeh", "end");
+  return svg(360, 316, s, "Körper");
+}
 /* Stammbaum: L = {gv,gm,gv2,gm2,onkel,tante,vater,mutter,ich,bruder,schwester,wir (Titel)} */
 function tree(L){
   function box(x, y, t, c, w){ w = w || 74; return R(x - w / 2, y, w, 30, c, { fo: .16, st: c, r: 10 }) + T(x, y + 19.5, t, { s: 12.5, w: 700 }); }
@@ -76,6 +90,19 @@ function tree(L){
   s += Lm(180, 101, 180, 128, C.k) + Lm(86, 128, 274, 128, C.k) + Lm(86, 128, 86, 142, C.k) + Lm(180, 128, 180, 142, C.k) + Lm(274, 128, 274, 142, C.k);
   s += box(86, 142, L.bruder, C.b) + box(180, 142, L.ich, C.o, 86) + box(274, 142, L.schwester, C.r);
   return svg(360, 182, s, L.wir || "Familie");
+}
+
+function tree2(L){
+  function node(x, y, e, t, c, hl){ return (hl ? Ci(x, y + 20, 25, c, { fo: .16 }) : "") + Em(x, y + 29, e, 30) + T(x, y + 48, t, { s: 12.5, w: 800, f: c }); }
+  var s = "", Y1 = 4, Y2 = 80, Y3 = 156;
+  s += Lm(52, Y1 + 56, 52, Y1 + 64, C.k, 1.6) + Lm(128, Y1 + 56, 128, Y1 + 64, C.k, 1.6) + Lm(52, Y1 + 64, 128, Y1 + 64, C.k, 1.6) + Lm(90, Y1 + 64, 90, Y2 + 2, C.k, 1.6);
+  s += Lm(232, Y1 + 56, 232, Y1 + 64, C.k, 1.6) + Lm(308, Y1 + 56, 308, Y1 + 64, C.k, 1.6) + Lm(232, Y1 + 64, 308, Y1 + 64, C.k, 1.6) + Lm(270, Y1 + 64, 270, Y2 + 2, C.k, 1.6);
+  s += node(52, Y1, "👴", L.gv, C.b) + node(128, Y1, "👵", L.gm, C.r) + node(232, Y1, "👴", L.gv2, C.b) + node(308, Y1, "👵", L.gm2, C.r);
+  s += Lm(112, Y2 + 28, 248, Y2 + 28, C.k, 2.4) + Em(180, Y2 + 34, "💍", 20);
+  s += node(90, Y2 + 2, "👨", L.vater, C.b) + node(270, Y2 + 2, "👩", L.mutter, C.r);
+  s += Lm(180, Y2 + 44, 180, Y3 - 6, C.k, 1.6) + Lm(84, Y3 - 6, 276, Y3 - 6, C.k, 1.6) + Lm(84, Y3 - 6, 84, Y3 + 2, C.k, 1.6) + Lm(276, Y3 - 6, 276, Y3 + 2, C.k, 1.6);
+  s += node(84, Y3 + 2, "👦", L.bruder, C.b) + node(180, Y3 + 2, "🧑", L.ich, C.o, true) + node(276, Y3 + 2, "👧", L.schwester, C.r);
+  return svg(360, 214, s, L.wir || "Familie");
 }
 /* Wohnungsgrundriss: L = {schlaf, bad, kueche, wohn, flur, balkon} */
 function rooms(L){
@@ -243,6 +270,7 @@ var DEFS = '<defs>' +
  '<linearGradient id="ogPants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55648a"/><stop offset="1" stop-color="#2f3b5c"/></linearGradient>' +
  '<radialGradient id="ogShine" cx="35%" cy="28%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
  '<linearGradient id="ogBarShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>' +
+ '<linearGradient id="ogSil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f7"/><stop offset="1" stop-color="#8fb4e4"/></linearGradient>' +
  '<linearGradient id="ogWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8bec7"/><stop offset="1" stop-color="#8f97a3"/></linearGradient>' +
  '</defs><style>.obs text{paint-order:normal}</style>';
 function svg(w, h, inner, label){ return '<svg class="obs" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label || "") + '" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif">' + DEFS + inner + '</svg>'; }
@@ -365,5 +393,5 @@ function map2(L){
 }
 
 window.OB = { wohin: wohin, duo: duo, mail: mail, svg: svg, clock: clocks, week: week, months: months, body: body, tree: tree, rooms: rooms, prep: prep, map: map, timeline: timeline, flow: flow, sentence: sentence, klammer: klammer, grid: grid, colors: colors, bars: bars, bins: bins, cards: cards, pillars: pillars, keypad: keypad, money: money };
-window.OB.wohin=wohin2;OB.body=body2;OB.rooms=rooms2;OB.prep=prep2;OB.bins=bins2;OB.bars=bars2;OB.colors=colors2;OB.map=map2;
+window.OB.wohin=wohin2;OB.body=body3;OB.tree=tree2;OB.rooms=rooms2;OB.prep=prep2;OB.bins=bins2;OB.bars=bars2;OB.colors=colors2;OB.map=map2;
 })();

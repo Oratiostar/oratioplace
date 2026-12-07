@@ -11,6 +11,19 @@ var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, fun
 function P(x){ return Array.isArray(x) ? x[I] : x; }
 function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/\n/g, "<br>"); }
 function plain(s){ return String(P(s) == null ? "" : P(s)).replace(/\*\*|\*|\{\{|\}\}/g, ""); }
+
+/* Bildwörter: Symbol zu einem Wort (Emoji oder Farbpunkt) */
+function oPic(txt){
+  var M = window.OEMO; if (!M) return "";
+  var parts = String(plain(txt)).split(/\s*\/\s*|,\s+(?=(?:der|die|das|le|la|les|un|une)\b)/i), out = [];
+  parts.forEach(function(p){
+    var w = p.replace(/\(.*?\)/g, " ").replace(/^(der|die|das|den|dem|ein|eine|le|la|les|l'|l’|un|une|des|du|de la|de l'|d')\s*/i, "").replace(/[.!?]/g, "").trim().toLowerCase();
+    if (!w) return; var c = w.split(/,/)[0].trim(), cand = [c], ws = c.split(/\s+/);
+    [c].concat(ws.length > 1 ? [ws[ws.length - 1], ws[0]] : []).forEach(function(x){ cand.push(x); ["n", "en", "e", "s", "er", "es", "x"].forEach(function(sf){ if (x.length > sf.length + 2 && x.slice(-sf.length) === sf) cand.push(x.slice(0, -sf.length)); }); });
+    for (var i = 0; i < cand.length; i++) { var e = M[cand[i]]; if (e) { if (out.indexOf(e) < 0) out.push(e); return; } }
+  });
+  return out.slice(0, 3).map(function(e){ return e.charAt(0) === "#" ? '<span class="cdot" style="background:' + e + '"></span>' : '<span class="pe">' + e + '</span>'; }).join("");
+}
 function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[’´`]/g, "'").replace(/[.,;:!?«»„“”"]/g, "").replace(/\s+/g, " ").trim(); }
 function fold(s){ return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss"); }
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -177,13 +190,14 @@ function renderBlock(b){
     case "fehler": return '<section class="fhl"><div class="fh">🛠 ' + fmt(b.x) + '</div><div class="tw"><table class="dt"><thead><tr><th>✗</th><th>✓</th><th>' + L("Warum?", "Pourquoi ?") + '</th></tr></thead><tbody>' + b.r.map(function(r){ return '<tr><td class="bad">' + fmt(r[0]) + '</td><td class="good">' + fmt(r[1]) + '</td><td>' + fmt(r[2]) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
     case "tief": return '<section class="tief"><div class="th">🔬 ' + fmt(b.x) + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></section>';
     case "gl": return (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + '<div class="gls">' + b.r.map(function(r){ return '<div class="gw"><div class="gwh"><b>' + fmt(r[0]) + '</b>' + sayBtn(r[0]) + '</div><div class="gwm">' + fmt(r[1]) + '</div>' + (r[2] ? '<div class="gwe"><span class="de">' + fmt(r[2]) + '</span>' + sayBtn(r[2]) + (r[3] ? '<span class="tr">' + fmt(r[3]) + '</span>' : "") + '</div>' : "") + '</div>'; }).join("") + '</div>';
-    case "voc": return (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + '<div class="tw"><table class="dt voc"><tbody>' + b.r.map(function(r){ return '<tr><td class="de">' + fmt(r[0]) + sayBtn(r[0]) + '</td>' + '<td>' + fmt(r[1]) + '</td>' + (r[2] ? '<td class="nt">' + fmt(r[2]) + '</td>' : "") + '</tr>'; }).join("") + '</tbody></table></div>';
+    case "bw": return (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + '<div class="bwg">' + b.r.map(function(r){ var pic = String(r[0]).charAt(0) === "#" ? '<span class="bsw" style="background:' + r[0] + '"></span>' : '<span class="bpe">' + r[0] + '</span>', word = esc(r[1]).replace(/\b(der|die|das|le|la|les)\b|\bl'/gi, function(m){ var q = m.toLowerCase(), g = q === "der" || q === "le" ? "m" : q === "das" ? "n" : q === "les" ? "pl" : (q === "die" ? (r[2] === "pl" ? "pl" : "f") : q === "la" ? "f" : (r[2] || "m")); return '<span class="art ' + g + '">' + m + '</span>'; }); return '<div class="bwc">' + pic + '<b>' + word + '</b>' + (I && r[3] ? '<i>' + esc(r[3]) + '</i>' : "") + '</div>'; }).join("") + '</div>';
+    case "voc": var vp = b.r.map(function(r){ return oPic(r[0]); }), vany = vp.some(function(x){ return x; }); return (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + '<div class="tw"><table class="dt voc' + (vany ? ' vp' : '') + '"><tbody>' + b.r.map(function(r, ri){ return '<tr>' + (vany ? '<td class="pic">' + vp[ri] + '</td>' : "") + '<td class="de">' + fmt(r[0]) + sayBtn(r[0]) + '</td>' + (I ? '<td>' + fmt(r[1]) + '</td>' : "") + (r[2] ? '<td class="nt">' + fmt(r[2]) + '</td>' : "") + '</tr>'; }).join("") + '</tbody></table></div>';
     case "dlg": return (b.x ? '<h4>' + fmt(b.x) + '</h4>' : "") + '<div class="dlg">' + b.r.map(function(r, i){ return '<div class="ln ' + (i % 2 ? "b" : "a") + '"><b>' + esc(r[0]) + '</b><div><span class="de">' + fmt(r[1]) + '</span>' + sayBtn(r[1]) + (r[2] ? '<span class="tr">' + fmt(r[2]) + '</span>' : "") + '</div></div>'; }).join("") + '</div>';
   }
   return "";
 }
 
-function vocOf(l){ var o = []; (l.b || []).forEach(function(b){ if (b.t === "voc") b.r.forEach(function(r){ o.push(r); }); }); return o; }
+function vocOf(l){ var o = []; (l.b || []).forEach(function(b){ if (b.t === "voc") b.r.forEach(function(r){ o.push(r); }); if (b.t === "bw") b.r.forEach(function(r){ if (String(r[0]).charAt(0) !== "#" || true) o.push([r[1], r[3] || ""]); }); }); return o; }
 
 /* ---------- Übungen ---------- */
 function prepGaps(l){
@@ -390,7 +404,7 @@ function cards(id){
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
 DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "8", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
-  shop: { g: { url: "", price: "15,99 €" }, a2: { url: "https://payhip.com/b/T8qjt", price: "9,99 €" }, b1: { url: "https://payhip.com/b/smPrZ", price: "9,99 €" }, b2: { url: "https://payhip.com/b/w3n1m", price: "9,99 €" }, c1: { url: "https://payhip.com/b/p1wNg", price: "9,99 €" }, alle: { url: "https://payhip.com/b/Jaw4F", price: "39,99 €" } } };
+  shop: { g: { url: "https://payhip.com/b/3yem0", price: "14,99 €" }, a2: { url: "https://payhip.com/b/T8qjt", price: "9,99 €" }, b1: { url: "https://payhip.com/b/smPrZ", price: "9,99 €" }, b2: { url: "https://payhip.com/b/w3n1m", price: "9,99 €" }, c1: { url: "https://payhip.com/b/p1wNg", price: "9,99 €" }, alle: { url: "https://payhip.com/b/Jaw4F", price: "29,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }
 function proB2U(b){ var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
