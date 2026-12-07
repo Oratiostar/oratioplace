@@ -1,0 +1,47 @@
+// Typical mistakes of English speakers (only loaded in EN mode). Rows: [wrong, right, why]
+window.EN_FEHLER = {
+de: {
+"a1-aussprache": [["Wasser = “wasser”","Wasser = “vasser”","German w sounds like English v."],["Zeit = “zeet”","Zeit = “tsite”","z = ts, ei = “eye”."],["Vogel = “vogel”","Vogel = “fogel”","German v is usually an f sound."]],
+"a1-vorstellen": [["Ich bin heiß.","Ich heiße Oratio.","heiß = hot; heißen = to be called."],["Ich bin ein Elektroniker.","Ich bin Elektroniker.","No article with professions (unlike “I am an electrician”)."],["Ich bin gut.","Mir geht es gut.","“Ich bin gut” means “I am good at something”."]],
+"a1-zahlen": [["zwanzigeins","einundzwanzig","German says “one-and-twenty”."],["halb drei = 3:30","halb drei = 2:30","“Half three” means half an hour before three."]],
+"a1-artikel": [["der Mädchen","das Mädchen","-chen and -lein nouns are always neuter, even for girls."],["der tisch","der Tisch","All nouns are capitalised in German."],["Ich sehe das Mann.","Ich sehe den Mann.","Gender is not natural: learn every noun with its article."]],
+"a1-praesens": [["Ich bin lernen Deutsch.","Ich lerne Deutsch.","One present tense covers “I learn” and “I am learning”."],["Ich werde ein Geschenk.","Ich bekomme ein Geschenk.","bekommen = to receive; werden = to become."]],
+"a1-satz": [["Heute ich gehe ins Kino.","Heute gehe ich ins Kino.","The verb stays in second position – even after “today”."],["Ich nicht verstehe.","Ich verstehe nicht.","German has no “do not”: nicht goes after the verb."],["Ich mag nicht Kaffee.","Ich mag keinen Kaffee.","Negate nouns with kein-, not nicht."]],
+"a1-akkusativ": [["Ich sehe der Mann.","Ich sehe den Mann.","Masculine changes in the accusative: der → den."]],
+"a1-possessiv": [["Anna liebt sein Mann.","Anna liebt ihren Mann.","sein = his, ihr = her: it depends on the owner. The ending depends on the noun."]],
+"a1-modal": [["Ich kann zu schwimmen.","Ich kann schwimmen.","After a modal verb: infinitive without zu, at the end."],["Ich will ein Bier.","Ich möchte ein Bier.","wollen = to want, not “will”; it can sound blunt."]],
+"a1-trennbar": [["Ich aufstehe um sieben.","Ich stehe um sieben auf.","The prefix of a separable verb goes to the end."]],
+"a2-dativ": [["Ich gebe der Mann das Buch.","Ich gebe dem Mann das Buch.","Indirect object (to the man) → dative."]],
+"a2-wechsel": [["Ich gehe in dem Kino.","Ich gehe ins Kino.","Movement → accusative, location → dative."]],
+"a2-perfekt": [["Ich habe gegangen.","Ich bin gegangen.","Verbs of movement and change of state take sein."],["Ich habe gelernt Deutsch.","Ich habe Deutsch gelernt.","The participle goes to the end."]],
+"a2-nebensatz": [["Ich weiß, dass er kommt nicht.","Ich weiß, dass er nicht kommt.","In a subordinate clause the verb goes to the end."]],
+"a2-vergleich": [["Er ist mehr groß als ich.","Er ist größer als ich.","Add -er to the adjective."],["Er ist größer wie ich.","Er ist größer als ich.","als after a comparative, wie after equality (so groß wie)."]],
+"b1-passiv": [["Das Haus ist gebaut.","Das Haus wird gebaut.","werden = process (is being built); sein = result."]],
+"b1-relativ": [["Der Mann, wer dort steht","Der Mann, der dort steht","Relative pronouns are der/die/das, not wer/was."]],
+"r-ff": [["Ich habe ein Gift für dich.","Ich habe ein Geschenk für dich.","Gift = poison."],["Ich bekomme Arzt.","Ich werde Arzt.","bekommen = to get; werden = to become."],["Mein Chef kocht gut.","Mein Koch kocht gut.","Chef = boss, not chef."],["Das ist sehr sensibel.","Das ist sehr vernünftig.","sensibel = sensitive; sensible = vernünftig."]]
+},
+fr: {
+"a1-aussprache": [["Paris = “Paris” with final s","Paris = “pa-ri”","Final consonants are usually silent."],["rue = “roo”","rue = say “ee” with rounded lips","French u does not exist in English."],["l'hôtel with an h sound","l'hôtel – silent h","The h is silent."]],
+"a1-vorstellen": [["Je suis 34 ans.","J'ai 34 ans.","Age uses avoir, not être."],["Je suis un électricien.","Je suis électricien.","No article with professions."],["Je suis bien.","Je vais bien.","“How are you” uses aller."]],
+"a1-artikel": [["le maison","la maison","Every noun is masculine or feminine: learn the article."],["J'aime chocolat.","J'aime le chocolat.","General nouns need an article after aimer."]],
+"a1-praesens": [["Je suis mangé.","Je mange.","No être + participle: one present for “I eat” and “I am eating”."],["Je suis faim.","J'ai faim.","Hunger, thirst, fear and age use avoir."]],
+"a1-satz": [["Je pas parle.","Je ne parle pas.","Negation = ne … pas around the verb."],["Tu fais parler français ?","Tu parles français ?","No “do” support in French."]],
+"a1-possessiv": [["son mère (her mother)","sa mère","The possessive agrees with the thing owned, not the owner."],["ma amie","mon amie","Before a vowel use mon/ton/son even for feminine nouns."]],
+"a1-adjektive": [["un rouge voiture","une voiture rouge","Most adjectives follow the noun."],["Ils sont grand.","Ils sont grands.","Adjectives agree in gender and number."]],
+"a1-modalverben": [["Je peux de nager.","Je peux nager.","No preposition after pouvoir/vouloir/devoir."]],
+"a1-zahlen": [["soixante-dix = 60-10 only","soixante-dix = 70 (60 + 10)","quatre-vingts = 4 × 20 = 80."]],
+"a1-praepositionen": [["Je vais à le cinéma.","Je vais au cinéma.","à + le = au, de + le = du."]],
+"a1-tagesablauf": [["Je lève à 7 h.","Je me lève à 7 h.","Reflexive verbs need me/te/se."]],
+"a2-pc-avoir": [["Je suis mangé.","J'ai mangé.","Most verbs form the passé composé with avoir."]],
+"a2-pc-etre": [["J'ai allé au cinéma.","Je suis allé au cinéma.","Verbs of movement take être."],["Elle est allé.","Elle est allée.","With être the participle agrees with the subject."]],
+"a2-imparfait": [["Quand j'ai été petit, j'ai joué …","Quand j'étais petit, je jouais …","Habits and descriptions → imparfait (“used to”, “was -ing”)."]],
+"a2-pronomen": [["Je vois il.","Je le vois.","Object pronouns go before the verb."]],
+"a2-y-en": [["J'ai deux.","J'en ai deux.","With a number, en is compulsory."]],
+"a2-relativ": [["L'homme qui je vois","L'homme que je vois","qui = subject, que = object (English “that” covers both)."]],
+"a2-futur": [["Si je serai riche, …","Si je suis riche, j'achèterai …","No future after si."]],
+"b1-subjonctif": [["Je veux que tu viens.","Je veux que tu viennes.","Wanting + que → subjunctive (English uses “I want you to come”)."]],
+"b1-gerondif": [["Je lis en je mange.","Je lis en mangeant.","en + present participle (-ant)."]],
+"g-fauxamis": [["Je vais assister le cours.","Je vais assister au cours.","assister à = to attend, not to assist (aider)."],["Il a demandé une question.","Il a posé une question.","demander = to ask for; poser une question = to ask a question."],["Actuellement = actually","Actuellement = currently","actually = en fait."],["Je lis à la librairie (library).","Je lis à la bibliothèque.","librairie = bookshop."]],
+"r-faux-amis": [["Je vais assister le cours.","Je vais assister au cours.","assister à = to attend, not to assist (aider)."],["Il a demandé une question.","Il a posé une question.","demander = to ask for; poser une question = to ask a question."],["Actuellement = actually","Actuellement = currently","actually = en fait."],["Je lis à la librairie (library).","Je lis à la bibliothèque.","librairie = bookshop."],["Je suis excité par le voyage.","Je suis ravi(e) / impatient(e).","excité = sexually aroused."]]
+}
+};
