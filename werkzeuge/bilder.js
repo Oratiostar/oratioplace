@@ -1,6 +1,6 @@
 /* Oratio – Bilder-Bibliothek: Zeichnungen (SVG) für Lektionen. Alle Beschriftungen kommen vom Aufrufer (Zielsprache). */
 (function(){
-var C = { b: "#2f6fd0", r: "#d64545", g: "#2f9e44", o: "#f08c00", p: "#8e44ad", t: "#0ca5a5", y: "#f2b705", k: "#6b7280" };
+var C = { b: "#34588f", r: "#a8402f", g: "#4a7a38", o: "#b86e12", p: "#74457f", t: "#2b7a78", y: "#d9a520", k: "#7a6f60" };
 function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function svg(w, h, inner, label){ return '<svg class="obs" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label || "") + '" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif">' + inner + '</svg>'; }
 function T(x, y, s, o){ o = o || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || "middle") + '" font-size="' + (o.s || 12) + '" font-weight="' + (o.w || 600) + '" fill="' + (o.f || "currentColor") + '"' + (o.o ? ' opacity="' + o.o + '"' : "") + '>' + esc(s) + '</text>'; }
@@ -13,7 +13,7 @@ var FILL = "color-mix(in srgb,currentColor 7%,transparent)";
 
 /* Einzelne Uhr als Gruppe (Mittelpunkt cx,cy; Radius r) */
 function clockG(cx, cy, r, h, m){
-  var s = Ci(cx, cy, r, "var(--card,#fff)", { st: "currentColor", sw: 3 });
+  var s = Ci(cx, cy, r, "var(--pp,#fffdf6)", { st: "currentColor", sw: 3 });
   for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; s += T(cx + (r - 13) * Math.sin(a), cy - (r - 13) * Math.cos(a) + 4.5, i, { s: r > 50 ? 13 : 11, w: 700 }); }
   for (var j = 0; j < 60; j++) { var b = j * Math.PI / 30, l = j % 5 ? 3 : 6; s += Lm(cx + r * Math.sin(b), cy - r * Math.cos(b), cx + (r - l) * Math.sin(b), cy - (r - l) * Math.cos(b), "currentColor", j % 5 ? 1 : 2); }
   var ha = ((h % 12) + m / 60) * Math.PI / 6, ma = m * Math.PI / 30;
@@ -206,7 +206,7 @@ function duo(a, b, la, lb, mid){
 }
 /* E-Mail: L = {betreff, anrede, text, gruss, name, von, an, bt} */
 function mail(L){
-  var s = R(8, 6, 344, 196, "var(--card,#fff)", { st: "currentColor", sw: 2.5, r: 10 }) + R(8, 6, 344, 28, C.b, { fo: .15, r: 10 }) + T(20, 25, "✉️  " + L.bt, { a: "start", s: 13, w: 800 });
+  var s = R(8, 6, 344, 196, "var(--pp,#fffdf6)", { st: "currentColor", sw: 2.5, r: 10 }) + R(8, 6, 344, 28, C.b, { fo: .15, r: 10 }) + T(20, 25, "✉️  " + L.bt, { a: "start", s: 13, w: 800 });
   s += T(20, 52, L.an, { a: "start", s: 11.5, w: 600, o: .75 }) + Lm(20, 60, 340, 60, C.k, 1);
   s += R(14, 66, 332, 22, C.o, { fo: .18, r: 6 }) + T(24, 82, L.betreff, { a: "start", s: 12, w: 800 });
   s += R(14, 96, 332, 22, C.g, { fo: .18, r: 6 }) + T(24, 112, L.anrede, { a: "start", s: 12, w: 700 });
