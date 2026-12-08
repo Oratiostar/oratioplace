@@ -486,7 +486,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "15", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "17", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/12yXc", price: "14,99 €" }, a2: { url: "https://payhip.com/b/UO5mh", price: "9,99 €" }, b1: { url: "https://payhip.com/b/yId6z", price: "9,99 €" }, b2: { url: "https://payhip.com/b/3w6NP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/kF2E3", price: "9,99 €" }, alle: { url: "https://payhip.com/b/5K0f8", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

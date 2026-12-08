@@ -1,5 +1,5 @@
 // Französische Erklärungen für einzelne deutsche Texte (nur im Modus FR geladen)
-if(window.EN&&EN.addFr)EN.addFr({
+"wyq288":"→ Le vendredi avant Noël, Oratio et Lina vont au marché de Belleville.",if(window.EN&&EN.addFr)EN.addFr({
 "wpd8kl":"Son",
 "67lry3":"**Élision** : devant une voyelle ou un h muet, le e/a tombe et une apostrophe apparaît : *je + aime = j'aime*, *le + ami = l'ami*, *la + école = l'école*, *ne + est = n'est*.",
 "11hork1":"j et g devant e/i sont sonores, comme dans « génie ».",
@@ -96,17 +96,17 @@ if(window.EN&&EN.addFr)EN.addFr({
 "k8dm8p":"Meubles ou pièces.",
 "1u9yg7x":"Beau temps.",
 "1sre7cl":"Expressions utiles : projets et indications de temps",
-"1ta1iyc":"→ L'après-midi, Lina montre à Oratio comment tout voir à Paris en cinq minutes – et rien en cinq heures.",
+"1dza4kp":"→ Le lundi suivant, Oratio se réveille avec de la fièvre.",
 "1hp4iq1":"Réponse",
 "1nck92t":"Expressions utiles : en chemin",
 "1a7of39":"tout droit est invariable.",
 "4dt14f":"Stations sans article.",
 "1mgos1s":"tout droit = tout droit.",
-"9gy0aj":"→ Au bout de trois jours, Oratio est de nouveau en forme – et Odile apporte encore une marmite de soupe.",
+"e7csvy":"→ Au bout de trois jours, Oratio est guéri – mais il fait un froid glacial, et il lui faut un vrai manteau.",
 "1wuy8n6":"Oui : 38 degrés.",
 "gu4hzk":"Classer les parties du corps.",
 "flbaa3":"Bon rétablissement.",
-"1ctrqrz":"→ Le vin chaud a un goût de cannelle – et les lumières de Noël scintillent sur le parvis de Notre-Dame.",
+"pxorua":"→ En décembre, Oratio doit téléphoner à la mairie et remplir un formulaire.",
 "1p3xkgo":"Typiquement parisien : en hiver, le ciel est souvent gris. La neige est rare.",
 "12b7vf3":"Les adjectifs de couleur s'accordent (sauf orange, marron).",
 "160tfo8":"Expressions utiles : faire des achats",
