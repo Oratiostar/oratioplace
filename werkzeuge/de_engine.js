@@ -568,9 +568,9 @@ function unlockBox(lv){
 function bindUnlock(lv){
   var inp = $("#dCode"), btn = $("#dUn"), msg = $("#dUe"); if (!inp || !btn) return;
   function go(){
-    if (proBusy || !proNorm(inp.value)) return; proBusy = true; btn.disabled = true; msg.textContent = L("Prüfe …", "Vérification …");
+    if (proBusy || !proNorm(inp.value)) return; proBusy = true; btn.disabled = true; msg.style.color = ""; msg.style.fontWeight = ""; inp.style.borderColor = ""; msg.textContent = L("Prüfe …", "Vérification …");
     proOpen(inp.value, lv.toLowerCase()).then(function(){ proBusy = false; route(); }, function(e){
-      proBusy = false; btn.disabled = false;
+      proBusy = false; btn.disabled = false; msg.style.color = "#e03131"; msg.style.fontWeight = "700"; inp.style.borderColor = "#e03131";
       msg.textContent = e && e.message === "limit" ? L("Dieser Schlüssel wurde auf zu vielen Geräten benutzt. Bitte melde dich beim Anbieter.", "Cette clé a été utilisée sur trop d'appareils. Contacte le vendeur.") : e && e.message === "bad" ? L("Dieser Schlüssel stimmt nicht oder ist gesperrt. Bitte prüfe die Eingabe.", "Cette clé n'est pas correcte ou est bloquée. Vérifie la saisie.") : e && e.message === "nosupport" ? L("Dieser Browser kann die Freischaltung nicht ausführen. Bitte nutze einen aktuellen Browser.", "Ce navigateur ne peut pas effectuer le déblocage. Utilise un navigateur récent.") : L("Die Inhalte konnten nicht geladen werden. Bitte versuche es später noch einmal.", "Le contenu n'a pas pu être chargé. Réessaie plus tard.");
     });
   }
