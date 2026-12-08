@@ -19,7 +19,7 @@ if(window.EN&&EN.addFr)EN.addFr({
 "1ppg8a4":"Après a, o, u, au, le ch est dur : Buch. Après i, e, ä, ö, ü, il est doux : ich.",
 "8r9sgz":"Durcissement final : Tag = [tak].",
 "3o3cpk":"Après une voyelle longue ou une diphtongue : Straße, Fuß, heißen.",
-"1qzsebo":"→ Lina répare le tandem contre un billet. Mais le samedi, elle lui montre quand même la ville.",
+"1jbppg0":"→ Lina ne fait le tandem que pour un certificat. Mais samedi, elle lui montre le Viktualienmarkt.",
 "speftz":"Français",
 "1hp4iq1":"Réponse",
 "19u2lrg":"Pays et langues",
