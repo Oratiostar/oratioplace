@@ -8,7 +8,7 @@ var p = function(e, d, f){ return D.p(t(e, d, f), t(e, d, f)); }, h = function(e
 var gl = function(d, f){ return g === "en" ? "" : g === "fr" ? f : d; };
 var ex = function(rows){ return D.ex(rows.map(function(r){ return [r[0], gl(r[1], r[2])]; })); };
 var voc = function(title, rows){ return D.voc(t(title[0], title[1], title[2]), rows.map(function(r){ return [r[0], gl(r[1], r[2])]; })); };
-var story = function(title, paras, teaser){ return D.story(title, paras.map(function(r){ return [r[0], gl(r[1], r[2])]; }), teaser); };
+var story = function(title, paras, teaser){ if (Array.isArray(title)) title = g === "en" ? title[0] : g === "fr" ? title[2] : title[1]; return D.story(title, paras.map(function(r){ return [r[0], gl(r[1], r[2])]; }), teaser); };
 var mc = function(q, o, a, e){ return D.mc(pr(q[0], q[1], q[2]), o, a, pr(e[0], e[1], e[2])); };
 var tf = function(q, ok, e){ var tt = t("true", "richtig", "vrai"), ff = t("false", "falsch", "faux"); return { k: "mc", q: pr(q[0], q[1], q[2]), o: [[tt, tt], [ff, ff]], a: ok ? 0 : 1, e: pr(e[0], e[1], e[2]) }; };
 var gap = D.gap, xg = function(title, items){ var v = t(title[0], title[1], title[2]); return D.xg(v, v, items); };
