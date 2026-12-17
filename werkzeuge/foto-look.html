@@ -4,136 +4,223 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foto-Look</title>
-<meta name="description" content="Foto-Look: Fotos direkt im Browser mit fünf eigenen Looks bearbeiten. Ohne Upload, ohne Konto.">
+<meta name="description" content="Foto-Look: Fotos direkt im Browser mit zehn eigenen Looks bearbeiten. Ohne Upload, ohne Konto.">
 <link rel="canonical" href="https://oratioplace.com/werkzeuge/foto-look.html">
 <link rel="icon" href="../logo-place.png">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0f1115">
 <style>
-  :root { --bg:#f4f5f8; --fg:#14171f; --muted:#5b6170; --card:#ffffff; --line:#d9dce3; --accent:#3b5bdb; --on:#ffffff; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1118; --fg:#eef0f5; --muted:#9aa1b2; --card:#171b25; --line:#2a3040; --accent:#7c93ff; --on:#0e1118; color-scheme: dark; } }
-  :root[data-theme="dark"] { --bg:#0e1118; --fg:#eef0f5; --muted:#9aa1b2; --card:#171b25; --line:#2a3040; --accent:#7c93ff; --on:#0e1118; color-scheme: dark; }
+  :root { --bg:#0f1115; --panel:#181c24; --panel2:#202531; --line:#2e3442; --fg:#f4f5f9; --muted:#b4bac8; --accent:#e9b44c; --accentfg:#14110a; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f3f4f7; --panel:#ffffff; --panel2:#eef0f5; --line:#d6dae3; --fg:#14171f; --muted:#4f5667; --accent:#b7791f; --accentfg:#ffffff; color-scheme: light; } }
+  :root[data-theme="light"] { --bg:#f3f4f7; --panel:#ffffff; --panel2:#eef0f5; --line:#d6dae3; --fg:#14171f; --muted:#4f5667; --accent:#b7791f; --accentfg:#ffffff; color-scheme: light; }
+  :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, "Inter", system-ui, sans-serif; padding:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px)); padding-block:20px 40px; }
-  main { max-width:880px; margin:0 auto; }
-  a.zurueck { color:var(--muted); text-decoration:none; font-size:14px; }
-  h1 { font-size:26px; margin:10px 0 4px; text-wrap:balance; }
-  .lead { color:var(--muted); margin:0 0 18px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
-  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-  button, .datei { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:10px; padding:9px 14px; cursor:pointer; }
-  button.on { background:var(--accent); color:var(--on); border-color:var(--accent); }
-  button:disabled { opacity:.45; cursor:default; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, "Inter", system-ui, sans-serif; padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px)); padding-block:18px 48px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; margin-bottom:16px; }
+  header a { color:var(--muted); text-decoration:none; font-size:14px; }
+  h1 { font-size:28px; margin:0; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:2px 0 0; font-size:14px; }
+  .grid { display:grid; grid-template-columns: minmax(0,1fr) 340px; gap:16px; align-items:start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 12px; font-weight:700; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .btn { font:inherit; font-weight:600; border:1px solid var(--line); background:var(--panel2); color:var(--fg); border-radius:10px; padding:9px 14px; cursor:pointer; min-height:40px; }
+  .btn:hover { border-color:var(--accent); }
+  .btn.primary { background:var(--accent); color:var(--accentfg); border-color:var(--accent); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btn.on { background:var(--accent); color:var(--accentfg); border-color:var(--accent); }
+  .datei { font:inherit; font-weight:600; border:1px dashed var(--accent); color:var(--fg); background:transparent; border-radius:10px; padding:9px 14px; cursor:pointer; min-height:40px; display:inline-flex; align-items:center; }
   .datei input { display:none; }
-  .looks { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:8px; }
-  .looks small { display:block; color:var(--muted); font-size:12px; font-weight:400; }
-  .bild { display:flex; justify-content:center; background:#000; border-radius:12px; overflow:hidden; min-height:200px; align-items:center; }
-  canvas { max-width:100%; height:auto; display:block; }
-  .hinweis { font-size:13px; color:var(--muted); }
-  label.regler { display:flex; align-items:center; gap:10px; flex:1; min-width:220px; }
-  input[type=range] { flex:1; accent-color:var(--accent); }
-  .leer { color:var(--muted); text-align:center; padding:60px 10px; }
+  .stage { background:#000; border-radius:14px; min-height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
+  canvas { max-width:100%; max-height:70vh; height:auto; display:block; }
+  .leer { color:#c9ced9; text-align:center; padding:60px 16px; font-size:15px; }
+  .info { margin-top:10px; color:var(--muted); font-size:14px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .looks { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; }
+  @media (min-width: 560px) and (max-width: 860px) { .looks { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+  .look { text-align:left; display:flex; flex-direction:column; gap:2px; padding:10px 12px; }
+  .look b { font-size:14px; color:var(--fg); }
+  .look small { color:var(--muted); font-size:12px; line-height:1.3; }
+  .look.on b, .look.on small { color:var(--accentfg); }
+  .look.on small { opacity:.85; }
+  .reg { display:grid; grid-template-columns: 1fr; gap:12px; }
+  .reg label { display:grid; grid-template-columns: 1fr auto; gap:4px 10px; font-size:14px; color:var(--fg); }
+  .reg output { color:var(--muted); font-variant-numeric: tabular-nums; }
+  .reg input { grid-column: 1 / -1; width:100%; accent-color:var(--accent); }
+  .hint { font-size:13px; color:var(--muted); margin:12px 0 0; }
+  .foot { margin-top:16px; color:var(--muted); font-size:13px; }
 </style>
 </head>
 <body>
-<main>
-  <a class="zurueck" href="../index.html">← Oratio Place</a>
-  <h1>Foto-Look</h1>
-  <p class="lead">Foto auswählen, Look antippen, fertig. Das Bild bleibt auf deinem Gerät, es wird nichts hochgeladen.</p>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Foto-Look</h1>
+      <p class="sub">Zehn Looks, feine Regler, Speichern in voller Auflösung. Alles läuft auf deinem Gerät.</p>
+    </div>
+    <a href="../index.html">← Oratio Place</a>
+  </header>
 
-  <div class="card row">
-    <label class="datei">Foto wählen<input type="file" id="datei" accept="image/*"></label>
-    <button id="speichern" disabled>Speichern</button>
-    <button id="vorher" disabled title="Gedrückt halten, um das Original zu sehen">Original (halten)</button>
+  <div class="grid">
+    <section>
+      <div class="card">
+        <div class="bar" style="margin-bottom:12px">
+          <label class="datei">Foto wählen<input type="file" id="datei" accept="image/*"></label>
+          <button class="btn primary" id="speichern" disabled>Als JPG speichern</button>
+          <button class="btn" id="vorher" disabled>Original (gedrückt halten)</button>
+          <button class="btn" id="reset" disabled>Regler zurücksetzen</button>
+        </div>
+        <div class="stage" id="bildbox">
+          <div class="leer" id="leer">Wähle ein Foto aus, dann siehst du hier das Ergebnis.<br>JPEG, PNG oder HEIC (iPhone, Safari) funktionieren.</div>
+          <canvas id="cv" hidden></canvas>
+        </div>
+        <div class="info"><span id="infoName">Kein Look gewählt</span><span id="infoSize"></span></div>
+      </div>
+    </section>
+
+    <aside style="display:grid;gap:16px">
+      <div class="card">
+        <h2>Looks</h2>
+        <div class="looks" id="looks"></div>
+      </div>
+      <div class="card">
+        <h2>Feinregler</h2>
+        <div class="reg">
+          <label>Helligkeit <output id="oB"></output><input type="range" id="rB" min="-30" max="30" value="0"></label>
+          <label>Kontrast <output id="oK"></output><input type="range" id="rK" min="-50" max="80" value="0"></label>
+          <label>Sättigung <output id="oS"></output><input type="range" id="rS" min="0" max="200" value="100"></label>
+          <label>Wärme <output id="oW"></output><input type="range" id="rW" min="-100" max="100" value="0"></label>
+          <label>Korn <output id="oG"></output><input type="range" id="rG" min="0" max="15" value="0"></label>
+          <label>Vignette <output id="oV"></output><input type="range" id="rV" min="0" max="60" value="0"></label>
+          <label>Stärke des Looks <output id="oT"></output><input type="range" id="rT" min="0" max="100" value="100"></label>
+        </div>
+        <p class="hint">Die Regler verändern den gewählten Look. Mit „Regler zurücksetzen“ kommst du zurück zum Look.</p>
+      </div>
+    </aside>
   </div>
 
-  <div class="card">
-    <div class="looks" id="looks"></div>
-  </div>
-
-  <div class="card row">
-    <label class="regler">Stärke <input type="range" id="stark" min="0" max="100" value="100"><span id="starkW">100 %</span></label>
-  </div>
-
-  <div class="card bild" id="bildbox">
-    <div class="leer" id="leer">Noch kein Foto ausgewählt.</div>
-    <canvas id="cv" hidden></canvas>
-  </div>
-  <p class="hinweis">Tipp: Gedrückt halten auf „Original“ zeigt das unbearbeitete Foto. Große Fotos werden für die Vorschau verkleinert, beim Speichern bleibt die volle Auflösung erhalten.</p>
-</main>
+  <p class="foot">Hinweis: Die Looks sind eigene Abstimmungen, inspiriert von Stimmungen klassischer Filme. Sie sind nicht von einer Kamera- oder Filmmarke übernommen.</p>
+</div>
 
 <script>
 (function () {
-  // Fünf eigene Looks. Namen und Werte sind selbst gebaut (inspiriert vom Gefühl alter Diafilme, ohne Marken).
+  // Zehn eigene Looks (keine Marken, eigene Namen).
+  // k=Kontrast, sat=Sättigung, warm=Wärme, sh=Tönung der Schatten, hi=Tönung der Lichter,
+  // fade=ausgewaschene Schwarzwerte, grain=Korn, vig=Vignette, b=Helligkeit, bw=Schwarzweiß, rf=Rotfilter-Anteil bei S/W
   var LOOKS = [
-    { id:"dia",   name:"Sattes Dia",          info:"kräftige Farben, harter Kontrast", k:0.35, sat:1.35, warm:0.02,  shadow:[0,0.02,0.06],  high:[0.02,0.01,0], fade:0,    grain:0.02, vig:0.15 },
-    { id:"strasse", name:"Gedämpfte Straße",  info:"ruhig, blasse Schatten",         k:0.10, sat:0.70, warm:-0.02, shadow:[0.02,0.04,0.08], high:[0.02,0.02,0], fade:0.6,  grain:0.03, vig:0.1 },
-    { id:"sw",    name:"Schwarzweiß mit Korn", info:"klassisch, körnig",             bw:true, k:0.40, sat:0,   warm:0,     shadow:[0,0,0],        high:[0,0,0],      fade:0.05, grain:0.08, vig:0.2 },
-    { id:"warm",  name:"Warmer Film",         info:"Sonne, Haut, Erinnerung",         k:0.20, sat:1.05, warm:0.5,   shadow:[0.06,0.03,0], high:[0.05,0.03,-0.02], fade:0.25, grain:0.05, vig:0.12 },
-    { id:"morgen",name:"Kühler Morgen",       info:"blau, klar, leise",               k:0.15, sat:0.85, warm:-0.4,  shadow:[0,0.03,0.07],  high:[0,0.01,0.02], fade:0.15, grain:0.02, vig:0.08 }
+    { id:"dia",     name:"Sattes Dia",            info:"kräftige Farben, harter Kontrast",  k:0.35, sat:1.35, warm:0.02, sh:[0,0.02,0.06],     hi:[0.02,0.01,0],       fade:0,    grain:0.02, vig:0.15, b:0 },
+    { id:"strasse", name:"Gedämpfte Straße",    info:"ruhig, blasse Schatten",            k:0.10, sat:0.70, warm:-0.02,sh:[0.02,0.04,0.08], hi:[0.02,0.02,0],       fade:0.6,  grain:0.03, vig:0.10, b:0 },
+    { id:"sw",      name:"Schwarzweiß Korn",    info:"klassisch, körnig",                 bw:true, k:0.40, sat:0, warm:0, sh:[0,0,0], hi:[0,0,0], fade:0.05, grain:0.08, vig:0.20, b:0, rf:0 },
+    { id:"warm",    name:"Warmer Film",         info:"Sonne, Haut, Erinnerung",           k:0.20, sat:1.05, warm:0.50, sh:[0.06,0.03,0],     hi:[0.05,0.03,-0.02],   fade:0.25, grain:0.05, vig:0.12, b:0 },
+    { id:"morgen",  name:"Kühler Morgen",       info:"blau, klar, leise",                 k:0.15, sat:0.85, warm:-0.40,sh:[0,0.03,0.07],     hi:[0,0.01,0.02],       fade:0.15, grain:0.02, vig:0.08, b:0 },
+    { id:"pastell", name:"Pastell Sommer",      info:"luftig, helle Töne, zart",          k:-0.05,sat:0.80, warm:0.20, sh:[0.02,0.02,0.04],  hi:[0.06,0.05,0.04],    fade:0.35, grain:0.01, vig:0,    b:0.04 },
+    { id:"nacht",   name:"Nachtlicht",          info:"tiefe Schatten, kühle Lichter",     k:0.50, sat:0.90, warm:-0.15,sh:[0,0.01,0.06],      hi:[0.05,0.03,0],       fade:0,    grain:0.06, vig:0.35, b:-0.05 },
+    { id:"portrait",name:"Porträt Weich",       info:"warme Haut, sanfter Übergang",      k:0.05, sat:0.95, warm:0.25, sh:[0.03,0.02,0.01],  hi:[0.04,0.03,0.02],    fade:0.20, grain:0.02, vig:0.10, b:0.02 },
+    { id:"erinnerung",name:"Verblasste Erinnerung",info:"alt, sepiafarben, weich",       k:-0.10,sat:0.55, warm:0.35, sh:[0.08,0.05,0.02],  hi:[0.08,0.06,0.03],    fade:0.50, grain:0.06, vig:0.30, b:0 },
+    { id:"rot",     name:"Hartes S/W Rotfilter",info:"dramatisch, Himmel dunkel",         bw:true, k:0.60, sat:0, warm:0, sh:[0,0,0], hi:[0,0,0], fade:0, grain:0.05, vig:0.25, b:-0.02, rf:1 }
   ];
 
   var $ = function (id) { return document.getElementById(id); };
   var cv = $("cv"), ctx = cv.getContext("2d", { willReadFrequently: true });
-  var quelle = null;        // Bild in voller Auflösung (als Canvas)
-  var vorschau = null;      // verkleinerte Kopie für die schnelle Vorschau
-  var aktiv = LOOKS[0];
-  var stark = 1;
+  var quelle = null, vorschau = null, aktiv = null, frame = 0;
+  var S = { b:0, k:0, sat:1, warm:0, grain:0, vig:0, stark:1 };
+  var NAMEN = { b:"oB", k:"oK", sat:"oS", warm:"oW", grain:"oG", vig:"oV", stark:"oT" };
+  var fmt = {
+    b:function (v) { return (v>0?"+":"") + Math.round(v*100); },
+    k:function (v) { return (v>0?"+":"") + Math.round(v*100); },
+    sat:function (v) { return Math.round(v*100) + " %"; },
+    warm:function (v) { return (v>0?"+":"") + Math.round(v*100); },
+    grain:function (v) { return Math.round(v*100) + " %"; },
+    vig:function (v) { return Math.round(v*100) + " %"; },
+    stark:function (v) { return Math.round(v*100) + " %"; }
+  };
 
-  // Buttons bauen
+  // Look-Knöpfe
   var box = $("looks");
   LOOKS.forEach(function (L) {
     var b = document.createElement("button");
-    b.type = "button";
-    b.dataset.id = L.id;
-    b.innerHTML = L.name + "<small>" + L.info + "</small>";
-    b.onclick = function () { aktiv = L; markieren(); zeichnen(); };
+    b.type = "button"; b.className = "btn look"; b.dataset.id = L.id;
+    b.innerHTML = "<b>" + L.name + "</b><small>" + L.info + "</small>";
+    b.onclick = function () { waehle(L); };
     box.appendChild(b);
   });
-  function markieren() {
-    box.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.id === aktiv.id); });
-  }
-  markieren();
 
-  // Look auf Pixel anwenden
-  function anwenden(src, L, s) {
+  function markieren() {
+    box.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", !!aktiv && b.dataset.id === aktiv.id); });
+  }
+
+  function waehle(L) {
+    aktiv = L;
+    S.b = L.b; S.k = L.k; S.sat = L.bw ? 0 : L.sat; S.warm = L.warm; S.grain = L.grain; S.vig = L.vig; S.stark = 1;
+    if (L.bw) S.sat = 0;
+    reglerZeigen();
+    markieren();
+    $("infoName").textContent = "Look: " + L.name;
+    zeichnenBald();
+  }
+
+  function reglerZeigen() {
+    $("rB").value = Math.round(S.b*100);
+    $("rK").value = Math.round(S.k*100);
+    $("rS").value = Math.round(S.sat*100);
+    $("rW").value = Math.round(S.warm*100);
+    $("rG").value = Math.round(S.grain*100);
+    $("rV").value = Math.round(S.vig*100);
+    $("rT").value = Math.round(S.stark*100);
+    Object.keys(NAMEN).forEach(function (k) { $(NAMEN[k]).textContent = fmt[k](S[k]); });
+  }
+
+  // Regler lesen
+  var regler = { rB:"b", rK:"k", rS:"sat", rW:"warm", rG:"grain", rV:"vig", rT:"stark" };
+  Object.keys(regler).forEach(function (id) {
+    $(id).addEventListener("input", function (e) {
+      var v = Number(e.target.value), key = regler[id];
+      if (key === "b") S.b = v/100;
+      if (key === "k") S.k = v/100;
+      if (key === "sat") S.sat = v/100;
+      if (key === "warm") S.warm = v/100;
+      if (key === "grain") S.grain = v/100;
+      if (key === "vig") S.vig = v/100;
+      if (key === "stark") S.stark = v/100;
+      $(NAMEN[key]).textContent = fmt[key](S[key]);
+      zeichnenBald();
+    });
+  });
+
+  $("reset").onclick = function () { if (aktiv) waehle(aktiv); };
+
+  // Pixel-Verarbeitung
+  function anwenden(src, s) {
+    var L = aktiv || LOOKS[0];
     var w = src.width, h = src.height;
     var im = src.getContext("2d").getImageData(0, 0, w, h);
     var d = im.data;
-    var cx = w / 2, cy = h / 2, maxd = Math.sqrt(cx * cx + cy * cy);
-    var kk = 1 + L.k;
+    var cx = w/2, cy = h/2, maxd = Math.sqrt(cx*cx + cy*cy);
+    var kk = 1 + S.k, sat = L.bw ? 0 : S.sat, bw = !!L.bw, rf = L.rf || 0;
+    var lift = L.fade * 0.1, mix = S.stark;
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
-        var i = (y * w + x) * 4;
-        var r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+        var i = (y*w + x) * 4;
+        var r = d[i]/255, g = d[i+1]/255, b = d[i+2]/255;
         var o0 = r, o1 = g, o2 = b;
-        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        if (L.bw) { r = g = b = lum; }
-        // Sättigung
-        if (!L.bw) { r = lum + (r - lum) * L.sat; g = lum + (g - lum) * L.sat; b = lum + (b - lum) * L.sat; }
-        // Farbtemperatur
-        r += L.warm * 0.08; b -= L.warm * 0.08;
-        // Schatten und Lichter einfärben
-        var ws = Math.pow(1 - lum, 2), wh = Math.pow(lum, 2);
-        r += L.shadow[0] * ws + L.high[0] * wh;
-        g += L.shadow[1] * ws + L.high[1] * wh;
-        b += L.shadow[2] * ws + L.high[2] * wh;
-        // Kontrast um die Mitte
-        r = (r - 0.5) * kk + 0.5; g = (g - 0.5) * kk + 0.5; b = (b - 0.5) * kk + 0.5;
-        // Ausgewaschene Schwarzwerte
-        var lift = L.fade * 0.1;
-        r = lift + r * (1 - lift); g = lift + g * (1 - lift); b = lift + b * (1 - lift);
-        // Korn
-        if (L.grain) { var n = (Math.random() - 0.5) * L.grain * 2; r += n; g += n; b += n; }
-        // Vignette
-        if (L.vig) {
-          var dx = x - cx, dy = y - cy, f = 1 - L.vig * Math.pow(Math.sqrt(dx * dx + dy * dy) / maxd, 2);
+        var lum = 0.299*r + 0.587*g + 0.114*b;
+        if (bw) { var l2 = rf ? (0.7*r + 0.3*g) : lum; r = g = b = l2; lum = l2; }
+        if (!bw) { r = lum + (r-lum)*sat; g = lum + (g-lum)*sat; b = lum + (b-lum)*sat; }
+        r += S.warm*0.08; b -= S.warm*0.08;
+        var ws = Math.pow(1-lum, 2), wh = Math.pow(lum, 2);
+        r += L.sh[0]*ws + L.hi[0]*wh; g += L.sh[1]*ws + L.hi[1]*wh; b += L.sh[2]*ws + L.hi[2]*wh;
+        r += S.b; g += S.b; b += S.b;
+        r = (r-0.5)*kk + 0.5; g = (g-0.5)*kk + 0.5; b = (b-0.5)*kk + 0.5;
+        r = lift + r*(1-lift); g = lift + g*(1-lift); b = lift + b*(1-lift);
+        if (S.grain) { var n = (Math.random()-0.5) * S.grain * 2; r += n; g += n; b += n; }
+        if (S.vig) {
+          var dx = x-cx, dy = y-cy, f = 1 - S.vig * Math.pow(Math.sqrt(dx*dx+dy*dy)/maxd, 2);
           r *= f; g *= f; b *= f;
         }
-        // Stärke: Mischung zwischen Original und Ergebnis
-        r = o0 + (r - o0) * s; g = o1 + (g - o1) * s; b = o2 + (b - o2) * s;
-        d[i]     = Math.max(0, Math.min(255, r * 255));
-        d[i + 1] = Math.max(0, Math.min(255, g * 255));
-        d[i + 2] = Math.max(0, Math.min(255, b * 255));
+        r = o0 + (r-o0)*mix; g = o1 + (g-o1)*mix; b = o2 + (b-o2)*mix;
+        d[i]   = Math.max(0, Math.min(255, r*255));
+        d[i+1] = Math.max(0, Math.min(255, g*255));
+        d[i+2] = Math.max(0, Math.min(255, b*255));
       }
     }
     var out = document.createElement("canvas");
@@ -143,36 +230,41 @@
   }
 
   function zeichnen() {
+    frame = 0;
     if (!vorschau) return;
-    var ergebnis = anwenden(vorschau, aktiv, stark);
-    cv.width = ergebnis.width; cv.height = ergebnis.height;
-    ctx.drawImage(ergebnis, 0, 0);
+    if (!aktiv) { cv.width = vorschau.width; cv.height = vorschau.height; ctx.drawImage(vorschau, 0, 0); return; }
+    var e = anwenden(vorschau);
+    cv.width = e.width; cv.height = e.height;
+    ctx.drawImage(e, 0, 0);
+  }
+  function zeichnenBald() {
+    if (!frame) frame = requestAnimationFrame(zeichnen);
   }
 
   function zeigeOriginal(an) {
     if (!vorschau) return;
     if (an) { cv.width = vorschau.width; cv.height = vorschau.height; ctx.drawImage(vorschau, 0, 0); }
-    else zeichnen();
+    else zeichnenBald();
   }
 
-  // Datei laden
+  // Foto laden
   $("datei").addEventListener("change", function (e) {
     var f = e.target.files && e.target.files[0];
     if (!f) return;
     var url = URL.createObjectURL(f);
     var img = new Image();
     img.onload = function () {
-      var MAX_FULL = 4000, MAX_VOR = 900;
-      var s = Math.min(1, MAX_FULL / Math.max(img.width, img.height));
+      var s = Math.min(1, 4000 / Math.max(img.width, img.height));
       quelle = document.createElement("canvas");
-      quelle.width = Math.round(img.width * s); quelle.height = Math.round(img.height * s);
+      quelle.width = Math.round(img.width*s); quelle.height = Math.round(img.height*s);
       quelle.getContext("2d").drawImage(img, 0, 0, quelle.width, quelle.height);
-      var v = Math.min(1, MAX_VOR / Math.max(quelle.width, quelle.height));
+      var v = Math.min(1, 1000 / Math.max(quelle.width, quelle.height));
       vorschau = document.createElement("canvas");
-      vorschau.width = Math.round(quelle.width * v); vorschau.height = Math.round(quelle.height * v);
+      vorschau.width = Math.round(quelle.width*v); vorschau.height = Math.round(quelle.height*v);
       vorschau.getContext("2d").drawImage(quelle, 0, 0, vorschau.width, vorschau.height);
       $("leer").hidden = true; cv.hidden = false;
-      $("speichern").disabled = false; $("vorher").disabled = false;
+      ["speichern","vorher","reset"].forEach(function (id) { $(id).disabled = false; });
+      $("infoSize").textContent = quelle.width + " × " + quelle.height + " px";
       zeichnen();
       URL.revokeObjectURL(url);
     };
@@ -180,31 +272,26 @@
     img.src = url;
   });
 
-  // Stärke-Regler
-  $("stark").addEventListener("input", function (e) {
-    stark = e.target.value / 100;
-    $("starkW").textContent = e.target.value + " %";
-    zeichnen();
-  });
-
-  // Vorher/Nachher (gedrückt halten)
+  // Original halten
   var vb = $("vorher");
-  ["pointerdown"].forEach(function (ev) { vb.addEventListener(ev, function () { zeigeOriginal(true); }); });
-  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { vb.addEventListener(ev, function () { zeigeOriginal(false); }); });
+  vb.addEventListener("pointerdown", function () { zeigeOriginal(true); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function (ev) { vb.addEventListener(ev, function () { zeigeOriginal(false); }); });
 
   // Speichern in voller Auflösung
   $("speichern").addEventListener("click", function () {
     if (!quelle) return;
-    var fertig = anwenden(quelle, aktiv, stark);
+    var fertig = anwenden(quelle);
     fertig.toBlob(function (blob) {
       if (!blob) return;
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "foto-" + aktiv.id + ".jpg";
+      a.download = "foto-" + (aktiv ? aktiv.id : "original") + ".jpg";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    }, "image/jpeg", 0.92);
+    }, "image/jpeg", 0.93);
   });
+
+  reglerZeigen();
 })();
 </script>
 </body>
