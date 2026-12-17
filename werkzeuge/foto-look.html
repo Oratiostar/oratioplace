@@ -2,396 +2,136 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>Foto-Look – Oratio</title>
-<meta name="description" content="Foto-Look: Fotos direkt im Browser mit zehn klassischen Looks bearbeiten, Feinregler und Speichern als JPG. Ohne Upload, ohne Konto.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Oratio Place">
-<meta property="og:title" content="Foto-Look – Oratio">
-<meta property="og:url" content="https://oratioplace.com/werkzeuge/foto-look.html">
-<link rel="canonical" href="https://oratioplace.com/werkzeuge/foto-look.html">
-<link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#efe3c8">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="icon" href="../icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21180f">
+<title>Foto Atelier — Oratio</title>
 <style>
-  /* Klassisch-nostalgisch: Papier, Tinte, Messing. Mobil zuerst. */
-  :root{
-    --paper:#efe3c8; --paper2:#e6d5b1; --ink:#3a2a1b; --ink2:#6b5843; --rust:#b4532a; --brass:#c99a3e; --card:#f7eedb; --line:#c8b28a;
-    --serif:Georgia,"Times New Roman",serif;
-  }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --paper:#241b12; --paper2:#2e2318; --ink:#f0e2c4; --ink2:#bda98a; --rust:#e07a4a; --brass:#e0b35c; --card:#30261a; --line:#5a4a33; color-scheme:dark; } }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{
-    background:
-      radial-gradient(circle at 20% 0%, rgba(255,255,255,.35), transparent 45%),
-      linear-gradient(180deg, var(--paper), var(--paper2));
-    color:var(--ink); font:15px/1.4 var(--serif);
-    min-height:100vh; padding-inline:max(12px, env(safe-area-inset-left,0px)) max(12px, env(safe-area-inset-right,0px));
-    padding-block:10px 40px;
-  }
-  .wrap{max-width:1100px;margin:0 auto}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .back{color:var(--ink2);text-decoration:none;font-size:14px}
-  .lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
-  .lang button{all:unset;cursor:pointer;padding:5px 12px;font:700 12px var(--serif);letter-spacing:.12em;color:var(--ink)}
-  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-  h1{font:700 34px/1 var(--serif);margin:8px 0 2px;letter-spacing:.01em}
-  h1 em{color:var(--rust);font-weight:400}
-  .lead{display:none;color:var(--ink2);margin:0 0 10px;font-size:14px}
-
-  /* Foto: oben, bleibt beim Scrollen sichtbar */
-  .stage{
-    position:sticky; top:0; z-index:5;
-    background:#1b150f; border:6px solid #1b150f; border-radius:4px;
-    height:46vh; min-height:220px;
-    display:flex; align-items:center; justify-content:center; overflow:hidden;
-    box-shadow:0 10px 24px -12px rgba(40,25,10,.7), inset 0 0 0 1px rgba(255,220,160,.12);
-    margin-bottom:8px;
-  }
-  .stage canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-  .empty{color:#e9d9b8;text-align:center;padding:20px;font-size:15px}
-  .empty small{display:block;color:#b09a78;margin-top:6px;font-size:12.5px}
-  .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2);margin:0 2px 10px}
-  .meta b{color:var(--ink);font-weight:700}
-
-  .acts{display:flex;gap:6px;margin-bottom:10px}
-  .btn{flex:1;font:700 13.5px var(--serif);color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:9px 6px;cursor:pointer;text-align:center;box-shadow:2px 2px 0 var(--ink)}
-  .btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
-  .btn.main{background:var(--rust);border-color:var(--ink);color:#fff}
-  .btn:disabled{opacity:.4;cursor:default;box-shadow:none}
-  .btn.file{cursor:pointer}
-  .btn.file input{display:none}
-
-  .sec{font:700 11px var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:8px 2px 6px}
-  /* Looks: alle zehn auf einen Blick, fünf pro Reihe */
-  .looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 6px;margin-bottom:6px}
-  .look{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 1px;border-radius:4px}
-  .look .sw{width:100%;aspect-ratio:1/1;max-width:58px;border:1.5px solid var(--ink);border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.18)}
-  .look .nm{font:700 10.5px/1.15 var(--serif);color:var(--ink);hyphens:auto;overflow-wrap:anywhere}
-  .look.on .sw{outline:2.5px solid var(--rust);outline-offset:2px}
-  .look.on .nm{color:var(--rust)}
-  .desc{font-style:italic;font-size:13px;color:var(--ink2);min-height:1.4em;margin:2px 2px 8px}
-
-  /* Werkzeuge: runde Symbole, Tippen zeigt einen Regler */
-  .tools{display:flex;justify-content:space-between;gap:4px;margin-bottom:8px}
-  .tool{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0}
-  .tool i{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center;font-style:normal;font-size:18px;color:var(--ink);box-shadow:1.5px 1.5px 0 var(--ink)}
-  .tool span{font:700 10px var(--serif);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .tool.on i{background:var(--rust);color:#fff;border-color:var(--ink)}
-  .tool.on span{color:var(--rust)}
-
-  .reg{border:1.5px solid var(--ink);background:var(--card);border-radius:4px;padding:10px 12px;margin-bottom:8px;box-shadow:2px 2px 0 var(--ink)}
-  .reg[hidden]{display:none}
-  .reg .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:14px}
-  .reg output{color:var(--rust);font-variant-numeric:tabular-nums}
-  .reg input{width:100%;margin:8px 0 2px;accent-color:var(--rust)}
-  .reg .lo{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2)}
-  .hint{font-size:12.5px;color:var(--ink2);margin:6px 2px 0}
-  .foot{font-size:12px;color:var(--ink2);margin-top:14px}
-
-  .split{display:block}
-  .left{display:contents}
-  /* Breite Bildschirme: Foto links, Werkzeuge rechts */
-  @media (min-width:900px){
-    .lead{display:block}
-    .left{display:block}
-    .split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:18px;align-items:start}
-    .stage{height:auto;min-height:0;position:sticky;top:12px;max-height:calc(100vh - 24px);height:calc(100vh - 40px)}
-    .stage canvas{max-height:100%}
-    .looks{grid-template-columns:repeat(5,minmax(0,1fr))}
-  }
-  button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+:root{--bg:#21180f;--panel:#302318;--panel2:#3b2b1d;--paper:#ead9b8;--muted:#b9a17d;--gold:#c7a568;--rust:#b9673e;--line:#6c5135;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#57402a 0%,var(--bg) 60%);color:var(--paper);font:14px/1.45 var(--serif);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1450px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:4px 0 16px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}.seal{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px;box-shadow:inset 0 0 0 4px #21180f,inset 0 0 0 5px var(--line)}
+h1{font-size:clamp(23px,4vw,34px);line-height:1;margin:0;letter-spacing:.04em}h1 span{color:var(--gold);font-style:italic}.sub{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.top-actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--gold);background:linear-gradient(#493521,#302216);color:var(--paper);padding:9px 13px;border-radius:3px;box-shadow:0 2px 0 #120d08;font-weight:bold}.btn:hover{filter:brightness(1.18)}.btn.primary{background:linear-gradient(#c17a4b,#934a2e);color:#fff;border-color:#e0b47a}.btn:disabled{opacity:.35;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.9fr);gap:17px;align-items:start}
+.viewer{position:sticky;top:12px}.stage{height:min(68vh,760px);min-height:320px;background:#100d0a;border:8px solid #120e0a;outline:1px solid #80613d;box-shadow:0 16px 38px #0008,inset 0 0 0 1px #94734a;display:grid;place-items:center;overflow:hidden;position:relative}
+canvas{max-width:100%;max-height:100%;object-fit:contain;display:block}.placeholder{text-align:center;color:#cbb58e;padding:30px}.placeholder .camera{font-size:55px;display:block;color:#a78350}.placeholder small{display:block;color:#8f7958;margin-top:8px}
+.status{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;padding:9px 2px}.status strong{color:var(--paper)}
+.panel{background:linear-gradient(145deg,#38291c,#291e14);border:1px solid var(--line);padding:13px;margin-bottom:12px;box-shadow:0 5px 16px #0003}.section-title{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid #60482e;padding-bottom:7px;margin:0 0 10px}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.preset{border:1px solid #725738;background:#251b12;color:var(--paper);padding:7px 4px;border-radius:3px;text-align:center;min-width:0}.preset .swatch{height:34px;border:1px solid #b69a6c;margin-bottom:5px;background:var(--sw);box-shadow:inset 0 -12px 12px #0003}.preset b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.preset small{font-size:9px;color:var(--muted)}.preset.active{outline:2px solid var(--rust);outline-offset:1px;background:#49301f}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}.tab{background:#241a12;color:var(--muted);border:1px solid #654b30;padding:7px 10px;border-radius:3px;font-size:12px}.tab.active{background:#9e5938;color:white;border-color:#d29a63}
+.control{margin:12px 0}.control-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}.control output{color:var(--gold);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#c17a4b;margin:8px 0 0}.ends{display:flex;justify-content:space-between;color:#9e8968;font-size:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:11px}.field input,.field select{background:#1d150f;color:var(--paper);border:1px solid #725638;padding:8px;min-width:0}
+.action-row{display:flex;gap:7px;flex-wrap:wrap}.action-row .btn{flex:1}
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.tool-grid button{background:#261c13;color:var(--paper);border:1px solid #684d30;padding:10px 4px;border-radius:3px;font-size:12px}.tool-grid button span{display:block;font-size:18px;color:var(--gold);margin-bottom:3px}
+.note{font-size:11px;color:#a99270;margin:8px 0 0}.hidden{display:none!important}
+footer{text-align:center;color:#8f7958;font-size:11px;padding:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.viewer{position:relative;top:auto}.stage{height:48vh;min-height:240px}.shell{padding:12px}.presets{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:440px){header{align-items:flex-start}.seal{width:36px;height:36px}.top-actions .btn{padding:7px 9px;font-size:11px}.presets{grid-template-columns:repeat(3,1fr)}.panel{padding:10px}}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <a class="back" href="../index.html" data-i18n="back">← Oratio Place</a>
-    <div class="lang" role="group" aria-label="Sprache">
-      <button type="button" data-l="de" aria-pressed="true">DE</button>
-      <button type="button" data-l="fr" aria-pressed="false">FR</button>
-    </div>
-  </div>
-  <h1>Foto-<em>Look</em></h1>
-  <p class="lead" data-i18n="lead">Zehn klassische Looks, feine Regler, Speichern in voller Auflösung. Dein Foto verlässt nie dein Gerät.</p>
-
-  <div class="split">
-    <section class="left">
-      <div class="stage" id="bildbox">
-        <div class="empty" id="leer"><span data-i18n="empty">Wähle ein Foto, dann entwickelt es sich hier.</span><small data-i18n="formats">JPEG, PNG oder HEIC (iPhone, Safari)</small></div>
-        <canvas id="cv" hidden></canvas>
-      </div>
-      <div class="meta"><span id="infoName" data-i18n="nolook">Noch kein Look gewählt</span><span id="infoSize"></span></div>
-    </section>
-
-    <section>
-      <div class="acts">
-        <label class="btn file" id="fileBtn"><span data-i18n="choose">Foto wählen</span><input type="file" id="datei" accept="image/*"></label>
-        <button class="btn main" id="speichern" disabled data-i18n="save">Speichern</button>
-        <button class="btn" id="vorher" disabled data-i18n="orig">Original</button>
-      </div>
-
-      <div class="sec" data-i18n="looksH">Looks</div>
-      <div class="looks" id="looks"></div>
-      <div class="desc" id="desc"></div>
-
-      <div class="sec" data-i18n="toolsH">Feinregler</div>
-      <div class="tools" id="tools"></div>
-
-      <div class="reg" id="regBox" hidden>
-        <div class="row"><span id="regName"></span><output id="regVal"></output></div>
-        <input type="range" id="reg" min="0" max="100" value="50">
-        <div class="lo"><span id="regLo"></span><span id="regHi"></span></div>
-      </div>
-
-      <div class="acts">
-        <button class="btn" id="reset" disabled data-i18n="reset">Zurück zum Look</button>
-      </div>
-      <p class="hint" data-i18n="hint">Tippe ein Symbol, dann erscheint der Regler. Ein zweites Tippen schließt ihn.</p>
-      <p class="foot" data-i18n="foot">Die Looks sind eigene Abstimmungen, inspiriert von Stimmungen klassischer Filme. Sie sind nicht von einer Kamera- oder Filmmarke übernommen.</p>
-    </section>
-  </div>
+<body><div class="shell">
+<header><div class="brand"><div class="seal">✦</div><div><h1>FOTO <span>ATELIER</span></h1><div class="sub">A classic photographic darkroom · Oratio</div></div></div><div class="top-actions"><label class="btn primary">＋ Foto öffnen<input id="file" type="file" accept="image/*" hidden></label><button class="btn" id="undo" disabled>↶ Rückgängig</button><button class="btn" id="reset" disabled>↺ Reset</button></div></header>
+<div class="layout">
+<section class="viewer">
+<div class="stage" id="stage"><div class="placeholder" id="placeholder"><span class="camera">◎</span><b>Dein Foto. Deine Dunkelkammer.</b><small>Bild hier öffnen oder per Drag & Drop hineinziehen<br>Die Bearbeitung bleibt vollständig auf deinem Gerät.</small></div><canvas id="canvas" class="hidden"></canvas></div>
+<div class="status"><span id="filename">Kein Foto geladen</span><span id="dimensions">—</span><strong id="activeName">Original</strong></div>
+<div class="panel"><h2 class="section-title">Werkzeuge der Dunkelkammer</h2><div class="tool-grid">
+<button data-action="rotate"><span>↻</span>Drehen 90°</button><button data-action="flipH"><span>⇋</span>Spiegeln H</button><button data-action="flipV"><span>⇅</span>Spiegeln V</button><button data-action="compare"><span>◉</span>Vorher halten</button>
+<button data-action="mono"><span>◐</span>S/W</button><button data-action="auto"><span>✧</span>Auto-Ton</button><button data-action="vignette"><span>◎</span>Vignette</button><button data-action="grain"><span>▦</span>Film-Korn</button>
+</div></div>
+<div class="panel"><h2 class="section-title">Export & Ausgabe</h2><div class="grid2">
+<label class="field">Dateiformat<select id="format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+<label class="field">Qualität <select id="quality"><option value=".92">Hoch · 92%</option><option value=".98">Maximum · 98%</option><option value=".8">Kompakt · 80%</option></select></label>
+</div><div class="action-row" style="margin-top:10px"><button class="btn primary" id="save" disabled>↓ Bild exportieren</button><button class="btn" id="copy" disabled>Bild kopieren</button></div><p class="note">Exportiert in der geladenen Bildauflösung. PNG ist verlustfrei; JPEG/WebP nutzen die Qualitätsstufe.</p></div>
+</section>
+<aside>
+<div class="panel"><h2 class="section-title">✦ Signaturen · klassische Looks</h2><div class="presets" id="presets"></div><p class="note">Wähle eine Signatur und verfeinere sie anschließend mit den Reglern.</p></div>
+<div class="panel"><h2 class="section-title">Feinabstimmung</h2><div class="tabs"><button class="tab active" data-tab="light">Licht & Ton</button><button class="tab" data-tab="color">Farbe</button><button class="tab" data-tab="texture">Textur</button><button class="tab" data-tab="detail">Details</button></div>
+<div id="controls"></div>
+<div class="action-row"><button class="btn" id="resetAdjust" disabled>Regler zurücksetzen</button><button class="btn" id="random" disabled>✧ Zufallslook</button></div></div>
+<div class="panel"><h2 class="section-title">Bildgestaltung</h2>
+<div class="grid2">
+<label class="field">Rahmen<select id="border"><option value="0">Keiner</option><option value="18">Galerie weiß</option><option value="28">Museum creme</option><option value="42">Vintage Passepartout</option><option value="12">Dunkle Kante</option></select></label>
+<label class="field">Ecken<select id="corners"><option value="0">Eckig</option><option value="12">Sanft</option><option value="28">Stark rund</option></select></label>
+<label class="field">Drehung<select id="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+<label class="field">Spiegelung<select id="mirror"><option value="none">Keine</option><option value="h">Horizontal</option><option value="v">Vertikal</option></select></label>
 </div>
-
+<div style="margin-top:12px" class="grid2">
+<label class="field">Bildtext<input id="caption" placeholder="z. B. Paris, 1964"></label>
+<label class="field">Schriftfarbe<select id="textColor"><option value="#f6e8c9">Elfenbein</option><option value="#24180f">Tinte</option><option value="#d7ad62">Messing</option></select></label>
+</div><div class="control"><div class="control-head"><label for="textSize">Textgröße</label><output id="textSizeVal">32</output></div><input id="textSize" type="range" min="12" max="90" value="32"></div>
+<button class="btn" id="clearCaption">Text entfernen</button>
+</div>
+<div class="panel"><h2 class="section-title">Hinweis aus dem Atelier</h2><p class="note">Die Bearbeitung erfolgt lokal im Browser. Deine Originaldatei wird nicht hochgeladen. Für beste Ergebnisse exportiere erst nach Abschluss aller Anpassungen.</p></div>
+</aside></div><footer>FOTO ATELIER · Eine kleine digitale Dunkelkammer · Made for timeless images</footer></div>
 <script>
-(function () {
-  var TXT = {
-    de: { back:"← Oratio Place", lead:"Zehn klassische Looks, feine Regler, Speichern in voller Auflösung. Dein Foto verlässt nie dein Gerät.",
-      empty:"Wähle ein Foto, dann entwickelt es sich hier.", formats:"JPEG, PNG oder HEIC (iPhone, Safari)",
-      choose:"Foto wählen", save:"Speichern", orig:"Original", reset:"Zurück zum Look", nolook:"Noch kein Look gewählt", lookPre:"Look: ",
-      looksH:"Looks", toolsH:"Feinregler", hint:"Tippe ein Symbol, dann erscheint der Regler. Ein zweites Tippen schließt ihn.",
-      foot:"Die Looks sind eigene Abstimmungen, inspiriert von Stimmungen klassischer Filme. Sie sind nicht von einer Kamera- oder Filmmarke übernommen.",
-      err:"Dieses Bild kann der Browser nicht öffnen. Bitte ein JPEG oder PNG wählen.",
-      names:["Sattes Dia","Gedämpfte Straße","Schwarzweiß Korn","Warmer Film","Kühler Morgen","Pastell Sommer","Nachtlicht","Porträt Weich","Verblasste Erinnerung","Rotfilter S/W"],
-      infos:["kräftige Farben, harter Kontrast","ruhig, blasse Schatten","klassisch, körnig","Sonne, Haut, Erinnerung","blau, klar, leise","luftig, helle Töne, zart","tiefe Schatten, kühle Lichter","warme Haut, sanfter Übergang","alt, sepiafarben, weich","dramatisch, Himmel dunkel"],
-      tools:{ b:"Hell", k:"Kontrast", sat:"Farbe", warm:"Wärme", grain:"Korn", vig:"Rand", stark:"Stärke" },
-      toolLong:{ b:"Helligkeit", k:"Kontrast", sat:"Sättigung", warm:"Wärme", grain:"Korn", vig:"Vignette", stark:"Stärke des Looks" },
-      lo:{ b:["dunkler","heller"], k:["weicher","härter"], sat:["grau","kräftig"], warm:["kühl","warm"], grain:["aus","viel"], vig:["aus","dunkle Ränder"], stark:["Original","voll"] } },
-    fr: { back:"← Oratio Place", lead:"Dix looks classiques, réglages fins, enregistrement en pleine résolution. Ta photo ne quitte jamais ton appareil.",
-      empty:"Choisis une photo, elle se révèle ici.", formats:"JPEG, PNG ou HEIC (iPhone, Safari)",
-      choose:"Photo", save:"Enregistrer", orig:"Original", reset:"Retour au look", nolook:"Aucun look choisi", lookPre:"Look : ",
-      looksH:"Looks", toolsH:"Réglages fins", hint:"Touche un symbole, le réglage apparaît. Un second toucher le referme.",
-      foot:"Les looks sont des réglages originaux, inspirés de l’ambiance des films classiques. Ils ne reprennent aucune marque d’appareil ou de film.",
-      err:"Le navigateur ne peut pas ouvrir cette image. Choisis un JPEG ou un PNG.",
-      names:["Diapositive saturée","Rue atténuée","Noir et blanc grain","Film chaud","Matin frais","Pastel d’été","Lumière de nuit","Portrait doux","Souvenir délavé","Filtre rouge N/B"],
-      infos:["couleurs vives, contraste marqué","calme, ombres pâles","classique, granuleux","soleil, peau, souvenir","bleu, net, discret","léger, tons clairs, doux","ombres profondes, lumières froides","peau chaude, transition douce","ancien, sépia, doux","dramatique, ciel sombre"],
-      tools:{ b:"Lum.", k:"Contr.", sat:"Couleur", warm:"Chaleur", grain:"Grain", vig:"Bord", stark:"Force" },
-      toolLong:{ b:"Luminosité", k:"Contraste", sat:"Saturation", warm:"Chaleur", grain:"Grain", vig:"Vignettage", stark:"Intensité du look" },
-      lo:{ b:["plus sombre","plus clair"], k:["plus doux","plus dur"], sat:["gris","vif"], warm:["froid","chaud"], grain:["aucun","beaucoup"], vig:["aucun","bords sombres"], stark:["original","plein"] } }
-  };
-  var lang = "de";
-  try { var sv = localStorage.getItem("lang"); if (sv === "fr" || sv === "de") lang = sv; } catch (e) {}
-
-  // Zehn Looks. Farbe = Sichtfarbe des Kreises. Werte: k Kontrast, sat Sättigung, warm Wärme,
-  // sh/hi Tönung Schatten/Lichter, fade ausgewaschene Schwarzwerte, grain Korn, vig Vignette, b Helligkeit, bw Schwarzweiß, rf Rotfilter
-  var LOOKS = [
-    { id:"dia",      c:"#d9473a", k:0.35, sat:1.35, warm:0.02, sh:[0,0.02,0.06],    hi:[0.02,0.01,0],      fade:0,    grain:0.02, vig:0.15, b:0 },
-    { id:"strasse",  c:"#8aa0b0", k:0.10, sat:0.70, warm:-0.02,sh:[0.02,0.04,0.08],hi:[0.02,0.02,0],      fade:0.6,  grain:0.03, vig:0.10, b:0 },
-    { id:"sw",       c:"#8d8a84", bw:true, k:0.40, sat:0, warm:0, sh:[0,0,0], hi:[0,0,0], fade:0.05, grain:0.08, vig:0.20, b:0 },
-    { id:"warm",     c:"#e0883a", k:0.20, sat:1.05, warm:0.50, sh:[0.06,0.03,0],    hi:[0.05,0.03,-0.02], fade:0.25, grain:0.05, vig:0.12, b:0 },
-    { id:"morgen",   c:"#5fa8a0", k:0.15, sat:0.85, warm:-0.40,sh:[0,0.03,0.07],    hi:[0,0.01,0.02],     fade:0.15, grain:0.02, vig:0.08, b:0 },
-    { id:"pastell",  c:"#eec3c0", k:-0.05,sat:0.80, warm:0.20, sh:[0.02,0.02,0.04], hi:[0.06,0.05,0.04],  fade:0.35, grain:0.01, vig:0,    b:0.04 },
-    { id:"nacht",    c:"#2f3a5c", k:0.50, sat:0.90, warm:-0.15,sh:[0,0.01,0.06],    hi:[0.05,0.03,0],     fade:0,    grain:0.06, vig:0.35, b:-0.05 },
-    { id:"portrait", c:"#e8a35c", k:0.05, sat:0.95, warm:0.25, sh:[0.03,0.02,0.01], hi:[0.04,0.03,0.02],  fade:0.20, grain:0.02, vig:0.10, b:0.02 },
-    { id:"erinn",    c:"#a8784a", k:-0.10,sat:0.55, warm:0.35, sh:[0.08,0.05,0.02], hi:[0.08,0.06,0.03],  fade:0.50, grain:0.06, vig:0.30, b:0 },
-    { id:"rot",      c:"#5a5a5a", bw:true, rf:1, k:0.60, sat:0, warm:0, sh:[0,0,0], hi:[0,0,0], fade:0, grain:0.05, vig:0.25, b:-0.02 }
-  ];
-  // Werkzeuge mit Symbol; Wert wird als 0..100 im Regler gezeigt
-  var TOOLS = [
-    { k:"b",     sym:"☀", min:-30, max:30,  scale:100 },
-    { k:"k",     sym:"◐", min:-50, max:80,  scale:100 },
-    { k:"sat",   sym:"✿", min:0,   max:200, scale:100 },
-    { k:"warm",  sym:"♨", min:-100,max:100, scale:100 },
-    { k:"grain", sym:"▦", min:0,   max:15,  scale:100 },
-    { k:"vig",   sym:"◎", min:0,   max:60,  scale:100 },
-    { k:"stark", sym:"%", min:0,   max:100, scale:100 }
-  ];
-
-  var $ = function (id) { return document.getElementById(id); };
-  var cv = $("cv"), ctx = cv.getContext("2d", { willReadFrequently: true });
-  var quelle = null, vorschau = null, aktiv = null, frame = 0, offen = null;
-  var S = { b:0, k:0, sat:1, warm:0, grain:0, vig:0, stark:1 };
-  function T() { return TXT[lang]; }
-  function fmtVal(key, v) {
-    if (key === "b" || key === "k" || key === "warm") return (v > 0 ? "+" : "") + Math.round(v * 100);
-    if (key === "stark") return Math.round(v * 100) + " %";
-    return Math.round(v * 100) + " %";
-  }
-
-  function setLang(l) {
-    lang = l;
-    try { localStorage.setItem("lang", l); } catch (e) {}
-    document.documentElement.lang = l;
-    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.l === l)); });
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var k = el.getAttribute("data-i18n"); if (T()[k] !== undefined) el.textContent = T()[k];
-    });
-    $("fileBtn").querySelector("span").textContent = T().choose;
-    buildLooks(); buildTools(); zeigeInfo();
-  }
-  document.querySelectorAll(".lang button").forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
-
-  function zeigeInfo() {
-    if (aktiv) {
-      var i = LOOKS.indexOf(aktiv);
-      $("infoName").textContent = T().lookPre + T().names[i];
-      $("desc").textContent = T().infos[i];
-    } else { $("infoName").textContent = T().nolook; $("desc").textContent = ""; }
-  }
-
-  // Looks: fünf pro Reihe, alle zehn sichtbar
-  function buildLooks() {
-    var box = $("looks"); box.innerHTML = "";
-    LOOKS.forEach(function (L, i) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "look" + (aktiv && aktiv.id === L.id ? " on" : "");
-      b.style.setProperty("--c", L.c);
-      b.innerHTML = '<span class="sw"></span><span class="nm">' + T().names[i] + '</span>';
-      b.onclick = function () { waehle(L); };
-      box.appendChild(b);
-    });
-  }
-
-  function waehle(L) {
-    aktiv = L;
-    S.b = L.b; S.k = L.k; S.sat = L.bw ? 0 : L.sat; S.warm = L.warm; S.grain = L.grain; S.vig = L.vig; S.stark = 1;
-    buildLooks(); zeigeInfo(); zeigeReglerWert(); zeichnenBald();
-    $("reset").disabled = !quelle;
-  }
-
-  // Werkzeuge: Tippen öffnet einen einzigen Regler darunter
-  function buildTools() {
-    var box = $("tools"); box.innerHTML = "";
-    TOOLS.forEach(function (t) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "tool" + (offen === t.k ? " on" : ""); b.dataset.k = t.k;
-      b.innerHTML = '<i>' + t.sym + '</i><span>' + T().tools[t.k] + '</span>';
-      b.onclick = function () { offen = offen === t.k ? null : t.k; buildTools(); zeigeRegler(); };
-      box.appendChild(b);
-    });
-  }
-  function zeigeRegler() {
-    var box = $("regBox");
-    if (!offen) { box.hidden = true; return; }
-    var t = TOOLS.filter(function (x) { return x.k === offen; })[0];
-    box.hidden = false;
-    $("regName").textContent = T().toolLong[t.k];
-    var r = $("reg");
-    r.min = t.min; r.max = t.max; r.value = Math.round(S[t.k] * 100);
-    $("regLo").textContent = T().lo[t.k][0];
-    $("regHi").textContent = T().lo[t.k][1];
-    $("regVal").textContent = fmtVal(t.k, S[t.k]);
-  }
-  function zeigeReglerWert() { if (offen) zeigeRegler(); }
-
-  $("reg").addEventListener("input", function (e) {
-    if (!offen) return;
-    S[offen] = Number(e.target.value) / 100;
-    $("regVal").textContent = fmtVal(offen, S[offen]);
-    zeichnenBald();
-  });
-  $("reset").onclick = function () { if (aktiv) waehle(aktiv); };
-
-  function anwenden(src) {
-    var L = aktiv || LOOKS[0];
-    var w = src.width, h = src.height;
-    var im = src.getContext("2d").getImageData(0, 0, w, h);
-    var d = im.data;
-    var cx = w / 2, cy = h / 2, maxd = Math.sqrt(cx * cx + cy * cy);
-    var kk = 1 + S.k, bw = !!L.bw, rf = L.rf || 0, sat = bw ? 0 : S.sat;
-    var lift = (L.fade || 0) * 0.1, mix = S.stark;
-    if (!aktiv) mix = 0;
-    for (var y = 0; y < h; y++) {
-      for (var x = 0; x < w; x++) {
-        var i = (y * w + x) * 4;
-        var r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
-        var o0 = r, o1 = g, o2 = b;
-        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        if (bw) { var l2 = rf ? (0.7 * r + 0.3 * g) : lum; r = g = b = l2; lum = l2; }
-        else { r = lum + (r - lum) * sat; g = lum + (g - lum) * sat; b = lum + (b - lum) * sat; }
-        r += S.warm * 0.08; b -= S.warm * 0.08;
-        var ws = Math.pow(1 - lum, 2), wh = Math.pow(lum, 2);
-        r += L.sh[0] * ws + L.hi[0] * wh; g += L.sh[1] * ws + L.hi[1] * wh; b += L.sh[2] * ws + L.hi[2] * wh;
-        r += S.b; g += S.b; b += S.b;
-        r = (r - 0.5) * kk + 0.5; g = (g - 0.5) * kk + 0.5; b = (b - 0.5) * kk + 0.5;
-        r = lift + r * (1 - lift); g = lift + g * (1 - lift); b = lift + b * (1 - lift);
-        if (S.grain) { var n = (Math.random() - 0.5) * S.grain * 2; r += n; g += n; b += n; }
-        if (S.vig) {
-          var dx = x - cx, dy = y - cy, f = 1 - S.vig * Math.pow(Math.sqrt(dx * dx + dy * dy) / maxd, 2);
-          r *= f; g *= f; b *= f;
-        }
-        r = o0 + (r - o0) * mix; g = o1 + (g - o1) * mix; b = o2 + (b - o2) * mix;
-        d[i]     = Math.max(0, Math.min(255, r * 255));
-        d[i + 1] = Math.max(0, Math.min(255, g * 255));
-        d[i + 2] = Math.max(0, Math.min(255, b * 255));
-      }
-    }
-    var out = document.createElement("canvas");
-    out.width = w; out.height = h;
-    out.getContext("2d").putImageData(im, 0, 0);
-    return out;
-  }
-
-  function zeichnen() {
-    frame = 0;
-    if (!vorschau) return;
-    var e = aktiv ? anwenden(vorschau) : vorschau;
-    cv.width = e.width; cv.height = e.height;
-    ctx.drawImage(e, 0, 0);
-  }
-  function zeichnenBald() { if (!frame) frame = requestAnimationFrame(zeichnen); }
-  function zeigeOriginal(an) {
-    if (!vorschau) return;
-    if (an) { cv.width = vorschau.width; cv.height = vorschau.height; ctx.drawImage(vorschau, 0, 0); }
-    else zeichnenBald();
-  }
-
-  $("datei").addEventListener("change", function (e) {
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
-    var url = URL.createObjectURL(f);
-    var img = new Image();
-    img.onload = function () {
-      var s = Math.min(1, 4000 / Math.max(img.width, img.height));
-      quelle = document.createElement("canvas");
-      quelle.width = Math.round(img.width * s); quelle.height = Math.round(img.height * s);
-      quelle.getContext("2d").drawImage(img, 0, 0, quelle.width, quelle.height);
-      var v = Math.min(1, 1000 / Math.max(quelle.width, quelle.height));
-      vorschau = document.createElement("canvas");
-      vorschau.width = Math.round(quelle.width * v); vorschau.height = Math.round(quelle.height * v);
-      vorschau.getContext("2d").drawImage(quelle, 0, 0, vorschau.width, vorschau.height);
-      $("leer").hidden = true; cv.hidden = false;
-      $("speichern").disabled = false; $("vorher").disabled = false; $("reset").disabled = !aktiv;
-      $("infoSize").textContent = quelle.width + " × " + quelle.height + " px";
-      zeichnen();
-      URL.revokeObjectURL(url);
-    };
-    img.onerror = function () { alert(T().err); };
-    img.src = url;
-    e.target.value = "";
-  });
-
-  var vb = $("vorher");
-  vb.addEventListener("pointerdown", function () { zeigeOriginal(true); });
-  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { vb.addEventListener(ev, function () { zeigeOriginal(false); }); });
-
-  $("speichern").addEventListener("click", function () {
-    if (!quelle) return;
-    anwenden(quelle).toBlob(function (blob) {
-      if (!blob) return;
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "foto-" + (aktiv ? aktiv.id : "original") + ".jpg";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    }, "image/jpeg", 0.93);
-  });
-
-  setLang(lang);
+(()=>{
+const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+let image=null,base=null,adjust={brightness:0,contrast:0,saturation:0,warmth:0,tint:0,highlights:0,shadows:0,fade:0,grain:0,vignette:0,sharpness:0,blur:0},history=[],current='Original',tab='light',compare=false,rot=0,flip='none',raf=0;
+const defaults=()=>({brightness:0,contrast:0,saturation:0,warmth:0,tint:0,highlights:0,shadows:0,fade:0,grain:0,vignette:0,sharpness:0,blur:0});
+const presets=[
+['Kodachrome','dia','#d65d42',{contrast:24,saturation:32,warmth:12,grain:10,vignette:12}],
+['Goldene Stunde','gold','#d99a4e',{brightness:5,contrast:10,saturation:12,warmth:32,highlights:12,grain:8}],
+['Café Paris','cafe','#9c7658',{contrast:8,saturation:-22,warmth:18,fade:18,grain:18,vignette:18}],
+['Noir 1930','noir','#77736b',{contrast:38,saturation:-100,grain:25,vignette:32}],
+['Silbergelatine','silver','#b8b6ad',{contrast:22,saturation:-100,brightness:2,grain:12}],
+['Sepia Archiv','sepia','#a77c4f',{contrast:8,saturation:-52,warmth:42,fade:28,grain:20}],
+['Faded Summer','summer','#e9c5a2',{brightness:12,contrast:-12,saturation:-18,warmth:12,fade:38}],
+['Ektar Punch','ektar','#bc5946',{contrast:32,saturation:42,warmth:5,grain:6}],
+['Blue Hour','blue','#536f8b',{brightness:-5,contrast:24,saturation:-12,warmth:-30,tint:8,vignette:22}],
+['Matte Portrait','portrait','#c68e72',{brightness:5,contrast:-12,saturation:-10,warmth:16,fade:24,blur:2}],
+['Moss & Stone','moss','#77806a',{contrast:16,saturation:-18,warmth:-8,shadows:12,grain:12}],
+['Expired Film','expired','#c58b59',{contrast:-8,saturation:-28,warmth:26,fade:48,grain:30,vignette:24}],
+['Neon Night','neon','#685a85',{contrast:40,saturation:28,warmth:-16,tint:22,vignette:35}],
+['Pastell','pastel','#e6bfc1',{brightness:12,contrast:-24,saturation:-25,highlights:18,fade:18}],
+['Dramatic','dramatic','#4d4b49',{contrast:48,saturation:-28,shadows:-18,highlights:-12,vignette:28}],
+['Classic Chrome','chrome','#9e9a80',{contrast:20,saturation:-8,warmth:5,grain:8,fade:8}]
+];
+const controls={
+light:[['brightness','Belichtung',-100,100,'Dunkler','Heller'],['contrast','Kontrast',-100,100,'Weich','Hart'],['highlights','Lichter',-100,100,'Zurücknehmen','Anheben'],['shadows','Tiefen',-100,100,'Abdunkeln','Aufhellen']],
+color:[['saturation','Sättigung',-100,100,'Gedämpft','Lebendig'],['warmth','Temperatur',-100,100,'Kühler','Wärmer'],['tint','Farbton',-100,100,'Grün','Magenta']],
+texture:[['fade','Matte / Fade',0,100,'Original','Verblasst'],['grain','Film-Korn',0,60,'Glatt','Körnig'],['vignette','Vignette',0,80,'Aus','Stark']],
+detail:[['sharpness','Schärfe',0,100,'Weich','Knackig'],['blur','Weichzeichnung',0,12,'Aus','Stark']]
+};
+function snapshot(){history.push({adjust:{...adjust},current,rot,flip});if(history.length>30)history.shift();$('undo').disabled=false}
+function setAdjust(obj,name){snapshot();adjust={...defaults(),...obj};current=name;renderControls();render()}
+function buildPresets(){$('presets').innerHTML='';presets.forEach(([name,id,color,values])=>{let b=document.createElement('button');b.className='preset';b.style.setProperty('--sw',color);b.innerHTML=`<div class="swatch"></div><b>${name}</b><small>FILM LOOK</small>`;b.onclick=()=>setAdjust(values,name);$('presets').append(b)})}
+function renderControls(){let box=$('controls');box.innerHTML='';(controls[tab]||[]).forEach(([key,label,min,max,lo,hi])=>{let wrap=document.createElement('div');wrap.className='control';let v=adjust[key]||0;wrap.innerHTML=`<div class="control-head"><label for="c-${key}">${label}</label><output id="o-${key}">${v}</output></div><input id="c-${key}" type="range" min="${min}" max="${max}" value="${v}"><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;box.append(wrap);wrap.querySelector('input').oninput=e=>{adjust[key]=+e.target.value;$('o-'+key).value=e.target.value;current='Eigene Entwicklung';$('activeName').textContent=current;queueRender()}})}
+function pixels(source){let w=source.width,h=source.height,off=document.createElement('canvas');off.width=w;off.height=h;let c=off.getContext('2d',{willReadFrequently:true});c.drawImage(source,0,0);let id=c.getImageData(0,0,w,h),d=id.data,a=adjust;let contrast=1+a.contrast/100, sat=1+a.saturation/100;
+for(let i=0;i<d.length;i+=4){let r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,lum=.2126*r+.7152*g+.0722*b;
+let shadow=(1-lum)*(1-lum),hi=lum*lum;
+r+=a.warmth/100*.12+a.tint/100*.035+a.shadows/100*.18*shadow+a.highlights/100*.18*hi;
+g+=a.tint/100*-.045+a.shadows/100*.12*shadow+a.highlights/100*.08*hi;
+b-=a.warmth/100*.12-a.tint/100*.035-a.shadows/100*.08*shadow-a.highlights/100*.12*hi;
+let l=.2126*r+.7152*g+.0722*b;r=l+(r-l)*sat;g=l+(g-l)*sat;b=l+(b-l)*sat;
+r=(r-.5)*contrast+.5+a.brightness/100;g=(g-.5)*contrast+.5+a.brightness/100;b=(b-.5)*contrast+.5+a.brightness/100;
+let fade=a.fade/100*.18;r=fade+r*(1-fade);g=fade+g*(1-fade);b=fade+ b*(1-fade);
+if(a.grain){let n=(Math.random()-.5)*a.grain/650;r+=n;g+=n;b+=n}
+let x=((i/4)%w)-w/2,y=Math.floor((i/4)/w)-h/2,dist=Math.sqrt(x*x+y*y)/Math.sqrt(w*w+h*h)*2;
+let vig=1-(a.vignette/100)*Math.max(0,dist*dist);r*=vig;g*=vig;b*=vig;
+d[i]=Math.max(0,Math.min(255,r*255));d[i+1]=Math.max(0,Math.min(255,g*255));d[i+2]=Math.max(0,Math.min(255,b*255))}
+c.putImageData(id,0,0);
+if(a.blur>0){let tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;let tc=tmp.getContext('2d');tc.filter=`blur(${a.blur}px)`;tc.drawImage(off,0,0);off=tmp}
+return off}
+function compose(exportMode=false){if(!base)return null;let filtered=pixels(base),angle=(+$('rotation').value+rot)%360,sw=angle%180!==0;let w=filtered.width,h=filtered.height,out=document.createElement('canvas');let border=+$('border').value;out.width=(sw?h:w)+border*2;out.height=(sw?w:h)+border*2;let c=out.getContext('2d');let frameColor=$('border').value==='12'?'#17120e':$('border').value==='18'?'#f4f0e7':$('border').value==='28'?'#e7d8b8':'#c8b18a';c.fillStyle=frameColor;c.fillRect(0,0,out.width,out.height);c.save();c.translate(out.width/2,out.height/2);c.rotate(angle*Math.PI/180);let m=$('mirror').value;c.scale((m==='h'?-1:1)*(flip==='h'?-1:1),(m==='v'?-1:1)*(flip==='v'?-1:1));c.drawImage(filtered,-w/2,-h/2);c.restore();
+let rad=+$('corners').value;if(rad){let mask=document.createElement('canvas');mask.width=out.width;mask.height=out.height;let mc=mask.getContext('2d');mc.fillStyle='#fff';mc.beginPath();mc.roundRect(border,border,out.width-border*2,out.height-border*2,rad);mc.fill();c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0);c.globalCompositeOperation='source-over'}
+let caption=$('caption').value.trim();if(caption){let size=+$('textSize').value;c.font=`italic ${size}px Georgia`;c.textAlign='center';c.fillStyle=$('textColor').value;c.shadowColor='#0009';c.shadowBlur=4;c.fillText(caption,out.width/2,out.height-border/2-size*.2, out.width-border*2)}
+return out}
+function render(){if(!base)return;let out=compare?base:compose();canvas.width=out.width;canvas.height=out.height;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(out,0,0);$('activeName').textContent=compare?'Original':current;$('save').disabled=false;$('copy').disabled=false;$('resetAdjust').disabled=false}
+function queueRender(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+function loadFile(file){if(!file||!file.type.startsWith('image/'))return;let url=URL.createObjectURL(file),img=new Image();img.onload=()=>{image=img;base=document.createElement('canvas');let scale=Math.min(1,5000/Math.max(img.width,img.height));base.width=Math.round(img.width*scale);base.height=Math.round(img.height*scale);base.getContext('2d').drawImage(img,0,0,base.width,base.height);$('placeholder').classList.add('hidden');canvas.classList.remove('hidden');$('filename').textContent=file.name;$('dimensions').textContent=base.width+' × '+base.height+' px';$('save').disabled=false;$('copy').disabled=false;$('reset').disabled=false;$('resetAdjust').disabled=false;render();URL.revokeObjectURL(url)};img.onerror=()=>{alert('Das Bild konnte nicht geöffnet werden. Bitte JPEG, PNG oder WebP verwenden.');URL.revokeObjectURL(url)};img.src=url}
+$('file').onchange=e=>loadFile(e.target.files[0]);$('stage').addEventListener('dragover',e=>{e.preventDefault();$('stage').style.outlineColor='#e1b96e'});$('stage').addEventListener('dragleave',()=>$('stage').style.outlineColor='');$('stage').addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));renderControls()});
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{if(!base)return;let a=b.dataset.action;if(a==='compare'){compare=true;render();return}snapshot();if(a==='rotate'){$('rotation').value=(+$('rotation').value+90)%360}else if(a==='flipH')flip=flip==='h'?'none':'h';else if(a==='flipV')flip=flip==='v'?'none':'v';else if(a==='mono'){adjust.saturation=-100;current='Schwarzweiß'}else if(a==='auto'){adjust={...adjust,brightness:4,contrast:12,saturation:8};current='Auto-Ton'}else if(a==='vignette'){adjust.vignette=Math.min(80,adjust.vignette+20);current='Vignette'}else if(a==='grain'){adjust.grain=Math.min(60,adjust.grain+12);current='Film-Korn'}$('activeName').textContent=current;renderControls();render()});
+$('stage').addEventListener('pointerdown',()=>{});let compareBtn=document.querySelector('[data-action="compare"]');['pointerup','pointerleave','pointercancel'].forEach(ev=>compareBtn.addEventListener(ev,()=>{compare=false;render()}));
+['border','corners','rotation','mirror','caption','textColor','textSize'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='textSize')$('textSizeVal').textContent=$('textSize').value;queueRender()}));
+$('clearCaption').onclick=()=>{$('caption').value='';render()};$('resetAdjust').onclick=()=>{snapshot();adjust=defaults();current='Original';renderControls();render()};
+$('reset').onclick=()=>{if(!base)return;snapshot();adjust=defaults();current='Original';rot=0;flip='none';['border','corners','rotation','mirror','caption'].forEach(id=>$(id).value=id==='rotation'||id==='border'||id==='corners'?'0':id==='mirror'?'none':'');renderControls();render()};
+$('undo').onclick=()=>{let s=history.pop();if(!s)return;adjust=s.adjust;current=s.current;rot=s.rot;flip=s.flip;$('undo').disabled=!history.length;renderControls();render()};
+$('random').onclick=()=>{let p=presets[Math.floor(Math.random()*presets.length)];setAdjust(p[3],p[0]+' · Zufall')};
+$('save').onclick=()=>{let out=compose(),mime=$('format').value,q=+$('quality').value;out.toBlob(blob=>{if(!blob)return;let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='foto-atelier.'+(mime==='image/jpeg'?'jpg':mime==='image/webp'?'webp':'png');a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)},mime,q)};
+$('copy').onclick=async()=>{try{let out=compose();let blob=await new Promise(r=>out.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('copy').textContent='✓ Kopiert';setTimeout(()=>$('copy').textContent='Bild kopieren',1600)}catch(e){alert('Kopieren wird von diesem Browser nicht unterstützt. Bitte exportiere das Bild.')}};
+buildPresets();renderControls();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
