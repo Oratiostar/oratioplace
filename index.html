@@ -590,6 +590,52 @@ html:root body.sl.gta #wl .liste a{background:var(--gs2);border:1px solid var(--
 html:root body.sl.gta #wl .liste a b{color:var(--gx)}
 html:root body.sl.gta #wl .liste a small{color:var(--gm)}
 html:root body.sl.gta #wl .liste a::after{color:var(--gp)}
+/* GTA 6: Kapitel-Kopf, Check-Listen, Karten */
+.gk{--k:#ff2e88;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:6px 0 18px;padding:16px 18px;border-radius:20px;color:#fff;background:linear-gradient(115deg,var(--k),color-mix(in srgb,var(--k) 55%,#ffcf3f 45%));box-shadow:0 10px 26px -12px var(--k),inset 0 0 0 2px rgba(255,255,255,.28)}
+.gk .gkn{font:900 italic 64px/1 "Poppins","Inter",sans-serif;min-width:58px;text-align:center;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.28)}
+.gk .gkt{display:flex;flex-direction:column;gap:3px;flex:1 1 220px;min-width:0}
+.gk .gkt small{font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.9;font-size:12px}
+.gk .gkt b{font:900 italic 26px/1.1 "Poppins","Inter",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.gk .gkt span{font-size:15px;line-height:1.4;color:#fff}
+.gk .gkt span b{font:inherit;text-transform:none;text-shadow:none}
+.gkcs{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+.gkc{display:inline-flex;gap:6px;align-items:baseline;background:rgba(0,0,0,.28);border-radius:99px;padding:4px 12px;font-size:13.5px;color:#fff}
+.gkc i{font-style:normal;font-weight:800;opacity:.85;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.gck{margin:8px 0 18px}
+.gcp{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.gcbar{flex:1;height:12px;border-radius:99px;background:rgba(128,128,128,.28);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.gcbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff2e88,#ff8a2b,#ffcf3f);transition:width .25s}
+.gcc{font-weight:800;font-size:14px;min-width:54px;text-align:right}
+.gcr0{border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;border-radius:99px;padding:3px 11px;font-size:12px;cursor:pointer}
+.gcx{margin:0 0 8px;font-size:14px;opacity:.9}
+.gcl{display:flex;flex-direction:column;gap:6px}
+.gcr{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:14px;cursor:pointer;background:rgba(255,255,255,.55);border:1px solid rgba(255,46,136,.35);border-left:6px solid #ff2e88;transition:background .15s,opacity .15s}
+.gcr input{position:absolute;opacity:0;pointer-events:none}
+.gcb{flex:0 0 22px;height:22px;margin-top:1px;border-radius:7px;border:2.5px solid #ff2e88;background:#fff;display:inline-block;position:relative}
+.gcr input:focus-visible+.gcb{outline:3px solid #00a9bd;outline-offset:2px}
+.gcr.on .gcb{background:#ff2e88}
+.gcr.on .gcb::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.gcr.on{opacity:.62}.gcr.on .gct b{text-decoration:line-through}
+.gcn{flex:0 0 auto;min-width:30px;text-align:center;font-weight:900;font-size:13px;line-height:22px;border-radius:8px;color:#fff;background:linear-gradient(135deg,#ff2e88,#ff8a2b);padding:0 6px}
+.gct{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.gct b{font-weight:800;color:inherit}
+.gct small{font-size:13.5px;line-height:1.4;opacity:.92}
+.gfl{display:inline-block;align-self:flex-start;margin:2px 0 0;padding:0 8px;border-radius:99px;background:var(--f);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:19px;vertical-align:middle;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.gks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0 18px}
+.gkr{--k:#ff2e88;border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.5);border:1px solid color-mix(in srgb,var(--k) 55%,transparent);border-top:6px solid var(--k);box-shadow:0 8px 20px -14px var(--k)}
+.gkh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.gkh b{font-size:17px;font-weight:900;color:inherit}
+.gkh em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--k);padding:2px 9px;border-radius:99px;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em}
+.gksub{font-size:12.5px;font-weight:700;opacity:.8;margin-top:2px}
+.gkr p{margin:6px 0 0;font-size:14px;line-height:1.45}
+.gkr ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}
+html:root body.sl.gta .gcr{background:var(--gs2);border-color:var(--gline);color:var(--gx)}
+html:root body.sl.gta .gcb{background:var(--gs)}
+html:root body.sl.gta .gkr{background:var(--gs2);color:var(--gx)}
+html:root body.sl.gta .gcr.on .gcb{background:#ff2e88}
+html:root body.sl.gta .gck .gcc,html:root body.sl.gta .gcx{color:var(--gx)}
+@media (max-width:520px){.gk .gkn{font-size:48px;min-width:44px}.gk .gkt b{font-size:21px}}
+
 html:root body.sl.gta #wl::before{content:"";display:block;height:150px;margin:0 0 14px;border-radius:18px;background:var(--hero) center bottom/cover no-repeat;border:2px solid var(--gp);box-shadow:0 0 24px rgba(255,46,136,.4)}
 html:root body.sl.gta .botx{background:var(--gs);color:var(--gx);border:1px solid var(--gline)}
 html:root body.sl.gta footer,html:root body.sl.gta footer a{color:#fff}
@@ -992,7 +1038,48 @@ function bSvgBild(b){
 }
 function bVergleich(b, farbe){ const id = "v"+(++RID); setTimeout(() => { const bx = document.getElementById(id); if (bx) bVergleichInit(bx, b, farbe); }, 0); return '<div class="card vg" id="'+id+'"></div>'; }
 
-const BAUSTEIN = {code:bCode,gattersym:bGatterSym,svgbild:bSvgBild,text:bText,h2:bH2,hinweis:bHinweis,formel:bFormel,liste:bListe,tabelle:bTabelle,symbol:bSymbol,rechner:bRechner,bauteil:bBauteil,vergleich:bVergleich,
+
+/* ---- GTA-Bausteine: Kapitel-Kopf, Check-Liste mit Fortschritt, Karten ---- */
+const GCK = id => "gta_ck:"+id;
+function gckLaden(id){ try { return JSON.parse(localStorage.getItem(GCK(id))||"{}")||{}; } catch(e){ return {}; } }
+function gckSpeichern(id, st){ try { localStorage.setItem(GCK(id), JSON.stringify(st)); } catch(e){} }
+const GFLAG = {v:["Verpassbar","#e0364a"], o:["Optional","#2e86ff"], w:["Wichtig","#ff8a2b"], g:["Gold-Waffe","#e6a800"], z:["Zeit!","#b5179e"], s:["Speichern!","#00a9bd"], n:["Punkt ohne Rückkehr","#c1121f"]};
+function bKapkopf(b){
+  const c = b.farbe || "#ff2e88", chips = (b.chips||[]).map(x => '<span class="gkc"><i>'+esc(x[0])+'</i>'+md(x[1])+'</span>').join("");
+  return '<div class="gk" style="--k:'+c+'"><div class="gkn">'+esc(String(b.nr))+'</div><div class="gkt"><small>'+esc(b.kicker||"KAPITEL")+'</small><b>'+esc(b.name)+'</b><span>'+md(b.text||"")+'</span></div>'+(chips?'<div class="gkcs">'+chips+'</div>':'')+'</div>';
+}
+function bCheck(b){
+  const id = b.id, st = gckLaden(id), items = b.punkte || [];
+  const rows = items.map((p, i) => {
+    const o = typeof p === "string" ? {t:p} : p, on = !!st[i];
+    const fl = (o.f||"").split("").map(ch => GFLAG[ch] ? '<em class="gfl" style="--f:'+GFLAG[ch][1]+'">'+GFLAG[ch][0]+'</em>' : "").join("");
+    return '<label class="gcr'+(on?' on':'')+'"><input type="checkbox" data-i="'+i+'"'+(on?' checked':'')+'><span class="gcb"></span>'
+      +(o.n!==undefined?'<span class="gcn">'+esc(String(o.n))+'</span>':'')
+      +'<span class="gct"><b>'+md(o.t)+'</b>'+fl+(o.x?'<small>'+md(o.x)+'</small>':'')+'</span></label>';
+  }).join("");
+  const done = items.filter((_, i) => st[i]).length;
+  return '<div class="gck" data-id="'+esc(id)+'" data-n="'+items.length+'">'+(b.titel?'<h2 class="h">'+md(b.titel)+'</h2>':'')
+    +'<div class="gcp"><div class="gcbar"><i style="width:'+(items.length?Math.round(100*done/items.length):0)+'%"></i></div><span class="gcc">'+done+' / '+items.length+'</span><button type="button" class="gcr0">'+(LANG==="fr"?"Tout décocher":"Zurücksetzen")+'</button></div>'
+    +(b.text?'<p class="gcx">'+md(b.text)+'</p>':'')+'<div class="gcl">'+rows+'</div></div>';
+}
+function bKarten(b){
+  return (b.titel?'<h2 class="h">'+md(b.titel)+'</h2>':'')+'<div class="gks">'+(b.karten||[]).map(k => '<div class="gkr" style="--k:'+(FARBEN[k.farbe]||k.farbe||"#ff2e88")+'"><div class="gkh"><b>'+md(k.t)+'</b>'+(k.badge?'<em>'+md(k.badge)+'</em>':'')+'</div>'+(k.sub?'<div class="gksub">'+md(k.sub)+'</div>':'')+'<p>'+md(k.x||"")+'</p>'+(k.liste?'<ul>'+k.liste.map(l=>'<li>'+md(l)+'</li>').join("")+'</ul>':'')+'</div>').join("")+'</div>';
+}
+document.addEventListener("change", e => {
+  const inp = e.target; if (!inp || !inp.matches || !inp.matches(".gck input[type=checkbox]")) return;
+  const box = inp.closest(".gck"), id = box.getAttribute("data-id"), st = gckLaden(id), i = inp.getAttribute("data-i");
+  if (inp.checked) st[i] = 1; else delete st[i]; gckSpeichern(id, st);
+  inp.closest(".gcr").classList.toggle("on", inp.checked);
+  const n = +box.getAttribute("data-n"), d = Object.keys(st).length;
+  box.querySelector(".gcbar i").style.width = (n?Math.round(100*d/n):0)+"%"; box.querySelector(".gcc").textContent = d+" / "+n;
+});
+document.addEventListener("click", e => {
+  const bt = e.target && e.target.closest && e.target.closest(".gcr0"); if (!bt) return;
+  const box = bt.closest(".gck"); gckSpeichern(box.getAttribute("data-id"), {});
+  box.querySelectorAll("input[type=checkbox]").forEach(x => { x.checked = false; x.closest(".gcr").classList.remove("on"); });
+  box.querySelector(".gcbar i").style.width = "0%"; box.querySelector(".gcc").textContent = "0 / "+box.getAttribute("data-n");
+});
+const BAUSTEIN = {kapkopf:bKapkopf,check:bCheck,karten:bKarten,code:bCode,gattersym:bGatterSym,svgbild:bSvgBild,text:bText,h2:bH2,hinweis:bHinweis,formel:bFormel,liste:bListe,tabelle:bTabelle,symbol:bSymbol,rechner:bRechner,bauteil:bBauteil,vergleich:bVergleich,
   spezial:b=>SPEZ[b.name] ? bKnopf({href:SPEZ[b.name][0], text:T(SPEZ[b.name][1])}) : bPlatz(b.name), knopf:bKnopf, labor:b=>bPlatz(b.tool), kacheln:b=>bTabelle({kopf:[],zeilen:b.k,fett:true},"blau")};
 
 /* ============================================================ Ansichten */
