@@ -6,9 +6,9 @@ D.extend("a1-aussprache", {
   b: [
     D.lz([["alle Buchstaben und Laute sicher aussprechen", "prononcer sûrement toutes les lettres et sons"], ["ä, ö, ü, ei, ie, eu, ch, sch richtig lesen", "lire correctement ä, ö, ü, ei, ie, eu, ch, sch"], ["deinen Namen buchstabieren", "épeler ton nom"], ["Wörter am Telefon klar sagen", "dire des mots clairement au téléphone"]]),
     D.fehler(["Typische Fehler: Aussprache", "Erreurs fréquentes : prononciation"], [
-      ["**Ich** wie „isch“ (stimmlos, hinten)", "**Ich** mit weichem ch (Zunge vorne am Gaumen)", "Das ch nach i, e, ä, ö, ü ist weich: ich, Licht, Mädchen."],
+      ["**Ich** mit hartem ch wie in „Bach“ (hinten im Hals)", "**Ich** mit weichem ch (Zunge vorne am Gaumen)", "Das ch nach i, e, ä, ö, ü ist weich: ich, Licht, Mädchen."],
       ["**Stadt** wie „stat“", "**Stadt** wie „schtat“", "st und sp am Wortanfang: „scht“, „schp“: Stadt, Sport."],
-      ["**Bus** mit stimmhaftem s wie „Buss“", "**Haus** mit scharfem s am Ende", "Am Wortende ist b, d, g hart: Tag = „tak“, Bad = „bat“."],
+      ["**Tag** am Ende mit weichem g", "**Tag** mit hartem Auslaut („tak“)", "Am Wortende ist b, d, g hart: Tag = „tak“, Bad = „bat“."],
       ["**Zeit** wie „seit“", "**Zeit** mit „ts“", "Das z klingt immer wie „ts“: Zeit, Zahl, Zug."],
       ["**Vogel** wie „vogel“ mit v", "**Vogel** mit f-Laut", "v wird in deutschen Wörtern oft wie f gesprochen: Vater, viel, Vogel."]
     ]),
@@ -69,7 +69,7 @@ D.extend("a1-zahlen", {
       D.hoer("Meine Telefonnummer ist null eins fünf eins, vier sieben acht neun.", "Wie beginnt die Nummer?", ["0151", "0511", "0115"], 0, "null eins fünf eins."),
       D.diktat("Ich habe am sechsten November Geburtstag.", "am sechsten November."),
       D.sort(["offiziell", "umgangssprachlich"], [["fünfzehn Uhr dreißig", 0], ["achtzehn Uhr", 0], ["dreizehn Uhr fünfzehn", 0], ["halb vier", 1], ["Viertel nach sechs", 1], ["fünf vor zwölf", 1]], "24-Stunden-Zeit = offiziell."),
-      gn("Der Zug fährt um 14.45 Uhr, also Viertel ___ drei. (vor)", "vor", "14.45 = Viertel vor drei.")
+      gn("Der Zug fährt um 14.45 Uhr, also Viertel ___ drei. (vor oder nach?)", "vor", "14.45 = Viertel vor drei.")
     ])
   ]
 });
@@ -78,11 +78,11 @@ D.extend("a1-artikel", {
   b: [
     D.lz([["das Genus (der, die, das) mit Hilfen erraten", "deviner le genre grâce à des indices"], ["den Plural bilden", "former le pluriel"], ["den bestimmten und unbestimmten Artikel richtig verwenden", "employer correctement l'article défini et indéfini"], ["Nomen immer mit Artikel lernen", "toujours apprendre les noms avec l'article"]]),
     D.fehler(["Typische Fehler: Artikel und Plural", "Erreurs fréquentes : article et pluriel"], [
-      ["**die** Mädchen, **der** Auto", "**das** Mädchen, **das** Auto", "Verkleinerungen auf -chen/-lein und viele Fremdwörter sind sächlich."],
+      ["**der** Mädchen, **der** Auto", "**das** Mädchen, **das** Auto", "Verkleinerungen auf -chen/-lein und viele Fremdwörter sind sächlich."],
       ["**die** Problem, **der** Sonne", "**das** Problem, **die** Sonne", "Wörter auf -e sind meist feminin; -ung, -heit, -keit, -tion immer feminin."],
       ["zwei **Kind**", "zwei **Kinder**", "Plural ist nicht vorhersagbar: Kind – Kinder. Immer mit Plural lernen."],
       ["Ich habe **ein** Brüder.", "Ich habe **Brüder** / **zwei** Brüder.", "Im Plural gibt es keinen unbestimmten Artikel."],
-      ["**der** Frau", "**die** Frau", "Das Wort „Frau“ ist feminin – nicht nach dem Biologischen raten, sondern lernen."]
+      ["**der** Frau", "**die** Frau", "Den Artikel immer mit dem Nomen lernen: die Frau, der Mann, das Kind."]
     ]),
     voc("Mehr Nomen für den Alltag", [["der Schlüssel, die Schlüssel", "la clé"], ["das Handy, die Handys", "le portable"], ["die Tasche, die Taschen", "le sac"], ["der Ausweis, die Ausweise", "la pièce d'identité"], ["das Geld (nur Singular)", "l'argent"], ["der Freund, die Freunde", "l'ami"], ["die Uhr, die Uhren", "la montre / l'horloge"], ["das Fenster, die Fenster", "la fenêtre"]])
   ],
@@ -162,7 +162,7 @@ D.extend("a1-akkusativ", {
     xg("Akkusativ hören und üben", "Entendre et pratiquer l'accusatif", [
       D.hoer("Ich kaufe einen Tisch, eine Lampe und ein Regal.", "Was kauft die Person nicht?", ["einen Stuhl", "eine Lampe", "ein Regal"], 0, "Einen Stuhl."),
       D.diktat("Ich brauche einen neuen Rucksack.", "einen + neuen."),
-      D.sort(["Nominativ (Subjekt)", "Akkusativ (Objekt)"], [["der Mann", 0], ["die Frau", 0], ["den Mann", 1], ["einen Hund", 1], ["ein Hund", 0], ["meinen Bruder", 1]], "Nur maskulin ändert sich."),
+      D.sort(["Nominativ (Subjekt)", "Akkusativ (Objekt)"], [["der Mann", 0], ["der Lehrer", 0], ["den Mann", 1], ["einen Hund", 1], ["ein Hund", 0], ["meinen Bruder", 1]], "Nur maskulin ändert sich."),
       gn("Ich sehe ___ Mann. (der)", "den", "Maskulin Akkusativ: den."),
       gn("Er hat ___ Hund. (ein)", "einen", "einen Hund."),
       mc("Welcher Satz ist richtig?", ["Ich kaufe einen Apfel.", "Ich kaufe ein Apfel.", "Ich kaufe eine Apfel.", "Ich kaufe der Apfel."], 0, "der Apfel → einen Apfel.")
@@ -174,7 +174,7 @@ D.extend("a1-possessiv", {
   b: [
     D.lz([["Familienmitglieder benennen", "nommer les membres de la famille"], ["mein, dein, sein, ihr … richtig verwenden", "employer correctement mein, dein, sein, ihr …"], ["über Familie und Freunde sprechen", "parler de la famille et des amis"], ["einen Stammbaum beschreiben", "décrire un arbre généalogique"]]),
     D.fehler(["Typische Fehler: Possessivartikel", "Erreurs fréquentes : possessifs"], [
-      ["**Seine** Frau (von Anna)", "**Ihre** Familie (von Anna)", "sein = von einem Mann / einem Ding; ihr = von einer Frau."],
+      ["Das ist Anna. **Seine** Mutter heißt Eva.", "Das ist Anna. **Ihre** Mutter heißt Eva.", "sein = von einem Mann / einem Ding; ihr = von einer Frau."],
       ["Ich liebe **mein** Mutter.", "Ich liebe **meine** Mutter.", "Feminin und Plural: meine, deine, seine …"],
       ["**Er** Auto ist neu.", "**Sein** Auto ist neu.", "Ein Possessivartikel, kein Personalpronomen."],
       ["Das ist **mein** Schwester.", "Das ist **meine** Schwester.", "Die Endung richtet sich nach dem **besessenen** Nomen."]
@@ -186,9 +186,9 @@ D.extend("a1-possessiv", {
       D.hoer("Das ist meine Schwester Lisa. Sie ist zwanzig und studiert in Wien.", "Was macht Lisa?", ["Sie studiert.", "Sie arbeitet.", "Sie kocht."], 0, "Studiert in Wien."),
       D.sort(["männlich", "weiblich"], [["der Vater", 0], ["der Bruder", 0], ["der Opa", 0], ["die Mutter", 1], ["die Schwester", 1], ["die Oma", 1]], "Maskulin / feminin."),
       D.diktat("Meine Eltern wohnen in einem kleinen Haus.", "meine (Plural), einem kleinen."),
-      gn("Das ist ___ Bruder. (my)", "mein", "mein Bruder."),
-      gn("Das sind ___ Eltern. (my, Plural)", "meine", "meine Eltern."),
-      gn("Anna liebt ___ Mann. (her)", "ihren", "ihren Mann (Akkusativ masc.).")
+      gn("Das ist ___ Bruder. (von mir)", "mein", "mein Bruder."),
+      gn("Das sind ___ Eltern. (von mir, Plural)", "meine", "meine Eltern."),
+      gn("Anna liebt ___ Mann. (von ihr)", "ihren", "ihren Mann (Akkusativ masc.).")
     ])
   ]
 });
@@ -233,7 +233,7 @@ D.extend("a1-trennbar", {
       D.hoer("Ich stehe um sechs Uhr auf und mache das Frühstück.", "Wann steht die Person auf?", ["um sechs Uhr", "um sieben Uhr", "um acht Uhr"], 0, "Sechs Uhr."),
       D.diktat("Ich rufe dich heute Abend an.", "anrufen: rufe … an."),
       D.sort(["trennbar", "nicht trennbar"], [["aufstehen", 0], ["einkaufen", 0], ["anrufen", 0], ["besuchen", 1], ["verstehen", 1], ["bekommen", 1]], "Be-, ver-, ent-, er- sind untrennbar."),
-      gn("Ich stehe jeden Tag um sieben Uhr ___ . (Präfix von aufstehen)", "auf", "aufstehen: stehe … auf."),
+      gn("Ich stehe jeden Tag um sieben Uhr ___ . (trennbares Verb mit „stehen“)", "auf", "Das Präfix steht am Satzende."),
       mc("Wo steht das Präfix im Hauptsatz?", ["am Satzende", "am Satzanfang", "nach dem Subjekt", "vor dem Verb"], 0, "Am Ende."),
       ord(["Der", "Bus", "kommt", "um", "acht", "Uhr", "an", "."], "Der Bus kommt um acht Uhr an .")
     ])
@@ -305,7 +305,7 @@ D.extend("a1-essen", {
       D.hoer("Das macht zwölf Euro fünfzig, bitte.", "Wie viel kostet es?", ["12,50 €", "12,15 €", "2,50 €"], 0, "Zwölf fünfzig."),
       D.diktat("Die Rechnung, bitte. Stimmt so.", "Stimmt so = Trinkgeld."),
       D.sort(["Getränke", "Essen"], [["das Wasser", 0], ["der Saft", 0], ["der Tee", 0], ["das Brot", 1], ["der Käse", 1], ["die Suppe", 1]], "Trinken oder essen."),
-      gn("Ich trinke einen Kaffee, ___ esse ein Brötchen. (und)", "und", "und = et."),
+      gn("Ich trinke einen Kaffee ___ esse ein Brötchen. (Konjunktion)", "und", "Die Konjunktion verbindet zwei Handlungen."),
       mc("Wie bestellt man höflich?", ["Ich hätte gern einen Kaffee.", "Gib mir Kaffee!", "Kaffee jetzt!", "Du Kaffee!"], 0, "Höflich: hätte gern.")
     ])
   ]
@@ -320,7 +320,7 @@ D.extend("a1-koerper", {
       ["Ich **bin** Fieber.", "Ich **habe** Fieber.", "Fieber, Husten, Schnupfen haben."],
       ["Ich gehe **zu** Arzt.", "Ich gehe **zum** Arzt.", "zu dem = zum."]
     ]),
-    voc("Mehr zum Arzt", [["der Termin / der Wartebereich", "le rendez-vous / la salle d'attente"], ["das Rezept / die Tablette", "l'ordonnance / le comprimé"], ["die Versichertenkarte", "la carte d'assuré"], ["die Allergie / allergisch gegen", "l'allergie / allergique à"], ["die Impfung", "le vaccin"], ["der Zahnarzt / der Augenarzt", "le dentiste / l'ophtalmo"], ["Sprechstunde", "heures de consultation"], ["Gute Besserung!", "Bon rétablissement !"]])
+    voc("Mehr zum Arzt", [["der Termin / das Wartezimmer", "le rendez-vous / la salle d'attente"], ["das Rezept / die Tablette", "l'ordonnance / le comprimé"], ["die Versichertenkarte", "la carte d'assuré"], ["die Allergie / allergisch gegen", "l'allergie / allergique à"], ["die Impfung", "le vaccin"], ["der Zahnarzt / der Augenarzt", "le dentiste / l'ophtalmo"], ["die Sprechstunde", "heures de consultation"], ["Gute Besserung!", "Bon rétablissement !"]])
   ],
   x: [
     xg("Beim Arzt hören", "Écouter chez le médecin", [
@@ -396,7 +396,7 @@ D.extend("a1-wohnen", {
       D.hoer("Die Wohnung hat drei Zimmer, eine Küche und einen Balkon. Die Miete beträgt achthundert Euro.", "Wie viel kostet die Wohnung?", ["800 Euro", "380 Euro", "1800 Euro"], 0, "Achthundert."),
       D.sort(["Möbel", "Räume"], [["das Sofa", 0], ["der Schrank", 0], ["das Bett", 0], ["die Küche", 1], ["das Bad", 1], ["der Flur", 1]], "Möbel oder Räume."),
       D.diktat("Die Wohnung hat einen kleinen Balkon.", "einen kleinen Balkon (Akkusativ)."),
-      gn("Es ___ ein Bad und eine Küche. (gibt)", "gibt", "es gibt."),
+      gn("Es ___ ein Bad und eine Küche. (geben)", "gibt", "es gibt."),
       mc("Was ist die Kaution?", ["eine Sicherheit für den Vermieter", "die Miete", "ein Möbelstück", "ein Zimmer"], 0, "Sicherheit."),
       mc("Wo schläft man?", ["im Schlafzimmer", "im Bad", "in der Küche", "im Flur"], 0, "Schlafzimmer.")
     ])

@@ -60,7 +60,7 @@ D.add({ id: "a1-aussprache", lv: "A1", t: ["Alphabet, Akzente und Aussprache", "
       ["r", "im Rachen gesprochen, weiches Reibe-r", "rouge, merci, très"]
     ]),
     h("Liaison, Enchaînement und Élision"),
-    ul(["**Liaison** (Bindung): Ein stummer Konsonant am Wortende wird vor einem Vokal gesprochen: *les amis* [lèzami], *vous avez* [wuzave], *un homme* [önom]. Aus s und x wird ein [z].", "**Enchaînement**: Der gesprochene Endkonsonant wird zum nächsten Wort hinübergezogen: *il a* [ila], *elle est* [èlè].", "**Élision**: Vor einem Vokal oder stummen h fällt das e/a weg und es kommt ein Apostroph: *je + aime = j'aime*, *le + ami = l'ami*, *la + école = l'école*, *ne + est = n'est*."]),
+    ul(["**Liaison** (Bindung): Ein stummer Konsonant am Wortende wird vor einem Vokal gesprochen: *les amis* [lézami], *vous avez* [wuzave], *un homme* [önom]. Aus s und x wird ein [z].", "**Enchaînement**: Der gesprochene Endkonsonant wird zum nächsten Wort hinübergezogen: *il a* [ila], *elle est* [èlè].", "**Élision**: Vor einem Vokal oder stummen h fällt das e/a weg und es kommt ein Apostroph: *je + aime = j'aime*, *le + ami = l'ami*, *la + école = l'école*, *ne + est = n'est*."]),
     warn("Zwischen Wörtern gibt es im Französischen keine Pause und keinen starken Akzent. Der Satz fließt, und nur die **letzte Silbe** einer Wortgruppe wird leicht betont."),
     D.krass([
       ["Das Wort **oiseaux** (Vögel) hat 7 Buchstaben, klingt aber nur wie [wazo]. Französisch schreibt viel mehr, als es spricht.", "Le mot **oiseaux** a 7 lettres mais se prononce [wazo]."],
@@ -81,17 +81,17 @@ D.add({ id: "a1-aussprache", lv: "A1", t: ["Alphabet, Akzente und Aussprache", "
       tf("On prononce le s à la fin de « Paris ».", false, "Nein: Pa-ri. Das s bleibt stumm.")
     ]),
     xg("Übung 1 – Aussprache erkennen", "Exercice 1 – Reconnaître les sons", [
-      mc("Wie klingt **ou** in *bonjour*?", ["wie „ü“", "wie „u“ (Uhr)", "wie „o“", "wie „au“"], 1, "ou = [u]: bonjour [bonschur]."),
+      mc("Wie klingt **ou** in *bonjour*?", ["wie „ü“", "wie „u“ (Uhr)", "wie „o“", "wie „au“"], 1, "ou = [u]: bonjour [bõschur]."),
       mc("Welches Wort enthält einen **Nasalvokal**?", ["bonne", "année", "bon", "ami"], 2, "In bon wird das n nicht gesprochen: [bõ]. In bonne, année und ami folgt auf n/m ein Vokal oder ein zweites n."),
       mc("Wie spricht man **ç** in *français*?", ["wie k", "wie s", "wie sch", "gar nicht"], 1, "ç = [s]. Das Häkchen macht aus dem c vor a/o/u ein weiches s."),
       mc("Was passiert bei **je + aime**?", ["je aime", "j'aime", "jaime", "je-aime"], 1, "Vor einem Vokal fällt das e weg: j'aime (Élision)."),
-      mc("Welches Wort enthält ein gesprochenes **Endkonsonant**-Muster nach CaReFuL?", ["petit", "vous", "avec", "grand"], 2, "avec endet auf c, das gesprochen wird: [awèk]. Bei petit, vous und grand sind t, s, d stumm.")
+      mc("Bei welchem Wort wird der Endkonsonant gesprochen (CaReFuL)?", ["petit", "vous", "avec", "grand"], 2, "avec endet auf c, das gesprochen wird: [awèk]. Bei petit, vous und grand sind t, s, d stumm.")
     ]),
     xg("Übung 2 – Schreiben und Hören", "Exercice 2 – Écrire et écouter", [
-      gap("Mit Akzent: *C'est la f___te de la musique.* (ê)", "ê", "fête mit accent circonflexe."),
+      gap("Fehlender Buchstabe (mit Akzent): *C'est la f___te de la musique.*", "ê", "fête mit accent circonflexe."),
       gap("Das Wort für „Sommer“ (mit zwei Akzenten, ohne Artikel): ___", "été", "été [ete]."),
       gap("Vor einem Vokal: ___ami (bestimmter Artikel)", "l'", "Élision: l'ami."),
-      gap("Mit Liaison gesprochen als [lèzami]: Les ___ (Freunde)", "amis", "les amis [lèzami] – das s von les wird vor Vokal zu [z]."),
+      gap("Mit Liaison gesprochen als [lézami]: Les ___ (Freunde)", "amis", "les amis [lézami] – das s von les wird vor Vokal zu [z]."),
       mat([["ou", "[u] wie in vous"], ["u", "[ü] wie in tu"], ["eu", "[ö] wie in peu"], ["oi", "[oa] wie in moi"], ["ch", "[sch] wie in chat"]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
@@ -99,7 +99,7 @@ D.add({ id: "a1-aussprache", lv: "A1", t: ["Alphabet, Akzente und Aussprache", "
       mc("Welcher Laut ist am Ende von *petit* zu hören?", ["[t]", "kein t", "[tt]"], 1, "Das t ist stumm: [peti]."),
       mc("Welches Wort bedeutet „wo“?", ["ou", "où", "u"], 1, "où = wo; ou = oder."),
       gn("Man schreibt „ich habe“ so: j'___ (Verb avoir)", "ai", "j'ai."),
-      mc("Wo gibt es KEINE Liaison?", ["les amis", "un ami", "un homme et une femme"], 2, "Nach *et* nie eine Liaison.")
+      mc("Wo gibt es KEINE Liaison?", ["les amis", "un ami", "homme | et une femme (zwischen homme und et)"], 2, "Nach *et* nie eine Liaison.")
     ])
   ]
 });
@@ -169,14 +169,14 @@ D.add({ id: "a1-vorstellen", lv: "A1", t: ["Bonjour ! Begrüßen und sich vorste
       ["A", "J'habite à Paris. Je suis institutrice.", "Ich wohne in Paris. Ich bin Grundschullehrerin."]
     ]),
     D.krass([
-      ["Franzosen benutzen **vous** viel häufiger als wir **Sie**: bei Älteren, bei Fremden, im Geschäft. Mit *tu* zu früh anzufangen, wirkt unhöflich.", "Les Allemands emploient *Sie* moins largement ; ici *vous* est très courant."],
-      ["**Enchanté** wird ein Mann sagen, **enchantée** eine Frau – man hört den Unterschied nicht, aber man schreibt ihn.", "**Enchanté / enchantée** : même son, orthographe différente."],
+      ["Fremde, Ältere und Kunden spricht man in Frankreich ganz selbstverständlich mit **vous** an. Mit *tu* zu früh anzufangen, kann unhöflich wirken.", "Comme en Allemagne, on dit *vous* aux inconnus, aux personnes âgées et aux clients ; tutoyer trop vite peut paraître impoli."],
+      ["**Enchanté** sagt ein Mann, **enchantée** eine Frau – man hört den Unterschied nicht, aber man schreibt ihn.", "**Enchanté / enchantée** : même son, orthographe différente."],
       ["Zur Begrüßung gibt man sich in Frankreich oft **la bise** – Wangenküsse. In Paris sind es meist **zwei**, in anderen Regionen drei oder vier.", "On se fait **la bise** : deux à Paris, ailleurs trois ou quatre."]
     ]),
     D.tief(["Vertiefung: Sich vorstellen", "Approfondissement : se présenter"], [
       ["**Wie heißt du?** *Comment tu t'appelles ?* – **Wie heißen Sie?** *Comment vous appelez-vous ?* Antwort: *Je m'appelle …* oder lässig *Moi, c'est …*", "**Comment tu t'appelles ?** / **Comment vous appelez-vous ?** → *Je m'appelle…*"],
       ["**Herkunft und Wohnort:** *Je viens de / d'…* (ich komme aus), *Je suis allemand(e)* (ich bin Deutscher/Deutsche), *J'habite à Munich* (ich wohne in München).", "**Origine et domicile** : *Je viens de…*, *Je suis allemand(e)*, *J'habite à…*"],
-      ["**Berufe ohne Artikel:** *Je suis technicien*, nicht *un technicien*. Weibliche Form: *-ne, -rice, -euse*: *technicienne*, *actrice*, *vendeuse*.", "**Métiers sans article** : *Je suis technicien*. Féminin : *technicienne*."],
+      ["**Berufe ohne Artikel:** *Je suis technicien*, nicht *un technicien*. Weibliche Form: *-enne, -rice, -euse*: *technicienne*, *actrice*, *vendeuse*.", "**Métiers sans article** : *Je suis technicien*. Féminin : *technicienne*."],
       ["**être** und **avoir**: *je suis, tu es, il est, nous sommes, vous êtes, ils sont* – *j'ai, tu as, il a, nous avons, vous avez, ils ont*.", "*être* et *avoir* au présent."]
     ])
   ],
@@ -214,8 +214,8 @@ D.add({ id: "a1-zahlen", lv: "A1", t: ["Zahlen, Uhrzeit und Datum", "Nombres, he
       ["Il est **huit heures et demie** quand Oratio entre dans le café. Il y a douze tables, un grand comptoir en zinc et, au mur, une vieille horloge. Derrière le comptoir, un homme en chemise blanche prépare des cafés : c'est Samir, le serveur. « Bonjour ! Une table ? » – « **Un café**, s'il vous plaît. »", "Es ist halb neun, als Oratio das Café betritt. Es gibt zwölf Tische, eine große Theke aus Zink und an der Wand eine alte Uhr. Hinter der Theke bereitet ein Mann in weißem Hemd Kaffee zu: Das ist Samir, der Kellner. „Guten Tag! Einen Tisch?“ – „Einen Kaffee, bitte.“"],
       ["« Un café, ça fait **deux euros dix**, monsieur. » – « Et un croissant ? » – « Un croissant, un euro vingt. Ça fait **trois euros trente**. » Oratio compte les pièces : un, deux, trois… Samir sourit et l'aide. Les nombres français sont difficiles, surtout **soixante-dix** et **quatre-vingt-dix**.", "„Ein Kaffee kostet zwei Euro zehn, mein Herr.“ – „Und ein Croissant?“ – „Ein Croissant, ein Euro zwanzig. Das macht drei Euro dreißig.“ Oratio zählt die Münzen: eins, zwei, drei … Samir lächelt und hilft ihm. Die französischen Zahlen sind schwierig, vor allem siebzig und neunzig."],
       ["Oratio regarde son téléphone : c'est le **lundi 31 août**. Demain, il commence son travail dans une entreprise à Montreuil. « Le métro part à **sept heures vingt**, la ligne onze, puis la neuf », dit-il à Samir. « Vous êtes **à l'heure** ? » – « Je ne suis jamais en retard ! »", "Oratio schaut auf sein Handy: Es ist Montag, der 31. August. Morgen beginnt er seine Arbeit in einer Firma in Montreuil. „Die Metro fährt um sieben Uhr zwanzig, die Linie elf, dann die neun“, sagt er zu Samir. „Sind Sie pünktlich?“ – „Ich komme nie zu spät!“"],
-      ["Une vieille dame sort de la cuisine avec un plat de tartes. Elle a des cheveux blancs, des lunettes rondes et un tablier à fleurs. « Samir, **qui** est ce monsieur ? » – « C'est le nouveau, madame Odile : il habite **au sixième**. » – « Ah ! Le jeune Allemand ! Bienvenue **chez moi**, monsieur. »", "Eine alte Dame kommt mit einem Teller Torten aus der Küche. Sie hat weiße Haare, eine runde Brille und eine geblümte Schürze. „Samir, wer ist dieser Herr?“ – „Das ist der Neue, Madame Odile: Er wohnt im sechsten Stock.“ – „Ah! Der junge Deutsche! Willkommen bei mir, mein Herr.“"],
-      ["Odile pose une petite tarte aux pommes devant Oratio. « C'est pour vous, **offert par la maison**. » Oratio goûte, et ses yeux brillent. « C'est la meilleure tarte de ma vie », dit-il. Odile rit : « Alors vous allez revenir demain ! » Il revient chaque matin, **pendant un an**, et la tarte est toujours aussi bonne.", "Odile stellt ein Stück Apfeltarte vor Oratio. „Das ist für Sie, aufs Haus.“ Oratio probiert, und seine Augen leuchten. „Das ist die beste Torte meines Lebens“, sagt er. Odile lacht: „Dann kommen Sie morgen wieder!“ Er kommt jeden Morgen wieder, ein Jahr lang, und die Tarte ist immer genauso gut."]
+      ["Une vieille dame sort de la cuisine avec un plat de tartes. Elle a des cheveux blancs, des lunettes rondes et un tablier à fleurs. « Samir, **qui** est ce monsieur ? » – « C'est le nouveau, madame Odile : il habite **au sixième**. » – « Ah ! Le jeune Allemand ! Bienvenue **chez moi**, monsieur. »", "Eine alte Dame kommt mit einem Teller Tartes aus der Küche. Sie hat weiße Haare, eine runde Brille und eine geblümte Schürze. „Samir, wer ist dieser Herr?“ – „Das ist der Neue, Madame Odile: Er wohnt im sechsten Stock.“ – „Ah! Der junge Deutsche! Willkommen bei mir, mein Herr.“"],
+      ["Odile pose une petite tarte aux pommes devant Oratio. « C'est pour vous, **offert par la maison**. » Oratio goûte, et ses yeux brillent. « C'est la meilleure tarte de ma vie », dit-il. Odile rit : « Alors vous allez revenir demain ! » Il revient chaque matin, **pendant un an**, et la tarte est toujours aussi bonne.", "Odile stellt ein Stück Apfeltarte vor Oratio. „Das ist für Sie, aufs Haus.“ Oratio probiert, und seine Augen leuchten. „Das ist die beste Tarte meines Lebens“, sagt er. Odile lacht: „Dann kommen Sie morgen wieder!“ Er kommt jeden Morgen wieder, ein Jahr lang, und die Tarte ist immer genauso gut."]
     ], "→ Une tarte, un sourire d'Odile – et un café où l'on revient chaque matin pendant un an."),
     p("Zahlen sind im Französischen logisch aufgebaut, bis auf eine Besonderheit: Ab 70 wird in Zwanzigern gezählt (Vigesimalsystem). Das üben wir zuerst."),
     h("0 bis 20"),
@@ -224,7 +224,7 @@ D.add({ id: "a1-zahlen", lv: "A1", t: ["Zahlen, Uhrzeit und Datum", "Nombres, he
     h("20 bis 100"),
     tb(["20", "30", "40", "50", "60"], [["vingt", "trente", "quarante", "cinquante", "soixante"]]),
     ul(["21 = **vingt et un**, 22 = vingt-deux, 31 = **trente et un** – bei 21, 31, 41, 51, 61 steht ein **et**.", "**70** = soixante-dix (60 + 10), **71** = soixante et onze, 72 = soixante-douze …", "**80** = **quatre-vingts** (4 × 20) – ohne weitere Zahl mit -s, **81** = quatre-vingt-un, 82 = quatre-vingt-deux.", "**90** = quatre-vingt-dix (4 × 20 + 10), 91 = quatre-vingt-onze.", "**100** = cent, 200 = deux cents, 201 = deux cent un, **1000** = mille (ohne s: deux mille)."]),
-    tip("In Belgien und der Schweiz sagt man oft **septante** (70), **huitante/octante** (80, nur Schweiz teils) und **nonante** (90). Das ist einfacher – und in Frankreich trotzdem verständlich."),
+    tip("In Belgien und der Schweiz sagt man oft **septante** (70), **huitante** (80, nur in Teilen der Schweiz) und **nonante** (90). Das ist einfacher – und in Frankreich trotzdem verständlich."),
     h("Wochentage und Monate"),
     tb(["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"], [["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]]),
     tb(["janvier", "février", "mars", "avril", "mai", "juin"], [["Januar", "Februar", "März", "April", "Mai", "Juni"]]),
@@ -266,7 +266,7 @@ D.add({ id: "a1-zahlen", lv: "A1", t: ["Zahlen, Uhrzeit und Datum", "Nombres, he
       ["**Grundzahlen:** 0 *zéro*, 1 *un/une*, 2 *deux*, 3 *trois*, 4 *quatre*, 5 *cinq*, 6 *six*, 7 *sept*, 8 *huit*, 9 *neuf*, 10 *dix*, 11 *onze*, 12 *douze*, 13 *treize*, 14 *quatorze*, 15 *quinze*, 16 *seize*.", "Nombres de 0 à 16."],
       ["**Hunderter und Tausender:** *cent* (100), *deux cents* (200, mit s), aber *deux cent un* (201, ohne s). *mille* (1000) bleibt immer gleich: *trois mille*.", "*cent* prend un s seulement s'il termine le nombre ; *mille* est invariable."],
       ["**Uhrzeit:** *Il est huit heures.* (8:00) – *huit heures et quart* (8:15) – *huit heures et demie* (8:30) – *neuf heures moins le quart* (8:45). Gesprochen sagt man oft digital: *huit heures quarante-cinq*.", "**Heure** : *et quart, et demie, moins le quart*."],
-      ["**Datum:** *le huit décembre* (der 8. Dezember). Nur der **erste** Tag ist ordinal: *le premier décembre*. Jahre: *en mille neuf cent quatre-vingt-quatorze* oder *en dix-neuf cent…* (nur schriftlich selten).", "**Date** : *le huit décembre*, mais *le premier*."]
+      ["**Datum:** *le huit décembre* (der 8. Dezember). Nur der **erste** Tag ist ordinal: *le premier décembre*. Jahre: *en mille neuf cent quatre-vingt-quatorze* oder *en dix-neuf cent quatre-vingt-quatorze* (beides üblich).", "**Date** : *le huit décembre*, mais *le premier*."]
     ])
   ],
   x: [
@@ -301,10 +301,10 @@ D.add({ id: "a1-zahlen", lv: "A1", t: ["Zahlen, Uhrzeit und Datum", "Nombres, he
 D.add({ id: "a1-artikel", lv: "A1", t: ["Nomen, Artikel und Plural", "Noms, articles et pluriel"], s: ["le/la/les, un/une/des, Genus erkennen, Plural bilden.", "Genre, articles définis et indéfinis, pluriel."], k: "artikel nomen plural genus maennlich weiblich le la les un une des article nom pluriel genre elision",
   b: [
     D.story("À la boulangerie", [
-      ["Le mardi matin, Oratio a du temps avant le métro. Il entre dans **la boulangerie** de la rue de Belleville. Dans la vitrine, il y a **des baguettes**, **un pain** aux céréales, **des croissants**, **les éclairs** au chocolat et **une tarte** aux fraises. Il ne sait pas quoi choisir.", "Am Dienstagmorgen hat Oratio noch Zeit vor der Metro. Er betritt die Bäckerei in der Rue de Belleville. In der Auslage liegen Baguettes, ein Körnerbrot, Croissants, Schokoladeneclairs und eine Erdbeertorte. Er weiß nicht, was er wählen soll."],
-      ["Madame Nguyen, la boulangère, sourit derrière le comptoir. « Bonjour, monsieur ! Vous désirez ? » – « Bonjour. Je voudrais **une baguette**, s'il vous plaît. » – « **Tradition** ou normale ? » – « Pardon ? » – « La tradition est plus croustillante », dit-elle. « Prenez la tradition. »", "Madame Nguyen, die Bäckerin, lächelt hinter der Theke. „Guten Tag! Was darf es sein?“ – „Guten Tag. Ich möchte ein Baguette, bitte.“ – „Tradition oder normal?“ – „Wie bitte?“ – „Die Tradition ist knuspriger“, sagt sie. „Nehmen Sie die Tradition.“"],
-      ["Oratio regarde les mots : **le** pain, **la** baguette, **les** croissants. Pourquoi « le pain » mais « la baguette » ? « C'est comme ça », dit madame Nguyen. « Il faut apprendre **le mot avec son article**. Un pain, des pains. Un gâteau, des gâteaux. » Elle écrit le pluriel sur un petit papier.", "Oratio schaut sich die Wörter an: der Brot, die Baguette, die Croissants. Warum „le pain“, aber „la baguette“? „So ist es eben“, sagt Madame Nguyen. „Man muss das Wort mit seinem Artikel lernen. Ein Brot, mehrere Brote. Ein Kuchen, mehrere Kuchen.“ Sie schreibt die Mehrzahl auf einen kleinen Zettel."],
-      ["« Et avec ceci ? » – « **Un** croissant, s'il vous plaît. » – « **Un** croissant. Ça fait deux euros vingt. » Oratio paie avec une pièce de deux euros et une pièce de vingt centimes. Madame Nguyen lui donne **la** baguette dans **un** petit sac en papier. « Bonne journée, monsieur ! »", "„Und mit dem?“ – „Ein Croissant, bitte.“ – „Ein Croissant. Das macht zwei Euro zwanzig.“ Oratio zahlt mit einer Zwei-Euro-Münze und einer Zwanzig-Cent-Münze. Madame Nguyen gibt ihm das Baguette in einer kleinen Papiertüte. „Einen schönen Tag, mein Herr!“"],
+      ["Le mardi matin, Oratio a du temps avant le métro. Il entre dans **la boulangerie** de la rue de Belleville. Dans la vitrine, il y a **des baguettes**, **un pain** aux céréales, **des croissants**, **les éclairs** au chocolat et **une tarte** aux fraises. Il ne sait pas quoi choisir.", "Am Dienstagmorgen hat Oratio noch Zeit vor der Metro. Er betritt die Bäckerei in der Rue de Belleville. In der Auslage liegen Baguettes, ein Körnerbrot, Croissants, Schokoladeneclairs und eine Erdbeertarte. Er weiß nicht, was er wählen soll."],
+      ["Madame Nguyen, la boulangère, sourit derrière le comptoir. « Bonjour, monsieur ! Vous désirez ? » – « Bonjour. Je voudrais **une baguette**, s'il vous plaît. » – « **Tradition** ou normale ? » – « Pardon ? » – « La tradition est plus croustillante », dit-elle. « Prenez la tradition. »", "Madame Nguyen, die Bäckerin, lächelt hinter der Theke. „Guten Tag! Was darf es sein?“ – „Guten Tag. Ich möchte eine Baguette, bitte.“ – „Tradition oder normal?“ – „Wie bitte?“ – „Die Tradition ist knuspriger“, sagt sie. „Nehmen Sie die Tradition.“"],
+      ["Oratio regarde les mots : **le** pain, **la** baguette, **les** croissants. Pourquoi « le pain » mais « la baguette » ? « C'est comme ça », dit madame Nguyen. « Il faut apprendre **le mot avec son article**. Un pain, des pains. Un gâteau, des gâteaux. » Elle écrit le pluriel sur un petit papier.", "Oratio schaut sich die Wörter an: das Brot, die Baguette, die Croissants. Warum „le pain“, aber „la baguette“? „So ist es eben“, sagt Madame Nguyen. „Man muss das Wort mit seinem Artikel lernen. Ein Brot, mehrere Brote. Ein Kuchen, mehrere Kuchen.“ Sie schreibt die Mehrzahl auf einen kleinen Zettel."],
+      ["« Et avec ceci ? » – « **Un** croissant, s'il vous plaît. » – « **Un** croissant. Ça fait deux euros vingt. » Oratio paie avec une pièce de deux euros et une pièce de vingt centimes. Madame Nguyen lui donne **la** baguette dans **un** petit sac en papier. « Bonne journée, monsieur ! »", "„Darf es sonst noch etwas sein?“ – „Ein Croissant, bitte.“ – „Ein Croissant. Das macht zwei Euro zwanzig.“ Oratio zahlt mit einer Zwei-Euro-Münze und einer Zwanzig-Cent-Münze. Madame Nguyen gibt ihm die Baguette in einer kleinen Papiertüte. „Einen schönen Tag, mein Herr!“"],
       ["Dehors, Oratio mange le croissant en marchant. Il est chaud, doux et un peu gras. Il est surpris : en Allemagne, il achète son pain au supermarché, mais ici, **tout le monde** va chez la boulangère. Il décide de venir tous les matins, parce que dire « bonjour, madame » le rend heureux.", "Draußen isst Oratio das Croissant im Gehen. Es ist warm, weich und ein bisschen fettig. Er ist überrascht: In Deutschland kauft er sein Brot im Supermarkt, aber hier geht jeder zur Bäckerin. Er beschließt, jeden Morgen zu kommen, weil es ihn glücklich macht, „bonjour, madame“ zu sagen."]
     ], "→ Dire « bonjour, madame » le rend heureux : Oratio a trouvé sa boulangerie."),
     p("Jedes französische Nomen ist **männlich (masculin)** oder **weiblich (féminin)**. Ein „sächliches“ Geschlecht gibt es nicht. Der Artikel verrät das Geschlecht – deshalb lernt man Nomen immer **mit Artikel**."),
@@ -328,11 +328,11 @@ D.add({ id: "a1-artikel", lv: "A1", t: ["Nomen, Artikel und Plural", "Noms, arti
       ["-isme: le tourisme", "-ette, -esse, -ance, -ence: la dette, la tendresse"],
       ["Tage, Monate, Sprachen, Jahreszeiten: le lundi, le français", "viele Wörter auf -e: la table, la porte, la maison"]
     ]),
-    warn("Vorsicht, Wörter mit anderem Geschlecht als im Deutschen: *le soleil* (die Sonne), *la lune* (der Mond), *le lait* (die Milch), *la mer* (das Meer), *le sang* (das Blut), *la montagne*."),
+    warn("Vorsicht, Wörter mit anderem Geschlecht als im Deutschen: *le soleil* (die Sonne), *la lune* (der Mond), *le lait* (die Milch), *la mer* (das Meer), *le sang* (das Blut), *la montagne* (der Berg)."),
     h("Der Plural"),
     ul(["Normalfall: **-s** anhängen – *la fille → les filles*. Das s ist stumm; man hört den Plural am **Artikel** (le/les, un/des).", "Endet das Wort schon auf **-s, -x, -z**: keine Änderung – *le fils → les fils*, *la voix → les voix*.", "Endung **-eau, -eu**: **-x** – *le bateau → les bateaux*, *le jeu → les jeux*.", "Endung **-al**: **-aux** – *le cheval → les chevaux*, *l'animal → les animaux* (Ausnahme: *le festival → les festivals*).", "Endung **-ail**: meist -s (*le détail*), selten -aux (*le travail → les travaux*).", "Ausnahmen (Auswendig lernen!): *l'œil → les yeux*, *le monsieur → les messieurs*, *madame → mesdames*."]),
     ex([
-      ["un ami → des amis", "ein Freund → Freunde", "Bei der Liaison hörst du das z: [dèzami]."],
+      ["un ami → des amis", "ein Freund → Freunde", "Bei der Liaison hörst du das z: [dézami]."],
       ["un cheval → des chevaux", "ein Pferd → Pferde"],
       ["l'œil → les yeux", "das Auge → die Augen"]
     ]),
@@ -355,7 +355,7 @@ D.add({ id: "a1-artikel", lv: "A1", t: ["Nomen, Artikel und Plural", "Noms, arti
   x: [
     xg("Zur Folge: Richtig oder falsch?", "Sur l'épisode : vrai ou faux ?", [
       tf("La baguette est un mot féminin.", true, "La baguette."),
-      tf("Oratio achète un pain et un gâteau.", false, "Er kauft ein Baguette und ein Croissant."),
+      tf("Oratio achète un pain et un gâteau.", false, "Er kauft eine Baguette und ein Croissant."),
       tf("Madame Nguyen est la boulangère.", true, "Sie arbeitet in der Boulangerie.")
     ]),
     xg("Übung 1 – Artikel und Plural", "Exercice 1 – Articles et pluriel", [
@@ -375,7 +375,7 @@ D.add({ id: "a1-artikel", lv: "A1", t: ["Nomen, Artikel und Plural", "Noms, arti
       gn("Je ne mange pas ___ pain. (nach Verneinung)", "de", "Nach Verneinung: de."),
       gn("Il parle ___ film. (de + le)", "du", "de + le = du."),
       mc("Der Plural von *un cheval* ist …", ["des chevals", "des chevaux", "des chevales"], 1, "-al → -aux."),
-      mc("Welcher Artikel passt zu *la tour* (Turm)?", ["le", "la", "les"], 1, "la tour = der Turm; le tour = die Runde."),
+      mc("Welcher Artikel passt zu *tour* in der Bedeutung „Turm“?", ["le", "la", "les"], 1, "la tour = der Turm; le tour = die Runde."),
       gn("Elle boit ___ eau. (Teilungsartikel vor Vokal)", "de l'|de l", "de l'eau.")
     ])
   ]
@@ -385,7 +385,7 @@ D.add({ id: "a1-praesens", lv: "A1", t: ["Verben im Präsens (présent)", "Les v
   b: [
     D.story("Chez Roux Électricité", [
       ["L'entreprise **Roux Électricité** est à Montreuil, dans un grand garage avec des camions blancs. Patrick Roux, le chef, est un homme de cinquante ans avec une grosse voix et des mains énormes. Il serre la main d'Oratio : « Bienvenue ! Vous **parlez** français ? » – « **Un peu.** J'**apprends**. »", "Die Firma Roux Électricité liegt in Montreuil, in einer großen Halle mit weißen Lieferwagen. Patrick Roux, der Chef, ist ein fünfzigjähriger Mann mit tiefer Stimme und riesigen Händen. Er schüttelt Oratio die Hand: „Willkommen! Sprechen Sie Französisch?“ – „Ein bisschen. Ich lerne.“"],
-      ["« Voici Hugo, il **travaille** avec nous depuis deux ans. Vous **allez** ensemble chez les clients. » Hugo a vingt-quatre ans, des cheveux bouclés et une bonne humeur énorme. « Salut, Oratio ! On **est** une bonne équipe, tu vas voir. On **fait** des installations, des dépannages, des tableaux électriques… »", "„Das ist Hugo, er arbeitet seit zwei Jahren bei uns. Sie fahren zusammen zu den Kunden.“ Hugo ist vierundzwanzig, hat lockige Haare und eine riesige gute Laune. „Hallo, Oratio! Wir sind ein gutes Team, du wirst sehen. Wir machen Installationen, Pannenhilfe, Schaltschränke …“"],
+      ["« Voici Hugo, il **travaille** avec nous depuis deux ans. Vous **allez** ensemble chez les clients. » Hugo a vingt-quatre ans, des cheveux bouclés et une bonne humeur énorme. « Salut, Oratio ! On **est** une bonne équipe, tu vas voir. On **fait** des installations, des dépannages, des tableaux électriques… »", "„Das ist Hugo, er arbeitet seit zwei Jahren bei uns. Sie fahren zusammen zu den Kunden.“ Hugo ist vierundzwanzig, hat lockige Haare und eine riesige gute Laune. „Hallo, Oratio! Wir sind ein gutes Team, du wirst sehen. Wir machen Installationen, Reparatureinsätze, Schaltschränke …“"],
       ["Le premier jour, Oratio et Hugo **prennent** le camion et **vont** à Paris. Ils **changent** les prises d'un appartement et **vérifient** un compteur. Hugo **parle** vite, et Oratio ne **comprend** pas tout. Mais quand Hugo montre le câble, Oratio **sait** exactement quoi faire : l'électricité, c'est une langue universelle.", "Am ersten Tag nehmen Oratio und Hugo den Lieferwagen und fahren nach Paris. Sie wechseln die Steckdosen einer Wohnung und prüfen einen Zähler. Hugo spricht schnell, und Oratio versteht nicht alles. Aber als Hugo auf das Kabel zeigt, weiß Oratio genau, was zu tun ist: Elektrizität ist eine Weltsprache."],
       ["À midi, ils **mangent** un sandwich dans le camion. « Dis, Oratio, **tu es** marié ? » – « Non, **je suis** célibataire. » – « Et **tu as** une copine ? » – « Non. » Hugo sourit. « À Paris, **on rencontre** toujours quelqu'un, tu vas voir. »", "Mittags essen sie ein Sandwich im Lieferwagen. „Sag mal, Oratio, bist du verheiratet?“ – „Nein, ich bin Single.“ – „Und hast du eine Freundin?“ – „Nein.“ Hugo lächelt. „In Paris trifft man immer jemanden, du wirst sehen.“"],
       ["Le soir, Oratio **rentre** à Belleville, fatigué mais content. Il **monte** les six étages, **ouvre** la fenêtre et **regarde** les lumières de Paris. Il **écrit** un message à un ami : « Premier jour : j'**aime** mon travail, j'**aime** la ville, et je **comprends** déjà quinze mots ! »", "Abends fährt Oratio nach Belleville zurück, müde, aber zufrieden. Er steigt die sechs Stockwerke hinauf, öffnet das Fenster und schaut auf die Lichter von Paris. Er schreibt einem Freund eine Nachricht: „Erster Tag: Ich mag meine Arbeit, ich mag die Stadt, und ich verstehe schon fünfzehn Wörter!“"]
@@ -443,7 +443,7 @@ D.add({ id: "a1-praesens", lv: "A1", t: ["Verben im Präsens (présent)", "Les v
     D.krass([
       ["Die **-er-Verben** (parler, chanter, regarder) sind regelmäßig und machen 90 % aller französischen Verben aus. Wer eine Endung lernt, kann Hunderte Verben.", "Les verbes en **-er** (90 %) sont réguliers."],
       ["In **je parle, tu parles, il parle, ils parlent** klingt das Verb **gleich** – man hört vier Mal [parl]. Die Endungen -e, -es, -e, -ent sind **stumm**.", "*parle / parles / parle / parlent* : même son."],
-      ["**aller** und **être** sind die unregelmäßigsten: *je vais, tu vas, il va, nous allons, vous allez, ils vont* – und aus *aller* wird auch die Zukunft: *je vais manger*.", "*aller* sert aussi à former le futur proche."]
+      ["**aller** und **être** sind die unregelmäßigsten: *je vais, tu vas, il va, nous allons, vous allez, ils vont* – und mit *aller* bildet man auch die nahe Zukunft: *je vais manger* (ich werde essen).", "*aller* sert aussi à former le futur proche."]
     ]),
     D.tief(["Vertiefung: Das Präsens", "Approfondissement : le présent"], [
       ["**-er:** *je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent*. **-ir:** *je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent*. **-re:** *je vends, tu vends, il vend, nous vendons, vous vendez, ils vendent*.", "**-er, -ir, -re** : trois groupes."],
@@ -459,7 +459,7 @@ D.add({ id: "a1-praesens", lv: "A1", t: ["Verben im Präsens (présent)", "Les v
       tf("Oratio est marié.", false, "Je suis célibataire.")
     ]),
     xg("Übung 1 – Konjugieren", "Exercice 1 – Conjuguer", [
-      gap("Je ___ à Berlin. (habiter)", "habite", "j'habite – vor Vokal wird je zu j'."),
+      gap("J'___ à Berlin. (habiter)", "habite", "j'habite – vor Vokal wird je zu j'."),
       gap("Nous ___ le français. (aimer)", "aimons", "nous aimons."),
       gap("Ils ___ très gentils. (être)", "sont", "ils sont."),
       gap("Tu ___ faim ? (avoir)", "as", "tu as faim = Hast du Hunger?"),
@@ -486,8 +486,8 @@ D.add({ id: "a1-satz", lv: "A1", t: ["Der Satz: Fragen und Verneinung", "La phra
     D.story("Je ne comprends pas", [
       ["Le samedi matin, le café est plein. Les gens parlent fort, les cuillères sonnent, et la machine à café siffle. Oratio s'assoit à une petite table près de la fenêtre. Samir arrive vite et pose une question que Oratio ne comprend pas du tout : « **Qu'est-ce que** vous prenez ? »", "Am Samstagmorgen ist das Café voll. Die Leute sprechen laut, die Löffel klirren, und die Kaffeemaschine zischt. Oratio setzt sich an einen kleinen Tisch am Fenster. Samir kommt schnell und stellt eine Frage, die Oratio überhaupt nicht versteht: „Was nehmen Sie?“"],
       ["« **Je ne comprends pas**, excusez-moi. » – « **Vous voulez** un café ? Un thé ? Un chocolat chaud ? » – « Un thé, s'il vous plaît. » – « **Est-ce que** vous voulez du lait ? » – « Non, **je ne** veux **pas** de lait. » Samir rit gentiment. « Vous apprenez vite. »", "„Ich verstehe nicht, entschuldigen Sie.“ – „Wollen Sie einen Kaffee? Einen Tee? Eine heiße Schokolade?“ – „Einen Tee, bitte.“ – „Wollen Sie Milch?“ – „Nein, ich will keine Milch.“ Samir lacht freundlich. „Sie lernen schnell.“"],
-      ["À la table d'à côté, une jeune femme lit un livre : c'est Lina, la jeune femme de la gare ! Elle aussi reconnaît Oratio. « **Mais** c'est le monsieur du métro ! **Comment** allez-vous ? **Pourquoi** êtes-vous ici ? » – « J'habite **ici**, au sixième étage ! » – « **Pas possible** ! Ma grand-mère est la propriétaire du café. »", "Am Nebentisch liest eine junge Frau ein Buch: Das ist Lina, die junge Frau vom Bahnhof! Auch sie erkennt Oratio. „Aber das ist ja der Herr aus der Metro! Wie geht es Ihnen? Warum sind Sie hier?“ – „Ich wohne hier, im sechsten Stock!“ – „Das gibt’s nicht! Meine Großmutter ist die Besitzerin des Cafés.“"],
-      ["Lina vient chaque samedi aider sa grand-mère. « **Est-ce que** tu es fatigué ? » – « Un peu. » – « **Tu n'as pas** mangé ? » – « Si, j'ai mangé ! » – « Ah, « si », c'est quand on répond **oui** à une question **négative** », explique Lina. « Un petit mot très français ! » Oratio note : *si*.", "Lina kommt jeden Samstag, um ihrer Großmutter zu helfen. „Bist du müde?“ – „Ein bisschen.“ – „Hast du nicht gegessen?“ – „Doch, ich habe gegessen!“ – „Ah, ‚si‘ sagt man, wenn man ‚ja‘ auf eine verneinte Frage antwortet“, erklärt Lina. „Ein sehr französisches Wörtchen!“ Oratio notiert: si."],
+      ["À la table d'à côté, une jeune femme lit un livre : c'est Lina, la jeune femme de la gare ! Elle aussi reconnaît Oratio. « **Mais** c'est le monsieur de la gare ! **Comment** allez-vous ? **Pourquoi** êtes-vous ici ? » – « J'habite **ici**, au sixième étage ! » – « **Pas possible** ! Ma grand-mère est la propriétaire du café. »", "Am Nebentisch liest eine junge Frau ein Buch: Das ist Lina, die junge Frau vom Bahnhof! Auch sie erkennt Oratio. „Aber das ist ja der Herr vom Bahnhof! Wie geht es Ihnen? Warum sind Sie hier?“ – „Ich wohne hier, im sechsten Stock!“ – „Das gibt’s nicht! Meine Großmutter ist die Besitzerin des Cafés.“"],
+      ["Lina vient chaque samedi aider sa grand-mère. « On peut se tutoyer, non ? **Est-ce que** tu es fatigué ? » – « Un peu. » – « **Tu n'as pas** mangé ? » – « Si, j'ai mangé ! » – « Ah, “si”, c'est quand on répond **oui** à une question **négative** », explique Lina. « Un petit mot très français ! » Oratio note : *si*.", "Lina kommt jeden Samstag, um ihrer Großmutter zu helfen. „Wir können uns duzen, oder? Bist du müde?“ – „Ein bisschen.“ – „Hast du nicht gegessen?“ – „Doch, ich habe gegessen!“ – „Ah, ‚si‘ sagt man, wenn man ‚ja‘ auf eine verneinte Frage antwortet“, erklärt Lina. „Ein sehr französisches Wörtchen!“ Oratio notiert: si."],
       ["À la fin du service, Lina propose : « Si tu veux, **on parle français** ici le samedi, une heure. Moi, je parle, toi, tu répètes, et ma grand-mère corrige tout. » – « **Avec plaisir** ! » Il ne **pose** pas beaucoup de questions, parce qu'il a trop peur de se tromper. Mais **demain**, il va oser.", "Am Ende des Services schlägt Lina vor: „Wenn du willst, sprechen wir hier samstags eine Stunde Französisch. Ich spreche, du wiederholst, und meine Großmutter korrigiert alles.“ – „Sehr gern!“ Er stellt nicht viele Fragen, weil er zu viel Angst hat, sich zu irren. Aber morgen wird er es wagen."]
     ], "→ Un tandem du samedi, une grand-mère qui corrige tout – et un Oratio qui va oser demain."),
     p("Der französische Aussagesatz folgt meist der Reihenfolge **Subjekt – Verb – Objekt**. Wie im Deutschen gibt es Fragen und Verneinung – aber die Bildung ist anders."),
@@ -555,12 +555,12 @@ D.add({ id: "a1-satz", lv: "A1", t: ["Der Satz: Fragen und Verneinung", "La phra
       tf("Oratio veut du lait dans son thé.", false, "Je ne veux pas de lait.")
     ]),
     xg("Übung 1 – Fragen und Verneinung", "Exercice 1 – Questions et négation", [
-      mc("Wie fragt man formell „Sprechen Sie Französisch?“", ["Tu parles français ?", "Parlez-vous français ?", "Est-ce que vous parlez français ?", "Vous parlez français ?"], 1, "Alle vier sind möglich; die Inversion Parlez-vous … ist die formellste. Gesucht war die Inversion."),
+      mc("Welche Frage ist mit **Inversion** gebildet („Sprechen Sie Französisch?“)?", ["Tu parles français ?", "Parlez-vous français ?", "Est-ce que vous parlez français ?", "Vous parlez français ?"], 1, "Inversion = Verb vor Subjekt, mit Bindestrich: Parlez-vous …? Sie ist die formellste Form."),
       mc("Welches Fragewort passt? ___ habitez-vous ? – À Paris.", ["Quand", "Où", "Pourquoi", "Comment"], 1, "Où = wo."),
       mc("Wie lautet die Verneinung von *Il a un chien*?", ["Il n'a pas un chien.", "Il n'a pas de chien.", "Il ne pas a de chien.", "Il a pas un chien."], 1, "Nach ne … pas steht de (statt un/une/des)."),
       mc("Welche Antwort passt? – Tu n'aimes pas le thé ? –", ["Oui, je n'aime pas.", "Si, j'aime le thé.", "Non, j'aime.", "Si, je n'aime pas."], 1, "Si widerspricht einer verneinten Frage."),
       gap("Je ___ parle pas anglais. (Verneinung, Teil 1)", "ne", "ne … pas."),
-      gap("Il ___ y a pas de lait. (n')", "n'", "il n'y a pas."),
+      gap("Il ___ y a pas de lait. (Verneinung, Teil 1, vor Vokal)", "n'", "il n'y a pas."),
       gap("Je ne travaille ___ . (nicht mehr)", "plus", "ne … plus."),
       gap("___ -ce que tu viens ? (Fragewort für eine Entscheidungsfrage)", "est", "Est-ce que + Aussagesatz."),
       ord(["Où", "est-ce", "que", "tu", "habites", "?"], "Où est-ce que tu habites ?", "Fragewort + est-ce que + Aussagesatz."),
@@ -581,11 +581,11 @@ D.add({ id: "a1-possessiv", lv: "A1", t: ["Familie und Possessivbegleiter", "La 
   b: [
     D.story("La famille d'Odile", [
       ["Le samedi suivant, Oratio regarde les photos sur le mur du café. Il y en a plus de cinquante, noires et blanches ou en couleur. « **Voici** ma famille », dit Odile en s'asseyant à côté de lui. « Ça, c'est **mon mari**, Marcel. Il est mort il y a huit ans. C'est lui qui a ouvert le café en 1982. »", "Am folgenden Samstag betrachtet Oratio die Fotos an der Wand des Cafés. Es sind mehr als fünfzig, schwarz-weiß oder in Farbe. „Das ist meine Familie“, sagt Odile und setzt sich neben ihn. „Das ist mein Mann Marcel. Er ist vor acht Jahren gestorben. Er hat das Café 1982 eröffnet.“"],
-      ["« Et là, **ma fille** Sophie, **sa fille** Lina et **son fils** Théo. » Odile montre les enfants. « Lina est **ma petite-fille**, Théo est **mon petit-fils**. Sophie et **son mari** habitent à Nantes maintenant. **Nos** enfants grandissent loin de Paris, mais Lina reste avec **sa** grand-mère. »", "„Und da, meine Tochter Sophie, ihre Tochter Lina und ihr Sohn Théo.“ Odile zeigt auf die Kinder. „Lina ist meine Enkelin, Théo ist mein Enkel. Sophie und ihr Mann wohnen jetzt in Nantes. Unsere Kinder wachsen weit weg von Paris auf, aber Lina bleibt bei ihrer Großmutter.“"],
+      ["« Et là, **ma fille** Sophie, **sa fille** Lina et **son fils** Théo. » Odile montre les enfants. « Lina est **ma petite-fille**, Théo est **mon petit-fils**. Sophie et **son mari** habitent à Nantes maintenant. **Nos** enfants vivent loin de Paris, mais Lina reste avec **sa** grand-mère. »", "„Und da, meine Tochter Sophie, ihre Tochter Lina und ihr Sohn Théo.“ Odile zeigt auf die Kinder. „Lina ist meine Enkelin, Théo ist mein Enkel. Sophie und ihr Mann wohnen jetzt in Nantes. Unsere Kinder leben weit weg von Paris, aber Lina bleibt bei ihrer Großmutter.“"],
       ["« Et **votre** famille, monsieur Oratio ? **Vos** amis sont à Munich ? » – « Oui, **mes** amis sont à Munich. J'ai aussi **mon** collègue Hugo, **ma** voisine madame Traoré, **mes** nouveaux amis ici. » – « **Vos** nouveaux amis, c'est **nous** », dit Odile. « Ici, on n'est jamais seul. »", "„Und Ihre Familie, Herr Oratio? Sind Ihre Freunde in München?“ – „Ja, meine Freunde sind in München. Ich habe auch meinen Kollegen Hugo, meine Nachbarin Madame Traoré, meine neuen Freunde hier.“ – „Ihre neuen Freunde, das sind wir“, sagt Odile. „Hier ist man nie allein.“"],
       ["Une photo est plus grande que les autres, au centre du mur. On voit un jeune homme et une jeune femme devant le café, le jour de l'ouverture, avec un grand ruban rouge. « **Notre** premier jour », dit Odile doucement. « J'ai trente-trois ans, Marcel en a vingt-neuf. Nous avons trois tables, une machine d'occasion et beaucoup de rêves. »", "Ein Foto ist größer als die anderen, in der Mitte der Wand. Man sieht einen jungen Mann und eine junge Frau vor dem Café am Eröffnungstag, mit einem großen roten Band. „Unser erster Tag“, sagt Odile leise. „Ich bin dreiunddreißig, Marcel ist neunundzwanzig. Wir haben drei Tische, eine gebrauchte Maschine und viele Träume.“"],
       ["Lina arrive avec un plateau. Elle voit la photo et la main de sa grand-mère sur le cadre. « **Ça va**, mamie ? » – « Ça va, ma chérie. » Mais Oratio remarque une enveloppe blanche sur le comptoir, près de la caisse. Elle est fermée, et elle semble très lourde pour une simple enveloppe.", "Lina kommt mit einem Tablett. Sie sieht das Foto und die Hand ihrer Großmutter auf dem Rahmen. „Geht’s dir gut, Omi?“ – „Es geht, mein Schatz.“ Aber Oratio bemerkt einen weißen Umschlag auf der Theke, neben der Kasse. Er ist verschlossen und scheint für einen einfachen Umschlag sehr schwer."]
-    ], "→ Le café, Odile, Lina : Oratio les décrit un par un…"),
+    ], "→ Une photo, une main sur le cadre – et une enveloppe blanche, fermée, sur le comptoir."),
     p("Mit Possessivbegleitern sagt man, wem etwas gehört: „mein“, „dein“, „sein“ … Im Französischen richten sie sich nach dem **Besitztum** (männlich/weiblich/Plural), nicht nach dem Besitzer!"),
     tb(["", "m. Sg.", "w. Sg.", "Plural", "Deutsch"], [
       ["ich", "mon", "ma", "mes", "mein"],
@@ -609,7 +609,7 @@ D.add({ id: "a1-possessiv", lv: "A1", t: ["Familie und Possessivbegleiter", "La 
       ["le mari / la femme", "Ehemann / Ehefrau"], ["l'enfant (m./f.)", "Kind"], ["le petit-fils / la petite-fille", "Enkel / Enkelin"]
     ]),
     h("Besitz mit „de“"),
-    p("Für „Marias Buch“ gibt es kein ’s. Man sagt **le livre de Marie** – „das Buch von Marie“. Vor Vokal: *la voiture d'Éric*."),
+    p("Für „Marias Buch“ gibt es keine Genitivendung. Man sagt **le livre de Marie** – „das Buch von Marie“. Vor Vokal: *la voiture d'Éric*."),
     ex([["C'est la voiture de mon père.", "Das ist das Auto meines Vaters."], ["C'est le chien de Paul.", "Das ist Pauls Hund."]]),
     dlg("Ma famille", [
       ["A", "Tu as des frères et sœurs ?", "Hast du Geschwister?"],
@@ -620,7 +620,7 @@ D.add({ id: "a1-possessiv", lv: "A1", t: ["Familie und Possessivbegleiter", "La 
     D.krass([
       ["**son/sa/ses** heißt „sein“ **und** „ihr“. *Son père* = sein Vater **oder** ihr Vater. Das Geschlecht richtet sich nach dem **Besitz**, nicht nach dem Besitzer!", "*son père* = sein **oder** ihr Vater : le genre suit l'objet possédé."],
       ["Vor weiblichen Wörtern mit **Vokal** benutzt man *mon/ton/son*: *mon amie, ton école, son idée* – nicht *ma amie*. Klingt besser.", "Devant voyelle on dit *mon amie*."],
-      ["Es gibt keinen Genitiv-s wie in *Linas Bruder*. Man sagt: *le frère **de** Lina*. **de** + Name – so einfach!", "Pas de génitif : *le frère de Lina*."]
+      ["Es gibt kein Genitiv-s wie in „Linas Bruder“. Man sagt: *le frère **de** Lina*. **de** + Name – so einfach!", "Pas de génitif : *le frère de Lina*."]
     ]),
     D.tief(["Vertiefung: Possessive und Verwandtschaft", "Approfondissement : possessifs et famille"], [
       ["**Besitz-Tabelle:** mein *mon/ma/mes* – dein *ton/ta/tes* – sein/ihr *son/sa/ses* – unser *notre/nos* – euer *votre/vos* – ihr (Plural) *leur/leurs*.", "*mon, ma, mes… leur, leurs*."],

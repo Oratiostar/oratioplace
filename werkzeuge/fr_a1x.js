@@ -5,7 +5,7 @@ function F(t1,t2,rows){ return D.fehler([t1,t2], rows); }
 
 D.extend("a1-aussprache", {
   b: [
-    D.lz([["das Alphabet und die Akzente sicher lesen","lire sûrement l'alphabet et les accents"],["Nasale (on, an, in) und das französische r aussprechen","prononcer les nasales et le r français"],["stumme Endbuchstaben erkennen","reconnaître les lettres finales muettes"],["deinen Namen auf Französisch buchstabieren","épeler ton nom en français"]]),
+    D.lz([["das Alphabet und die Akzente sicher lesen","lire l'alphabet et les accents avec assurance"],["Nasale (on, an, in) und das französische r aussprechen","prononcer les nasales et le r français"],["stumme Endbuchstaben erkennen","reconnaître les lettres finales muettes"],["deinen Namen auf Französisch buchstabieren","épeler ton nom en français"]]),
     F("Typische Fehler: Aussprache","Erreurs fréquentes : prononciation",[
       ["Paris = „Pa-ris“ mit hartem s","Paris = „Pa-ri“","Das End-s ist stumm: Paris, vous, trois, petits."],
       ["Bonjour = „bon-schur“ mit deutschem sch-r","Bonjour = „bõ-schur“","Nasal: o + n klingt durch die Nase, das n wird nicht gesprochen."],
@@ -34,7 +34,7 @@ D.extend("a1-vorstellen", {
     F("Typische Fehler: Vorstellen","Erreurs fréquentes : se présenter",[
       ["J'**ai** 34 ans **vieux**.","J'**ai** 34 **ans**.","Alter mit avoir: j'ai 34 ans (nicht être)."],
       ["Je suis **un** infirmier.","Je suis infirmier.","Berufe ohne Artikel: je suis professeur, elle est médecin."],
-      ["Je **suis** Anna.","Je **m'appelle** Anna.","Name: je m'appelle (wörtlich: ich nenne mich)."],
+      ["Je **suis appelle** Anna.","Je **m'appelle** Anna.","Name: je m'appelle (wörtlich: ich nenne mich); „je suis appelle“ gibt es nicht."],
       ["Je viens **de** Allemagne.","Je viens **d'**Allemagne.","de vor Vokal: d'Allemagne, d'Italie."]
     ]),
     voc("Mehr zum Vorstellen",[["le nom de famille / le prénom","der Familienname / der Vorname"],["la nationalité","die Staatsangehörigkeit"],["marié(e) / célibataire","verheiratet / ledig"],["la langue maternelle","die Muttersprache"],["le métier / la profession","der Beruf"],["faire connaissance","kennenlernen"],["le pays d'origine","das Herkunftsland"],["les loisirs (m.)","die Hobbys"]])
@@ -53,10 +53,10 @@ D.extend("a1-vorstellen", {
 
 D.extend("a1-zahlen", {
   b: [
-    D.lz([["Zahlen bis 100 und darüber lesen und sagen","lire et dire les nombres jusqu'à 100 et plus"],["die 70er, 80er, 90er sicher bilden","former sûrement les 70, 80, 90"],["die Uhrzeit sagen","dire l'heure"],["Datum und Telefonnummern nennen","dire la date et les numéros de téléphone"]]),
+    D.lz([["Zahlen bis 100 und darüber lesen und sagen","lire et dire les nombres jusqu'à 100 et plus"],["die 70er, 80er, 90er sicher bilden","former les nombres 70, 80, 90 avec assurance"],["die Uhrzeit sagen","dire l'heure"],["Datum und Telefonnummern nennen","dire la date et les numéros de téléphone"]]),
     F("Typische Fehler: Zahlen und Zeit","Erreurs fréquentes : nombres et heure",[
       ["70 = soixante et dix","70 = soixante-dix","In Frankreich: soixante-dix (60+10); in Belgien und der Schweiz sagt man septante."],
-      ["80 = huit-dix","80 = quatre-vingts","quatre-vingts = 4 × 20 (in der Schweiz oft huitante)."],
+      ["80 = huit-dix","80 = quatre-vingts","quatre-vingts = 4 × 20 (in Teilen der Schweiz huitante)."],
       ["Il est **trois heures et demi**.","Il est trois heures **et demie**.","demi(e) stimmt mit heure (f.) überein: et demie; aber midi et demi."],
       ["Il est quinze heures **et quart**.","Il est trois heures **et quart** / quinze heures quinze.","Umgangssprachlich: 12-Stunden-Uhr mit „et quart“; offiziell: 15 h 15."],
       ["**Le** lundi (einmal)","**Lundi** / **le lundi** (immer montags)","lundi = dieser Montag; le lundi = jeden Montag."]
@@ -101,7 +101,7 @@ D.extend("a1-artikel", {
 
 D.extend("a1-praesens", {
   b: [
-    D.lz([["Verben auf -er konjugieren","conjuguer les verbes en -er"],["être, avoir, aller, faire sicher verwenden","employer sûrement être, avoir, aller, faire"],["die stummen Endungen von den hörbaren unterscheiden","distinguer terminaisons muettes et audibles"],["über Alltag und Hobbys sprechen","parler du quotidien et des loisirs"]]),
+    D.lz([["Verben auf -er konjugieren","conjuguer les verbes en -er"],["être, avoir, aller, faire sicher verwenden","employer être, avoir, aller, faire avec assurance"],["die stummen Endungen von den hörbaren unterscheiden","distinguer terminaisons muettes et audibles"],["über Alltag und Hobbys sprechen","parler du quotidien et des loisirs"]]),
     F("Typische Fehler: Présent","Erreurs fréquentes : présent",[
       ["Je **suis** faim.","J'**ai** faim.","avoir: faim, soif, peur, chaud, froid – nicht être."],
       ["Nous **allez** au cinéma.","Nous **allons** au cinéma.","aller: je vais, tu vas, il va, nous allons, vous allez, ils vont."],
@@ -109,7 +109,7 @@ D.extend("a1-praesens", {
       ["Je **mangeons** une pomme.","Je **mange** une pomme.","je → -e; nous → -ons: nous mangeons (mit e wegen g)."],
       ["Ils parlent = „par-lent“ (mit t)","Ils parlent = „parl“","-ent ist stumm: il parle = ils parlent (gleich gesprochen)."]
     ]),
-    D.box("Redemittel: Über den Tag und Hobbys sprechen",["**Qu'est-ce que tu fais le week-end ?** – Was machst du am Wochenende?","**J'aime jouer au foot.** – Ich spiele gern Fußball.","**Je lis souvent / parfois / jamais.** – Ich lese oft / manchmal / nie.","**Ça me plaît.** – Das gefällt mir.","**Tu as un passe-temps ?** – Hast du ein Hobby?"])
+    D.box("Redemittel: Über den Tag und Hobbys sprechen",["**Qu'est-ce que tu fais le week-end ?** – Was machst du am Wochenende?","**J'aime jouer au foot.** – Ich spiele gern Fußball.","**Je lis souvent / parfois. Je ne lis jamais.** – Ich lese oft / manchmal / nie.","**Ça me plaît.** – Das gefällt mir.","**Tu as un passe-temps ?** – Hast du ein Hobby?"])
   ],
   x: [
     xg("Verben hören und anwenden","Entendre et utiliser les verbes",[
@@ -129,9 +129,9 @@ D.extend("a1-satz", {
     F("Typische Fehler: Satzbau","Erreurs fréquentes : construction",[
       ["Je **pas** parle français.","Je **ne** parle **pas** français.","ne steht vor, pas nach dem Verb."],
       ["Je n'ai **pas de** un frère.","Je n'ai **pas de** frère.","Nach der Verneinung: un/une/des → de (d')."],
-      ["Où **tu habites** ?","Où **est-ce que tu habites** ? / Tu habites où ?","Frage: est-ce que oder Intonation; Verb vor Subjekt = formell."],
+      ["Où **habites tu** ?","Où **habites-tu** ? / Où est-ce que tu habites ?","Bei der Inversion steht ein Bindestrich zwischen Verb und Pronomen; im Alltag genügen est-ce que oder die Intonation."],
       ["Je pas **sais**.","Je **ne sais pas**.","Beide Teile der Verneinung."],
-      ["Je mange **car** j'ai faim. (zu schriftlich)","Je mange **parce que** j'ai faim.","Mündlich: parce que; „car“ eher geschrieben."]
+      ["Je mange **parce** j'ai faim.","Je mange **parce que** j'ai faim.","parce que besteht aus zwei Wörtern (mündlich üblich; „car“ eher geschrieben)."]
     ]),
     voc("Mehr Wörter zum Satzbau",[["la phrase / le mot","der Satz / das Wort"],["le verbe / le sujet","das Verb / das Subjekt"],["la question / la réponse","die Frage / die Antwort"],["la négation","die Verneinung"],["le point / la virgule","der Punkt / das Komma"],["le point d'interrogation","das Fragezeichen"],["affirmatif / négatif","bejahend / verneinend"],["poser une question","eine Frage stellen"]])
   ],
@@ -142,7 +142,7 @@ D.extend("a1-satz", {
       ord(["Où","est-ce","que","tu","habites","?"],"Où est-ce que tu habites ?","est-ce que."),
       ord(["Je","n'ai","pas","de","voiture","."],"Je n'ai pas de voiture .","pas de."),
       D.diktat("Je suis fatigué, mais je travaille encore.","mais."),
-      D.hoer("Tu habites à Paris ou à Lyon ?","Welche Frage ist das?",["Ja/Nein-Frage","W-Frage","Aussage"],0,"Ja/Nein mit ou.")
+      D.hoer("Tu habites à Paris ou à Lyon ?","Welche Frage ist das?",["Frage ohne Fragewort","W-Frage","Aussage"],0,"Kein Fragewort (où, quand …), nur Intonation; ou = oder.")
     ])
   ]
 });
@@ -221,7 +221,7 @@ D.extend("a1-tagesablauf", {
     D.lz([["den Tagesablauf beschreiben","décrire la journée"],["reflexive Verben (se lever, se laver …) konjugieren","conjuguer les verbes pronominaux"],["Uhrzeiten und Häufigkeit sagen","dire l'heure et la fréquence"],["Gewohnheiten und Ausnahmen ausdrücken","exprimer habitudes et exceptions"]]),
     F("Typische Fehler: Tagesablauf","Erreurs fréquentes : journée",[
       ["Je **lève** à sept heures.","Je **me lève** à sept heures.","reflexiv: me, te, se, nous, vous, se."],
-      ["Il **se lave les** mains.","Il se lave **les mains**.","Körperteile mit bestimmtem Artikel, nicht mit mon/son."],
+      ["Il se lave **ses** mains.","Il se lave **les** mains.","Körperteile mit bestimmtem Artikel, nicht mit mon/son."],
       ["Je **me couche** à **onze heures** soir.","Je me couche à onze heures **du soir**.","du matin / de l'après-midi / du soir."],
       ["Je me lève tôt **tous les le matin**.","Je me lève tôt **tous les matins**.","tous les jours / matins / soirs."]
     ]),
@@ -231,7 +231,7 @@ D.extend("a1-tagesablauf", {
     xg("Tagesablauf hören und sortieren","Écouter et trier la journée",[
       D.hoer("Je me lève à six heures, je prends une douche et je pars à sept heures.","Wann steht die Person auf?",["um sechs Uhr","um sieben Uhr","um acht Uhr"],0,"six heures."),
       D.diktat("Je me couche à onze heures du soir.","du soir."),
-      D.sort(["Morgen","Abend"],[["se réveiller",0],["prendre une douche",0],["petit-déjeuner",0],["dîner",1],["regarder la télé",1],["se coucher",1]],"Tageszeit."),
+      D.sort(["Morgen","Abend"],[["se réveiller",0],["se lever",0],["petit-déjeuner",0],["dîner",1],["regarder la télé",1],["se coucher",1]],"Tageszeit."),
       gn("Il ___ lève à huit heures. (se)","se","il se lève."),
       gn("Nous ___ couchons tard. (se)","nous","nous nous couchons."),
       mc("Welche Zeitangabe passt: onze heures ___ ?",["du soir","au soir","de matin","par jour"],0,"du soir.")
@@ -279,7 +279,7 @@ D.extend("a1-praepositionen", {
       D.hoer("Le livre est sur la table, à côté de la lampe.","Wo liegt das Buch?",["auf dem Tisch","unter dem Tisch","im Regal"],0,"sur la table."),
       D.sort(["en","au / aux"],[["la France",0],["l'Italie",0],["l'Allemagne",0],["le Canada",1],["le Japon",1],["les États-Unis",1]],"fem. und Vokal: en; mask.: au."),
       D.diktat("Je vais au marché avec Lina.","au = à + le."),
-      gn("Je vais ___ boulangerie. (à la)","à la","à la boulangerie."),
+      gn("Je vais ___ boulangerie. (Präposition + Artikel)","à la","à la boulangerie."),
       gn("Il habite ___ Italie. (en/à)","en","Italie ist feminin → en."),
       mc("Welche Präposition passt: Je suis ___ moi.",["chez","à","en","de"],0,"chez moi = bei mir zu Hause.")
     ])
@@ -290,7 +290,7 @@ D.extend("a1-essen", {
   b: [
     D.lz([["Essen und Trinken bestellen","commander à manger et à boire"],["den Teilungsartikel (du, de la, des) verwenden","employer l'article partitif (du, de la, des)"],["Mengen und Preise nennen","dire quantités et prix"],["Vorlieben und Abneigungen ausdrücken","exprimer goûts et dégoûts"]]),
     F("Typische Fehler: Essen","Erreurs fréquentes : manger",[
-      ["Je mange **le** pain tous les jours. (allgemein)","Je mange **du** pain.","Teilungsartikel für Mengen, die man nicht zählt."],
+      ["Je mange **de le** pain.","Je mange **du** pain.","de + le = du; Teilungsartikel für Mengen, die man nicht zählt."],
       ["Je n'ai pas **du** lait.","Je n'ai pas **de** lait.","Nach Verneinung: de."],
       ["un kilo **de les** pommes","un kilo **de** pommes","Nach Mengenangaben: de ohne Artikel."],
       ["J'**aime** **du** chocolat.","J'**aime** **le** chocolat.","Vorlieben mit bestimmtem Artikel: j'aime le chocolat."],
@@ -305,7 +305,7 @@ D.extend("a1-essen", {
       D.diktat("L'addition, s'il vous plaît.","l'addition."),
       D.sort(["du","de la","de l'"],[["pain",0],["fromage",0],["soupe",1],["salade",1],["eau",2],["huile",2]],"Teilungsartikel nach Genus/Vokal."),
       gn("Je mange ___ pain. (Teilungsartikel)","du","du pain."),
-      gn("Je ne bois pas ___ café. (de)","de","Nach Verneinung: de.")
+      gn("Je ne bois pas ___ café. (Verneinung)","de","Nach Verneinung: de.")
     ])
   ]
 });
@@ -326,7 +326,7 @@ D.extend("a1-wohnen", {
       D.hoer("L'appartement a trois pièces, une cuisine et un balcon. Le loyer est de huit cents euros.","Wie viel kostet die Wohnung?",["800 Euro","380 Euro","1800 Euro"],0,"huit cents."),
       D.sort(["Möbel","Räume"],[["le canapé",0],["l'armoire",0],["le lit",0],["la cuisine",1],["la salle de bains",1],["le couloir",1]],"Möbel oder Räume."),
       D.diktat("L'appartement a un petit balcon.","un petit balcon."),
-      gn("Il ___ un lit dans la chambre. (il y a, nur Verb ohne il)","y a","il y a."),
+      gn("Il ___ un lit dans la chambre. (es gibt)","y a","il y a."),
       mc("Was bedeutet „Il fait beau“?",["Das Wetter ist schön.","Er macht schön.","Es regnet.","Es ist kalt."],0,"Schönes Wetter."),
       mc("Was ist la caution?",["die Kaution","die Miete","das Möbelstück","das Zimmer"],0,"Kaution.")
     ])
@@ -363,7 +363,7 @@ D.extend("a1-metro", {
     F("Typische Fehler: Métro und Weg","Erreurs fréquentes : métro et chemin",[
       ["Je prends **le** bus **avec**.","Je prends **le bus**. / Je vais **en** bus.","Verkehrsmittel: en bus, en métro, à pied, à vélo."],
       ["Vous allez **tout droite**.","Vous allez **tout droit**.","tout droit ist unveränderlich."],
-      ["Je **descends** à **le** Châtelet.","Je descends **à** Châtelet.","Stationen ohne Artikel."],
+      ["Je **descends** à **le** Châtelet.","Je descends **à** Châtelet.","Stationsnamen stehen meist ohne Artikel."],
       ["**Prenez à gauche** la rue.","**Tournez à gauche** dans la rue.","tourner à gauche/droite."]
     ])
   ],
@@ -388,7 +388,7 @@ D.extend("a1-corps", {
       ["Je **suis** de la fièvre.","J'**ai** de la fièvre.","avoir de la fièvre, la toux."],
       ["Je vais **à le** médecin.","Je vais **chez le** médecin.","chez + Person."]
     ]),
-    voc("Mehr beim Arzt",[["le rendez-vous","der Termin"],["l'ordonnance (f.)","das Rezept"],["le comprimé","die Tablette"],["la carte vitale","die Versichertenkarte"],["l'allergie (f.)","die Allergie"],["le vaccin","die Impfung"],["la salle d'attente","der Wartebereich"],["Bon rétablissement !","Gute Besserung!"]])
+    voc("Mehr beim Arzt",[["le rendez-vous","der Termin"],["l'ordonnance (f.)","das Rezept"],["le comprimé","die Tablette"],["la carte vitale","die Versichertenkarte"],["l'allergie (f.)","die Allergie"],["le vaccin","der Impfstoff / die Impfung"],["la salle d'attente","der Wartebereich"],["Bon rétablissement !","Gute Besserung!"]])
   ],
   x: [
     xg("Beim Arzt hören","Écouter chez le médecin",[
@@ -396,7 +396,7 @@ D.extend("a1-corps", {
       D.hoer("J'ai de la fièvre et mal à la gorge depuis deux jours.","Seit wann ist die Person krank?",["seit zwei Tagen","seit zwei Wochen","seit gestern"],0,"depuis deux jours."),
       D.diktat("J'ai mal à la tête.","mal à la tête."),
       D.sort(["Kopf","Beine und Arme"],[["le nez",0],["l'oreille",0],["la bouche",0],["le genou",1],["le pied",1],["la main",1]],"Körperteile sortieren."),
-      gn("J'ai mal ___ dos. (à + le)","au","au dos."),
+      gn("J'ai mal ___ dos. (Präposition + Artikel)","au","au dos."),
       mc("Was sagt man zu einem Kranken?",["Bon rétablissement !","Bon appétit !","Bon voyage !","Bonne nuit !"],0,"Gute Besserung.")
     ])
   ]
@@ -429,7 +429,7 @@ D.extend("a1-telephone", {
   b: [
     D.lz([["sich am Telefon melden und verabschieden","se présenter au téléphone et prendre congé"],["einen Termin vereinbaren","fixer un rendez-vous"],["Namen und Nummern buchstabieren","épeler noms et numéros"],["ein einfaches Formular ausfüllen","remplir un formulaire simple"]]),
     F("Typische Fehler: Telefon und Formulare","Erreurs fréquentes : téléphone et formulaires",[
-      ["**Allô ?** (im Büro)","**Bonjour, ici Koevi.** / **Cabinet Weber, bonjour.**","Im Beruf: Name nennen."],
+      ["**Allô ?** (im Büro)","**Bonjour, ici Martin.** / **Cabinet Weber, bonjour.**","Im Beruf: Name nennen."],
       ["Je voudrais **avoir** un rendez-vous.","Je voudrais **prendre** rendez-vous.","prendre rendez-vous."],
       ["Date : **1992/11/06**","Date : **06/11/1992**","Frankreich: Tag/Monat/Jahr."],
       ["**Restez** le téléphone.","**Ne quittez pas.**","Am Telefon: Ne quittez pas = bitte bleiben Sie dran."]
@@ -455,7 +455,7 @@ D.extend("a1-einkaufen", {
       ["un kilo **de les** pommes","un kilo **de** pommes","Nach Mengen: de ohne Artikel."],
       ["**Combien** coûtent ça ?","**Combien** ça coûte ? / **C'est combien ?**","Preisfrage: c'est combien ?"],
       ["Je voudrais **cent grammes de** le jambon.","Je voudrais **cent grammes de** jambon.","de + Nomen ohne Artikel."],
-      ["Je **paye** **avec** la carte.","Je paie **par** carte.","payer par carte / en espèces."]
+      ["Je paie **avec** carte.","Je paie **par** carte.","payer par carte / en espèces (oder: avec ma carte)."]
     ]),
     D.box("Redemittel: Beim Einkaufen",["**C'est combien ?** – Was kostet das?","**Je voudrais un kilo de pommes.** – Ich möchte ein Kilo Äpfel.","**Vous avez de la monnaie ?** – Haben Sie Kleingeld?","**Je paie par carte.** – Ich zahle mit Karte.","**C'est tout, merci.** – Das ist alles, danke."])
   ],
@@ -464,7 +464,7 @@ D.extend("a1-einkaufen", {
       D.hoer("Ça fait trois euros quarante, s'il vous plaît.","Wie viel kostet es?",["3,40 €","3,14 €","4,30 €"],0,"trois quarante."),
       D.diktat("Je voudrais un kilo de pommes, s'il vous plaît.","un kilo de pommes."),
       D.sort(["Obst und Gemüse","Fleisch und Milchprodukte"],[["les pommes",0],["les carottes",0],["les tomates",0],["le jambon",1],["le fromage",1],["le lait",1]],"Warengruppen."),
-      gn("Je voudrais un kilo ___ pommes. (de)","de","de ohne Artikel."),
+      gn("Je voudrais un kilo ___ pommes. (nach der Mengenangabe)","de","de ohne Artikel."),
       mc("Was sagt man, wenn man fertig ist?",["C'est tout, merci.","Bon appétit.","À demain.","Pas de problème."],0,"C'est tout."),
       mc("Welche Zahlungsart ist „par carte“?",["mit Karte","bar","mit Scheck","gar nicht"],0,"mit Karte.")
     ])
