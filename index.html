@@ -1045,21 +1045,21 @@ function gckLaden(id){ try { return JSON.parse(localStorage.getItem(GCK(id))||"{
 function gckSpeichern(id, st){ try { localStorage.setItem(GCK(id), JSON.stringify(st)); } catch(e){} }
 const GFLAG = {v:["Verpassbar","#e0364a"], o:["Optional","#2e86ff"], w:["Wichtig","#ff8a2b"], g:["Gold-Waffe","#e6a800"], z:["Zeit!","#b5179e"], s:["Speichern!","#00a9bd"], n:["Punkt ohne Rückkehr","#c1121f"]};
 function bKapkopf(b){
-  const c = b.farbe || "#ff2e88", chips = (b.chips||[]).map(x => '<span class="gkc"><i>'+esc(x[0])+'</i>'+md(x[1])+'</span>').join("");
-  return '<div class="gk" style="--k:'+c+'"><div class="gkn">'+esc(String(b.nr))+'</div><div class="gkt"><small>'+esc(b.kicker||"KAPITEL")+'</small><b>'+esc(b.name)+'</b><span>'+md(b.text||"")+'</span></div>'+(chips?'<div class="gkcs">'+chips+'</div>':'')+'</div>';
+  const c = b.farbe || "#ff2e88", chips = (b.chips||[]).map(x => '<span class="gkc"><i>'+esc(T(x[0]))+'</i>'+md(x[1])+'</span>').join("");
+  return '<div class="gk" style="--k:'+c+'"><div class="gkn">'+esc(String(b.nr))+'</div><div class="gkt"><small>'+esc(T(b.kicker||"KAPITEL"))+'</small><b>'+esc(b.name)+'</b><span>'+md(b.text||"")+'</span></div>'+(chips?'<div class="gkcs">'+chips+'</div>':'')+'</div>';
 }
 function bCheck(b){
   const id = b.id, st = gckLaden(id), items = b.punkte || [];
   const rows = items.map((p, i) => {
     const o = typeof p === "string" ? {t:p} : p, on = !!st[i];
-    const fl = (o.f||"").split("").map(ch => GFLAG[ch] ? '<em class="gfl" style="--f:'+GFLAG[ch][1]+'">'+GFLAG[ch][0]+'</em>' : "").join("");
+    const fl = (o.f||"").split("").map(ch => GFLAG[ch] ? '<em class="gfl" style="--f:'+GFLAG[ch][1]+'">'+esc(T(GFLAG[ch][0]))+'</em>' : "").join("");
     return '<label class="gcr'+(on?' on':'')+'"><input type="checkbox" data-i="'+i+'"'+(on?' checked':'')+'><span class="gcb"></span>'
       +(o.n!==undefined?'<span class="gcn">'+esc(String(o.n))+'</span>':'')
       +'<span class="gct"><b>'+md(o.t)+'</b>'+fl+(o.x?'<small>'+md(o.x)+'</small>':'')+'</span></label>';
   }).join("");
   const done = items.filter((_, i) => st[i]).length;
   return '<div class="gck" data-id="'+esc(id)+'" data-n="'+items.length+'">'+(b.titel?'<h2 class="h">'+md(b.titel)+'</h2>':'')
-    +'<div class="gcp"><div class="gcbar"><i style="width:'+(items.length?Math.round(100*done/items.length):0)+'%"></i></div><span class="gcc">'+done+' / '+items.length+'</span><button type="button" class="gcr0">'+(LANG==="fr"?"Tout décocher":"Zurücksetzen")+'</button></div>'
+    +'<div class="gcp"><div class="gcbar"><i style="width:'+(items.length?Math.round(100*done/items.length):0)+'%"></i></div><span class="gcc">'+done+' / '+items.length+'</span><button type="button" class="gcr0">'+esc(T("Zurücksetzen"))+'</button></div>'
     +(b.text?'<p class="gcx">'+md(b.text)+'</p>':'')+'<div class="gcl">'+rows+'</div></div>';
 }
 function bKarten(b){
@@ -1279,7 +1279,7 @@ async function seitenansicht(wid, sid){
   const WK = WERK[wid+"/"+sid] || null;
   if (WK) h += '<a class="schbtn" href="ic-lab.html#bau/'+WK+'">🛠️ <b>'+esc(LANG==="fr"?"Oratio Lab : essayer dans l’atelier":"Im Oratio Lab: in der Werkstatt ausprobieren")+'</b><span>'+esc(LANG==="fr"?"circuit prêt, à modifier et simuler":"fertige Schaltung zum Ändern und Simulieren")+'</span></a>';
   if (SCHK) h += '<a class="schbtn" href="ic-lab.html#p/'+SCHK+'">🧩 <b>'+esc(LANG==="fr"?"Oratio Lab : essayer le circuit":"Im Oratio Lab: Schaltung ausprobieren")+'</b><span>'+esc(LANG==="fr"?"avec oscilloscope, broche par broche":"mit Oszilloskop, Pin für Pin verdrahtet")+'</span></a>';
-  if (s.tags && s.tags.length) h += '<div class="tags">'+s.tags.filter(t=>t.length>2&&!/[\/()]/.test(t)).slice(0,10).map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>';
+  if (s.tags && s.tags.length) h += '<div class="tags">'+s.tags.filter(t=>t.length>2&&!/[\/()]/.test(t)).slice(0,10).map(t=>'<span class="tag">'+esc(T(t))+'</span>').join("")+'</div>';
   for (const b of s.bloecke){ const f = BAUSTEIN[b.t]; try { h += f ? f(b, w.farbe) : ""; } catch(e){ h += '<div class="platz">'+esc(b.t)+': '+esc(e.message)+'</div>'; } }
   if (s.siehe && s.siehe.length){
     const links = s.siehe.map(x => { const [a,b] = x.includes(":") ? x.split(":") : [wid, x]; const ww = weltInfo(a); const sp = ww && ww.seiten.find(p=>p.id===b); return sp ? '<a href="#/s/'+a+'/'+encodeURIComponent(b)+'">'+esc(T(sp.titel))+'</a>' : ""; }).join("");
