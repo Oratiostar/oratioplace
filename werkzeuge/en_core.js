@@ -27,7 +27,7 @@ EN.walk = function(o, fn, tag, seen){
   for (var k in o) { if (k === "svg" || typeof o[k] === "function") continue; if (typeof o[k] === "string" && (k === "e" || k === "q" || k === "s")) { fn(o, k, k, t + "." + k); continue; } EN.walk(o[k], fn, t + "." + k, seen); }
 };
 /* Zweiter Durchlauf: einzelne Texte (Fragen, Erklärungen, Tabellenzellen …), die in keinem Übersetzungspaar stehen. */
-var SKIP = { id: 1, k: 1, t: 1, lv: 1, svg: 1, ico: 1, emo: 1, c: 1, col: 1 };
+var SKIP = { id: 1, k: 1, t: 1, lv: 1, svg: 1, ico: 1, emo: 1, col: 1 };
 EN.walk2 = function(o, seen){
   seen = seen || []; if (o == null || typeof o !== "object" || seen.indexOf(o) >= 0) return; seen.push(o);
   if (Array.isArray(o)) {

@@ -211,7 +211,7 @@ D.add({ id: "a1-zahlen", lv: "A1", t: ["Zahlen, Uhrzeit und Datum", "Nombres, he
       ["Der Punkt und das Komma sind vertauscht: 1.000,50 € heißt „eintausend Euro fünfzig“. Dezimalkomma, Tausenderpunkt!", "Le point et la virgule sont inversés : 1.000,50 € se lit « mille euros cinquante ». Virgule décimale, point des milliers !"]
     ]),
     D.tief(["Vertiefung: Zahlen ohne Fehler", "Approfondissement : les nombres sans erreur"], [
-      ["Die Zahl **eins** verliert ihr -s vor dem Nomen: **ein** Euro. Allein heißt es „eins“: „Ich habe nur eins.“", "**eins** perd son -s devant un nom : **ein** Euro."],
+      ["Die Zahl **eins** verliert ihr -s vor dem Nomen: **ein** Euro. Allein heißt es „eins“: „Ich habe nur eins.“", "Le nombre **eins** perd son -s devant un nom : **ein** Euro. Seul, on dit « eins » : « Ich habe nur eins. »"],
       ["Besondere Formen: **sechzehn** (nicht „sechszehn“), **siebzehn**, **dreißig** (mit ß), **sechzig**, **siebzig**.", "Formes particulières : **sechzehn**, **siebzehn**, **dreißig**, **sechzig**, **siebzig**."],
       ["Zahlen über 100 schreibt man zusammen: **zweihundertdreiundvierzig**. 1999 als Jahr sagt man „neunzehnhundertneunundneunzig“.", "Les nombres s'écrivent en un mot : **zweihundertdreiundvierzig**. L'année 1999 : « neunzehnhundertneunundneunzig »."],
       ["Uhrzeit: 08:15 = „Viertel nach acht“, 08:30 = „halb neun“ (!), 08:45 = „Viertel vor neun“. „Halb“ zeigt immer auf die **nächste** Stunde.", "Heure : 8 h 30 = « halb neun » (!), « moitié vers neuf ». « Halb » pointe toujours vers l'heure **suivante**."]
@@ -298,7 +298,7 @@ D.add({ id: "a1-artikel", lv: "A1", t: ["Nomen, Artikel und Plural", "Noms, arti
       ["Dieselben Buchstaben, andere Bedeutung: **der See** (le lac) – **die See** (la mer). **der Leiter** (chef) – **die Leiter** (échelle).", "Mêmes lettres, autre sens : **der See** (le lac) – **die See** (la mer). **der Leiter** (le chef) – **die Leiter** (l'échelle)."]
     ]),
     D.tief(["Vertiefung: Das Geschlecht erraten", "Approfondissement : deviner le genre"], [
-      ["Meistens **der**: Wochentage, Monate, Jahreszeiten (**der** Montag, **der** Mai, **der** Winter), Himmelsrichtungen und Wörter auf **-er** für Personen (der Lehrer).", "Souvent **der** : jours, mois, saisons, points cardinaux."],
+      ["Meistens **der**: Wochentage, Monate, Jahreszeiten (**der** Montag, **der** Mai, **der** Winter), Himmelsrichtungen und Wörter auf **-er** für Personen (der Lehrer).", "Le plus souvent **der** : les jours de la semaine, les mois, les saisons (**der** Montag, **der** Mai, **der** Winter), les points cardinaux et les mots en **-er** désignant des personnes (der Lehrer)."],
       ["Meistens **die**: Wörter auf **-ung, -heit, -keit, -schaft, -ion, -tät, -ei** (die Zeitung, die Freiheit, die Universität, die Bäckerei). Die meisten Wörter auf **-e** auch.", "Presque toujours **die** : la plupart des mots en **-ung, -heit, -keit, -schaft, -ion, -tät, -ei**."],
       ["Meistens **das**: Verkleinerungen **-chen, -lein** (das Mädchen), Infinitive als Nomen (das Essen), Wörter auf **-ment, -um** (das Museum, das Dokument).", "Presque toujours **das** : diminutifs **-chen, -lein**, infinitifs substantivés, mots en **-ment, -um**."],
       ["Lerntipp: Lerne jedes Nomen **immer mit Artikel** – nie „Tisch“, immer „der Tisch“. Schreib Wörter mit Farben: blau, rot, grün.", "Astuce : apprends chaque nom **toujours avec son article**. Écris les mots en couleurs : bleu, rouge, vert."]
@@ -376,7 +376,7 @@ D.add({ id: "a1-praesens", lv: "A1", t: ["Verben im Präsens", "Les verbes au pr
       ["Man benutzt das Präsens auch für die Zukunft: „Morgen fahre ich nach Berlin.“ Zukunft braucht nur ein Zeitwort wie **morgen**.", "On utilise aussi le présent pour le futur : « Morgen fahre ich nach Berlin. »"]
     ]),
     D.tief(["Vertiefung: Regeln, die Verben ändern", "Approfondissement : les règles qui changent les verbes"], [
-      ["Stamm auf **-t, -d** oder **-n/-m nach Konsonant** (nicht nach h, l, r und nicht bei -mm/-nn: du wohnst, du lernst, du kommst): Man schiebt ein **-e-** ein: du arbeit**e**st, er arbeit**e**t, du find**e**st, er atm**e**t.", "Radical en **-t, -d** : on ajoute un **-e-** : du arbeit**e**st, er arbeit**e**t, du find**e**st."],
+      ["Stamm auf **-t, -d** oder **-n/-m nach Konsonant** (nicht nach h, l, r und nicht bei -mm/-nn: du wohnst, du lernst, du kommst): Man schiebt ein **-e-** ein: du arbeit**e**st, er arbeit**e**t, du find**e**st, er atm**e**t.", "Radical en **-t, -d** ou **-n/-m après consonne** (pas après h, l, r ni devant -mm/-nn : du wohnst, du lernst, du kommst) : on insère un **-e-** : du arbeit**e**st, er arbeit**e**t, du find**e**st, er atm**e**t."],
       ["Stamm auf **-s, -ß, -z, -x**: Bei **du** nur **-t**: du heiß**t**, du tanz**t**, du reis**t** – nicht „heißst“.", "Radical en **-s, -ß, -z** : à **du** seulement **-t** : du heiß**t**, du tanz**t**."],
       ["Vokalwechsel nur bei **du** und **er/sie/es**: **e → i** (sprechen: du spr**i**chst), **e → ie** (sehen: du s**ie**hst), **a → ä** (fahren: du f**ä**hrst).", "Changement de voyelle seulement à **du** et **er/sie/es** : **e → i**, **e → ie**, **a → ä**."],
       ["**Wissen** (Fakten) und **kennen** (Personen, Orte): „Ich **weiß**, wo er wohnt. Ich **kenne** ihn.“ Wissen ist unregelmäßig: ich weiß, du weißt.", "**wissen** (faits) et **kennen** (personnes, lieux). « wissen » est irrégulier : ich weiß, du weißt."]
@@ -454,9 +454,9 @@ D.add({ id: "a1-satz", lv: "A1", t: ["Der Satz: Wortstellung, Fragen, Verneinung
     ]),
     D.tief(["Vertiefung: Satzbau im Detail", "Approfondissement : la construction de la phrase"], [
       ["Auf Position 1 kann fast alles stehen: Subjekt, Zeit, Ort, Objekt. Das Subjekt rutscht dann **hinter** das Verb: „Morgen **kommt** er.“", "En position 1 presque tout peut apparaître. Le sujet passe alors **après** le verbe."],
-      ["Reihenfolge im Mittelfeld: **te-ka-mo-lo** = **te**mporal (wann), **ka**usal (warum), **mo**dal (wie), **lo**kal (wo): „Ich fahre **morgen wegen der Arbeit mit dem Zug nach Berlin**.“", "Ordre : **te-ka-mo-lo** = temps, cause, manière, lieu."],
+      ["Reihenfolge im Mittelfeld: **te-ka-mo-lo** = **te**mporal (wann), **ka**usal (warum), **mo**dal (wie), **lo**kal (wo): „Ich fahre **morgen wegen der Arbeit mit dem Zug nach Berlin**.“", "Ordre au milieu de la phrase : **te-ka-mo-lo** = **te**mporal (quand), **ka**usal (pourquoi), **mo**dal (comment), **lo**kal (où) : « Ich fahre **morgen wegen der Arbeit mit dem Zug nach Berlin**. »"],
       ["Mit Modalverb: Das zweite Verb geht ans Satzende: „Ich **will** heute Deutsch **lernen**.“ Das nennt man **Satzklammer**.", "Avec un modal, le second verbe va en fin de phrase : « Ich **will** heute Deutsch **lernen**. » = **Satzklammer** (parenthèse de phrase)."],
-      ["**nicht** steht meist vor dem Teil, den man verneint, oder am Ende: „Ich komme heute **nicht**.“ / „Ich komme **nicht** heute, sondern morgen.“ **kein** ersetzt „ein“: „Ich habe **keinen** Hund.“", "**nicht** se place avant la partie niée ou à la fin. **kein** remplace « ein »."]
+      ["**nicht** steht meist vor dem Teil, den man verneint, oder am Ende: „Ich komme heute **nicht**.“ / „Ich komme **nicht** heute, sondern morgen.“ **kein** ersetzt „ein“: „Ich habe **keinen** Hund.“", "**nicht** se place le plus souvent devant l'élément nié, ou à la fin : « Ich komme heute **nicht**. » / « Ich komme **nicht** heute, sondern morgen. » **kein** remplace « ein » : « Ich habe **keinen** Hund. »"]
     ])
   ],
   x: [
@@ -530,8 +530,8 @@ D.add({ id: "a1-akkusativ", lv: "A1", t: ["Der Akkusativ", "L'accusatif"], s: ["
       ["Das Fragewort für den Akkusativ: **wen** (Personen) und **was** (Dinge). „Wen siehst du?“ – „Ich sehe den Mann.“", "Question à l'accusatif : **wen** (personnes), **was** (choses)."]
     ]),
     D.tief(["Vertiefung: Wann kommt der Akkusativ?", "Approfondissement : quand utilise-t-on l'accusatif ?"], [
-      ["Nach den meisten Verben: haben, sehen, kaufen, brauchen, suchen, essen, trinken, lieben, kennen … Das **direkte Objekt** steht im Akkusativ.", "Après la plupart des verbes : **l'objet direct** est à l'accusatif."],
-      ["Nach Präpositionen **durch, für, gegen, ohne, um**: „Das Geschenk ist **für** den Lehrer.“ Merke: **dfgou** (**d**urch, **f**ür, **g**egen, **o**hne, **u**m).", "Après les prépositions **durch, für, gegen, ohne, um**."],
+      ["Nach den meisten Verben: haben, sehen, kaufen, brauchen, suchen, essen, trinken, lieben, kennen … Das **direkte Objekt** steht im Akkusativ.", "Après la plupart des verbes : haben, sehen, kaufen, brauchen, suchen, essen, trinken, lieben, kennen … Le **complément d'objet direct** se met à l'accusatif."],
+      ["Nach Präpositionen **durch, für, gegen, ohne, um**: „Das Geschenk ist **für** den Lehrer.“ Merke: **dfgou** (**d**urch, **f**ür, **g**egen, **o**hne, **u**m).", "Après les prépositions **durch, für, gegen, ohne, um** : « Das Geschenk ist **für** den Lehrer. » Moyen mnémotechnique : **dfgou** (**d**urch, **f**ür, **g**egen, **o**hne, **u**m)."],
       ["**sein, werden, bleiben** haben **keinen** Akkusativ, sondern einen zweiten Nominativ: „Das ist **der** Mann.“ – nicht „den Mann“.", "**sein, werden, bleiben** n'ont **pas** d'accusatif, mais un second nominatif."],
       ["Zeitangaben stehen oft im Akkusativ: „Ich bleibe **einen Tag**.“ „**Jeden Morgen** trinke ich Kaffee.“", "Les expressions de temps sont souvent à l'accusatif : « Ich bleibe **einen Tag**. »"]
     ])

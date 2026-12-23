@@ -6,7 +6,7 @@ var I = WZ.lang === "en" ? 0 : 1;
 var DE = window.DE = { I: I, lessons: [] };
 /* Immersion: die Kurssprache selbst ist gewählt – keine Sprache der Muttersprache (Glossen, Übersetzungsspalten, Klammern) anzeigen */
 var IMM = WZ.lang === "en";
-var GLH = /^(Deutsch|German|Allemand|Französisch|Français|French|Bedeutung|Sens|Meaning)$/i;
+var GLH = /^(Germany|France|Deutschland|Frankreich|Deutsch|German|Allemand|Französisch|Français|French|Bedeutung|Sens|Meaning)$/i;
 var GLP = /\s*\((?:[^)]*[àâçéèêëîïôûùœ'’][^)]*|être|avoir|aller|venir|faire|dire|voir|savoir|pouvoir|vouloir|prendre|donner|parler|mettre|devoir|croire|boire|lire|écrire|partir|sortir|rester|tenir|apprendre|connaître|comprendre|attendre|ouvrir|vivre|suivre|rendre|mourir|naître|falloir|pleuvoir|plaire|valoir|recevoir|il y a|je|tu|il|elle|nous|vous|ils|elles|on)\)/gi;
 var FRW = /(^|[\s(«“„'’])(le|la|les|une|des|du|je|tu|il|elle|nous|vous|ils|elles|est|pas|ne|que|qui|où|au|aux|avec|pour|dans|sur|se|d'|l'|qu'|j'|n'|s'|c'|d’|l’)(?=[\s'’,.?!)]|$)/i;
 function isFr(c){ return false;
@@ -16,7 +16,29 @@ function noGl(c){ return IMM ? String(c).replace(GLP, "") : c; }
 var L = DE.L = function(de, fr, en){ return WZ.lang === "en" ? EN.ui2(de, fr, en) : WZ.lang === "fr" ? fr : de; };
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+
+/* Immersion Englisch: keine deutschen/französischen Reste, wenn Englisch Oberfläche und Kurssprache ist */
+var DEW2 = /\b(der|die|das|und|ist|nicht|ich|ein|eine|mit|für|von|zu|dem|auf|sich|auch|wird|sind|oder|aber|wenn|dass|kein|wir|zum|zur|wie|viel|macht|spät|wer|wo|bitte|ohne|sehr|bis|dann|früher|gesehen|habe)\b/gi;
+var FRW2 = /\b(le|la|les|une|des|est|je|tu|il|elle|nous|vous|pour|dans|avec|cette|qui|que|du|aux|sont|suis|frères|sœurs)\b/gi;
+function othStr(t){ t = String(t).replace(/\*/g, ""); if (/[äöüß]/i.test(t)) return true; var d = (t.match(DEW2) || []).length, f = (t.match(FRW2) || []).length; return d >= 2 || f >= 2 || (f >= 1 && /[àâçéèêëîïôûùœ]/i.test(t) && !/\bcafé\b/i.test(t)); }
+var OTHP = /^\s*(\*\*)?(Typical traps \(Germans?\)|A trap for German|Trap for German|Falle für|Typical traps)/i;
+var OTHS = /German says|German 'früher'|no du\/Sie|tu\/vous|for German speakers|for German and French|for German or French|German and French speakers|unlike German|„|«/i;
+function cleanEn(x){
+  if (OTHP.test(x)) return "";
+  x = x.replace(/,? and why English is not German or French/, "").replace(/ – and how it compares with Germany and France/, "");
+  x = x.replace(/\s*\((?:unlike German[^)]*|[^)]*\b(?:German|Deutsch)\b[^)]*['„“][^)]*)\)/gi, "").replace(/\s*[–—-]\s*no du\/Sie, no tu\/vous/g, "");
+  if (!OTHS.test(x) && !othStr(x)) return x;
+  var parts = x.split(/(?<=[.!?])\s+/);
+  if (parts.length < 2) return othStr(x) || OTHS.test(x) ? "" : x;
+  return parts.filter(function(q){ return !(OTHS.test(q) || othStr(q)); }).join(" ");
+}
+function othItem(it){
+  function bad(a){ var n = 0, f = 0; a.forEach(function(v){ v = P(v); if (typeof v === "string") { n++; if (othStr(v)) f++; } }); return n > 0 && f / n >= 0.5; }
+  if (it.k === "mc") return bad(it.o) || (typeof it.q === "string" && othStr(it.q));
+  if (it.k === "mat") return bad(it.p.map(function(x){ return x[1]; }));
+  return false;
+}
+var esc = function(s){ s = String(s == null ? "" : s); if (IMM) s = cleanEn(s); return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 function P(x){ return Array.isArray(x) ? x[I] : x; }
 function oth(x){ return x; }
 function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/\n/g, "<br>"); }
@@ -355,6 +377,7 @@ function lesson(id){
   var l = byId(id); if (!l) return home();
   if (l.locked) return lockPage(l);
   curL = l;
+  if (IMM && l.x && !l._imx) { l._imx = 1; l.x = l.x.map(function(g){ return { t: g.t, i: g.i.filter(function(it){ return !othItem(it); }) }; }).filter(function(g){ return g.i.length; }); }
   var v = lvInfo(l.lv), ls = lessonsOf(l.lv), ix = ls.indexOf(l), d = prog[l.id] || {}, total = countItems(l), correct = 0, answered = 0, voc = vocOf(l);
   root.innerHTML = crumb([[L("Englischkurs", "Cours d'anglais", "English course"), "#/"], [isRef(l.lv) ? v[1][I] : l.lv + " – " + v[1][I], "#/" + l.lv], [l.t[I]]]) +
     '<section class="lvhead bk" style="--lc:' + v[3] + '"><div class="kap">' + (isRef(l.lv) ? v[1][I] : L("Kapitel", "Chapitre", "Chapter") + ' ' + (ix + 1) + ' · ' + l.lv + ' – ' + v[1][I]) + '</div><h1>' + esc(l.t[I]) + '</h1><p>' + esc(P(l.s || "")) + '</p><div class="orn">❦</div></section>' +
@@ -416,7 +439,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/ec_", ver: "19", key: "ec-code", course: "en", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/ec_", ver: "22", key: "ec-code", course: "en", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/WIKoC", price: "14,99 €" }, a2: { url: "https://payhip.com/b/OPigM", price: "9,99 €" }, b1: { url: "https://payhip.com/b/07gJ8", price: "9,99 €" }, b2: { url: "https://payhip.com/b/KVMFP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/FcQtA", price: "9,99 €" }, alle: { url: "https://payhip.com/b/fjsSe", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

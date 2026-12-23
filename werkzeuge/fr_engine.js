@@ -17,7 +17,7 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 function P(x){ return Array.isArray(x) ? x[I] : x; }
-function oth(x){ if (Array.isArray(x)) return x.map(oth); if (typeof x !== "string" || WZ.lang !== "fr") return x; var parts = x.split(/(?<=[.!?])\s+/), keep = parts.filter(function(p){ return !/[Dd]eutsch|\bdt\.|[Aa]llemand|« *Ich/.test(p); }); if (keep.length === parts.length) return x; return keep.join(" ").replace(/^\s*(Und|Et)\s*:\s*/, "").replace(/^\*\*[^*]+:\*\*\s*/, ""); }
+function oth(x){ if (Array.isArray(x)) return x.map(oth); if (typeof x !== "string" || WZ.lang !== "fr") return x; var parts = x.split(/(?<=[.!?])(?<!\bvs\.)\s+/), keep = parts.filter(function(p){ return !/[Dd]eutsch|\bdt\.|[Aa]llemand|« *Ich/.test(p); }); if (keep.length === parts.length) return x; return keep.join(" ").replace(/^\s*(Und|Et)\s*:\s*/, "").replace(/^\*\*[^*]+:\*\*\s*/, ""); }
 function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/\n/g, "<br>"); }
 function plain(s){ return String(P(s) == null ? "" : P(s)).replace(/\*\*|\*|\{\{|\}\}/g, ""); }
 
@@ -355,6 +355,7 @@ function lesson(id){
   var l = byId(id); if (!l) return home();
   if (l.locked) return lockPage(l);
   curL = l;
+  if (IMM && l.x && !l._imx) { l._imx = 1; l.x = l.x.map(function(g){ return { t: g.t, i: g.i.filter(function(it){ return it.q !== "" && it.s !== ""; }) }; }).filter(function(g){ return g.i.length; }); }
   var v = lvInfo(l.lv), ls = lessonsOf(l.lv), ix = ls.indexOf(l), d = prog[l.id] || {}, total = countItems(l), correct = 0, answered = 0, voc = vocOf(l);
   root.innerHTML = crumb([[L("Französischkurs", "Cours de français"), "#/"], [isRef(l.lv) ? v[1][I] : l.lv + " – " + v[1][I], "#/" + l.lv], [l.t[I]]]) +
     '<section class="lvhead bk" style="--lc:' + v[3] + '"><div class="kap">' + (isRef(l.lv) ? v[1][I] : L("Kapitel", "Chapitre") + ' ' + (ix + 1) + ' · ' + l.lv + ' – ' + v[1][I]) + '</div><h1>' + esc(l.t[I]) + '</h1><p>' + esc(P(l.s || "")) + '</p><div class="orn">❦</div></section>' +
@@ -416,7 +417,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "23", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "27", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/3yem0", price: "14,99 €" }, a2: { url: "https://payhip.com/b/T8qjt", price: "9,99 €" }, b1: { url: "https://payhip.com/b/smPrZ", price: "9,99 €" }, b2: { url: "https://payhip.com/b/w3n1m", price: "9,99 €" }, c1: { url: "https://payhip.com/b/p1wNg", price: "9,99 €" }, alle: { url: "https://payhip.com/b/Jaw4F", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

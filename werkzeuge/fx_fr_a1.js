@@ -1,5 +1,6 @@
 // Französische Erklärungen für einzelne deutsche Texte (nur im Modus FR geladen)
-"wyq288":"→ Le vendredi avant Noël, Oratio et Lina vont au marché de Belleville.",if(window.EN&&EN.addFr)EN.addFr({
+if(window.EN&&EN.addFr)EN.addFr({
+"wyq288":"→ Le vendredi avant Noël, Oratio et Lina vont au marché de Belleville.",
 "wpd8kl":"Son",
 "67lry3":"**Élision** : devant une voyelle ou un h muet, le e/a tombe et une apostrophe apparaît : *je + aime = j'aime*, *le + ami = l'ami*, *la + école = l'école*, *ne + est = n'est*.",
 "11hork1":"j et g devant e/i sont sonores, comme dans « génie ».",
