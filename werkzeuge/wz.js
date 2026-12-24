@@ -41,16 +41,27 @@ window.WZ_posSave = function(){ try {
 (function(){ var p = null; try { p = JSON.parse(sessionStorage.getItem("wz-pos") || "null"); sessionStorage.removeItem("wz-pos"); } catch(e){}
   if (!p || p.h !== location.href.split("#")[0] + "#" + (location.hash||"")) return;
   try { history.scrollRestoration = "manual"; } catch(e){}
-  var tries = 0, last = -1, same = 0;
-  var iv = setInterval(function(){ tries++;
+  /* Die Seite baut sich nach dem Neuladen oft in Etappen auf (z. B. gesperrte Stufen: erst Sperrseite, dann nach dem Entschlüsseln die Lektion).
+     Darum wird die Position bei jeder größeren Änderung der Seitenhöhe neu gesetzt – bis zu 25 Sekunden oder bis du selbst scrollst. */
+  var tries = 0, last = -1, same = 0, done = false, ap = false, tgt = 0;
+  function stop(){ if (done) return; done = true; clearInterval(iv); ["wheel","touchstart","keydown","mousedown"].forEach(function(e){ window.removeEventListener(e, stop, true); }); }
+  ["wheel","touchstart","keydown","mousedown"].forEach(function(e){ window.addEventListener(e, stop, true); });
+  function ziel(){
     var hs = WZ_posHs(), n = hs.length, h = document.documentElement.scrollHeight;
+    if (p.i < 0 || !n) return p.i < 0 ? p.y : 0;
+    var i = Math.min(p.i, n - 1), a = hs[i].getBoundingClientRect().top + window.pageYOffset, b = i + 1 < n ? hs[i + 1].getBoundingClientRect().top + window.pageYOffset : h;
+    return a + p.f * (b - a);
+  }
+  var iv = setInterval(function(){ if (done) return; tries++;
+    var n = WZ_posHs().length, h = document.documentElement.scrollHeight;
     same = (h === last) ? same + 1 : 0; last = h;
-    if ((n >= 1 && same >= 3) || tries > 80) {
-      clearInterval(iv); var y = window.pageYOffset;
-      if (p.i < 0 || !hs.length) y = p.y * 0 + p.f * 0 + (p.i < 0 ? p.y : 0);
-      else { var i = Math.min(p.i, n - 1), a = hs[i].getBoundingClientRect().top + window.pageYOffset, b = i + 1 < n ? hs[i + 1].getBoundingClientRect().top + window.pageYOffset : h; y = a + p.f * (b - a); }
-      window.scrollTo(0, Math.max(0, y)); }
-  }, 60); })();
+    if (n >= 1 && same >= 2) {
+      var y = Math.max(0, ziel());
+      /* neu setzen, wenn sich die Seite aufgebaut hat oder die Seite selbst wieder nach oben gesprungen ist */
+      if (!ap || Math.abs(window.pageYOffset - y) > 6) { ap = true; tgt = y; window.scrollTo(0, y); }
+    }
+    if (tries > 200) stop();
+  }, 100); })();
 window.WZ = {
   t: function(de, fr, en){ return WZ.lang === "fr" ? fr : (WZ.lang === "en" && en != null ? en : de); },
   lang: (function(){ var l = null; try { l = localStorage.getItem("lang"); } catch(e){} if (l !== "de" && l !== "fr" && l !== "en") l = null; return l || ((navigator.language||"").indexOf("fr")===0 ? "fr" : "de"); })(),
