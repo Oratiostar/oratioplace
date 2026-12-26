@@ -114,11 +114,11 @@ D.add({ id: "a1-imperative", lv: "A1", t: ttl("Scones with Mrs Okafor: orders an
       tf(["Mrs Okafor writes the recipe on a card.", "Mrs Okafor schreibt das Rezept auf eine Karte.", "Mrs Okafor écrit la recette sur une carte."], true, ["Yes.", "Ja.", "Oui."])
     ]),
     xg(["Imperative", "Imperativ", "Impératif"], [
-      gap("___ the flour in the bowl. (put)", "Put", pr("base verb.", "Grundverb.", "verbe de base.")),
+      gap("___ the flour in the bowl. (put/puts/putting)", "Put", pr("base verb.", "Grundverb.", "verbe de base.")),
       gap("___ use a spoon! (negative)", "Don't", pr("don't + verb.", "don't + Verb.", "don't + verbe.")),
       gap("___ have a cup of tea. (together)", "Let's", pr("let's = together.", "let's = gemeinsam.", "let's = ensemble.")),
       gap("___ give me the recipe. (polite)", "Please", pr("polite word.", "höfliches Wort.", "mot poli.")),
-      gap("___ the oven door for fifteen minutes. (don't open)", "Don't open", pr("don't + base verb.", "don't + Grundverb.", "don't + verbe de base.")),
+      gap("___ the oven door for fifteen minutes. (don't open/doesn't open/not open)", "Don't open", pr("don't + base verb.", "don't + Grundverb.", "don't + verbe de base.")),
       mc(["Which sentence is correct?", "Welcher Satz ist richtig?", "Quelle phrase est correcte ?"], ["You close the door.", "Close the door.", "Closes the door.", "To close the door."], 1, ["base verb.", "Grundverb.", "verbe de base."]),
       mc(["“Let's go!” means …", "„Let's go!“ bedeutet …", "« Let's go ! » veut dire …"], ["Leave me alone", "Let us go together", "He goes", "Don't go"], 1, ["let's = let us.", "let's = lasst uns.", "let's = allons-y."])
     ])

@@ -320,15 +320,19 @@ function vocOf(l){ var o = []; (l.b || []).forEach(function(b){ if (b.t === "voc
 
 /* ---------- Übungen ---------- */
 /* Verrät der Hinweis in Klammern die Antwort, wird er entfernt und die Lücke wird zur Auswahl (Wortbank). */
+/* Texte auf Knöpfen und Lösungen: unverändert anzeigen (die Sprach-Bereinigung darf keine Antwort leeren) */
+function escR(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtR(s){ return escR(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>"); }
 function prepGaps(l){
-  if (l._pg) return; l._pg = 1;
+  if (l._pg) return; l._pg = 1; gapFix(l);
   var pool = [], gaps = [];
   function splitH(t){ return String(t).replace(/\?\s*$/, "").split(/\s*(?:\/|…|,|\.\.\.|\boder\b|\bou\b|\bor\b)\s*/).map(function(x){ return x.trim().replace(/\?$/, ""); }).filter(Boolean); }
-  (l.x || []).forEach(function(g){ g.i.forEach(function(it){ if (it.k !== "gap") return; if (it.n) return; var m = /\s*\(([^)]*)\)\s*$/.exec(it.s); if (!m) { if (it.c) gaps.push({ it: it, g: g }); return; }
+  (l.x || []).forEach(function(g){ g.i.forEach(function(it){ if (it.k !== "gap") return; var m = /\s*\(([^)]*)\)\s*$/.exec(it.s); if (!m) { if (it.c) gaps.push({ it: it, g: g }); return; }
     var raw = splitH(m[1]), hints = raw.map(norm), ans = it.a.map(function(a){ return norm(a.split("|")[0]); });
     /* 1) Der Hinweis nennt selbst die Auswahl (das/dass, ß oder ss, der/dem): genau diese Wörter werden zur Auswahl, Groß-/Kleinschreibung und ß/ss zählen. */
-    var araw = /[,;:!=…]|\.\.\./.test(m[1]) ? [] : String(m[1]).replace(/\?\s*$/, "").split(/\s*(?:\/|\boder\b|\bou\b|\bor\b)\s*/).map(function(x){ return x.trim(); }).filter(Boolean), seen = {}, alt = araw.filter(function(w){ var k = w.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+    var araw = /[,;:!=…]|\.\.\./.test(m[1]) ? [] : String(m[1]).replace(/\?\s*$/, "").split(/\s*(?:\/|\boder\b|\bou\b|\bor\b)\s*/).map(function(x){ return x.trim(); }).filter(Boolean), seen = {}, alt = araw.filter(function(w){ var k = w; if (seen[k]) return false; seen[k] = 1; return true; });
     if (alt.length >= 2 && alt.length <= 4 && ans.every(function(a){ return alt.some(function(w){ return norm(w) === a; }); })) { it.s = it.s.slice(0, m.index); it._alt = alt; return; }
+    if (it.n) return;
     /* 2) Der Hinweis ist genau die Lösung: Hinweis entfernen, Wortbank aus anderen Lösungen dieser Lektion. */
     if (!hints.some(function(h){ return ans.indexOf(h) >= 0; })) { if (it.c) gaps.push({ it: it, g: g }); return; }
     it._s0 = it.s; it.s = it.s.slice(0, m.index); gaps.push({ it: it, g: g }); }); });
@@ -346,12 +350,21 @@ function prepGaps(l){
     /* Zu wenig Auswahl (weniger als 3 Wörter): keine Wortbank, die Lücke bleibt zum Selbstschreiben (mit Hinweis, falls es einen gab). */
     if (o.it._o.some(function(a){ return a.length < 3; })) { delete o.it._o; if (o.it._s0) o.it.s = o.it._s0; } });
 }
+/* Satz bauen: Groß-/Kleinschreibung und Abstände vor Satzzeichen zählen nicht, nur die Reihenfolge der Wörter. */
+function ordS(s){ return String(s).replace(/\s+([.,!?;:…])/g, "$1").replace(/(['’])\s+/g, "$1"); }
+function ordN(s){ return String(s).toLowerCase().replace(/[’]/g, "'").replace(/[.,!?;:…„“"«»]/g, "").replace(/(')\s+/g, "$1").replace(/\s+/g, " ").trim(); }
+/* Lücken aufbereiten: mehrere richtige Antworten für EINE Lücke gelten alle; fehlt die Lücke im Text, wird sie ergänzt. */
+function gapFix(l){ (l.x || []).forEach(function(g){ g.i.forEach(function(it){ if (it.k !== "gap" || it._gf) return; it._gf = 1; var n = it.s.split("___").length - 1;
+  if (!n) { var m = /\s*\([^)]*\)\s*$/.exec(it.s); it.s = m && !/:\s*$/.test(it.s) ? it.s.slice(0, m.index) + " ___" + it.s.slice(m.index) : it.s + " ___"; n = 1; }
+  if (n > it.a.length && it.s.indexOf("  →  ") > 0) { var ax = it.s.lastIndexOf("  →  "); if (it.s.slice(ax).split("___").length - 1 >= it.a.length) { it.s = it.s.slice(0, ax).replace(/___/g, "…") + it.s.slice(ax); n = it.s.split("___").length - 1; } }
+  if (n > 1 && it.a.length === 1) { it.s = it.s.replace(/___(\s+___)+/g, "___"); n = it.s.split("___").length - 1; }
+  if (n === 1 && it.a.length > 1) it.a = [it.a.join("|")]; }); }); }
 function exItem(it, done){
   var el = document.createElement("div"); el.className = "ei"; var fin = false;
   function res(ok, fb){ if (fin) return; fin = true; el.classList.add(ok ? "ok" : "bad"); done(ok); }
   function fbox(ok, extra){ var f = el.querySelector(".fb"); f.className = "fb " + (ok ? "ok" : "bad"); f.innerHTML = (ok ? "✓ " + L("Richtig!", "Correct !") : "✗ " + L("Leider falsch.", "Pas tout à fait.")) + (extra ? " " + extra : "") + (it.e ? '<div class="why">' + fmt(it.e) + '</div>' : ""); }
   if (it.k === "mc") {
-    el.innerHTML = '<div class="q">' + fmt(it.q) + '</div><div class="opts">' + it.o.map(function(o, i){ return '<button type="button" class="opt" data-i="' + i + '">' + fmt(o) + '</button>'; }).join("") + '</div><div class="fb"></div>';
+    el.innerHTML = '<div class="q">' + fmt(it.q) + '</div><div class="opts">' + it.o.map(function(o, i){ return '<button type="button" class="opt" data-i="' + i + '">' + fmtR(o) + '</button>'; }).join("") + '</div><div class="fb"></div>';
     $$(".opt", el).forEach(function(b){ b.onclick = function(){ if (fin) return; var i = +b.getAttribute("data-i"), ok = i === it.a; $$(".opt", el).forEach(function(x, j){ x.disabled = true; if (j === it.a) x.classList.add("right"); }); if (!ok) b.classList.add("wrong"); fbox(ok); res(ok); }; });
   } else if (it.k === "gap") {
     var parts = it.s.split("___"), n = parts.length - 1, h = "";
@@ -363,7 +376,7 @@ function exItem(it, done){
       ins.forEach(function(sl){ sl.value = ""; sl.onkeydown = null; });
       var drawBank = function(){
         if (fin) return; ins.forEach(function(b, k){ b.classList.toggle("act", k === act); });
-        gb.innerHTML = it._o[act].map(function(o){ return '<button type="button" class="wd">' + esc(o) + '</button>'; }).join("");
+        gb.innerHTML = it._o[act].map(function(o){ return '<button type="button" class="wd">' + escR(o) + '</button>'; }).join("");
         $$(".wd", gb).forEach(function(c, k){ c.onclick = function(){ if (fin) return; var w = it._o[act][k]; ins[act].value = w; ins[act].textContent = w; ins[act].classList.add("filled");
           var nx = -1; ins.forEach(function(b, q){ if (nx < 0 && !b.value) nx = q; }); if (nx >= 0) act = nx; drawBank(); }; });
       };
@@ -374,26 +387,26 @@ function exItem(it, done){
       if (fin) return; var all = true;
       ins.forEach(function(inp, i){ var ok = it.a[i].split("|").some(function(a){ return it._alt ? a.trim() === String(inp.value).trim() : norm(a) === norm(inp.value); }); inp.classList.add(ok ? "ok" : "bad"); if (!ok) { all = false; } inp.readOnly = true; inp.disabled = true; });
       $(".chk", el).disabled = true; if (it._o) { var gb2 = $(".gbank", el); if (gb2) gb2.style.display = "none"; ins.forEach(function(b){ b.classList.remove("act"); }); }
-      fbox(all, all ? "" : "<br>" + L("Richtig wäre: ", "Réponse attendue : ") + '<b>' + it.a.map(function(a){ return esc(a.split("|")[0]); }).join(" · ") + '</b>'); res(all);
+      fbox(all, all ? "" : "<br>" + L("Richtig wäre: ", "Réponse attendue : ") + '<b>' + it.a.map(function(a){ return escR(a.split("|")[0]); }).join(" · ") + '</b>'); res(all);
     }
     $(".chk", el).onclick = check; ins.forEach(function(inp){ inp.onkeydown = function(e){ if (e.key === "Enter") { e.preventDefault(); var k = ins.indexOf(inp); if (k < ins.length - 1) ins[k + 1].focus(); else check(); } }; });
   } else if (it.k === "ord") {
     var words = shuffle(it.w.map(function(w, i){ return { w: w, i: i }; })), line = [];
     el.innerHTML = '<div class="q">' + L("Bilde einen Satz:", "Forme une phrase :") + '</div><div class="ans" aria-live="polite"></div><div class="bank"></div><div class="row"><button type="button" class="btn sm chk">' + L("Prüfen", "Vérifier") + '</button><button type="button" class="btn sm rst">' + L("Zurück", "Effacer") + '</button></div><div class="fb"></div>';
     function draw(){
-      $(".ans", el).innerHTML = line.map(function(x, k){ return '<button type="button" class="wd" data-k="' + k + '">' + esc(x.w) + '</button>'; }).join("") || '<span class="muted">' + L("Tippe die Wörter in der richtigen Reihenfolge an.", "Touche les mots dans le bon ordre.") + '</span>';
-      $(".bank", el).innerHTML = words.map(function(x, k){ return '<button type="button" class="wd" data-k="' + k + '">' + esc(x.w) + '</button>'; }).join("");
+      $(".ans", el).innerHTML = line.map(function(x, k){ return '<button type="button" class="wd" data-k="' + k + '">' + escR(x.w) + '</button>'; }).join("") || '<span class="muted">' + L("Tippe die Wörter in der richtigen Reihenfolge an.", "Touche les mots dans le bon ordre.") + '</span>';
+      $(".bank", el).innerHTML = words.map(function(x, k){ return '<button type="button" class="wd" data-k="' + k + '">' + escR(x.w) + '</button>'; }).join("");
       $$(".ans .wd", el).forEach(function(b){ b.onclick = function(){ if (fin) return; words.push(line.splice(+b.getAttribute("data-k"), 1)[0]); draw(); }; });
       $$(".bank .wd", el).forEach(function(b){ b.onclick = function(){ if (fin) return; line.push(words.splice(+b.getAttribute("data-k"), 1)[0]); draw(); }; });
     }
     draw();
     $(".rst", el).onclick = function(){ if (fin) return; words = words.concat(line); line = []; draw(); };
-    $(".chk", el).onclick = function(){ if (fin || !line.length) return; var s = line.map(function(x){ return x.w; }).join(" "), ok = it.a.some(function(a){ return a === s; }); $(".chk", el).disabled = true; $(".rst", el).disabled = true; fbox(ok, ok ? "" : "<br>" + L("Richtig wäre: ", "Réponse attendue : ") + '<b>' + esc(it.a[0]) + '</b>'); res(ok); };
+    $(".chk", el).onclick = function(){ if (fin || !line.length) return; var s = line.map(function(x){ return x.w; }).join(" "), ok = it.a.some(function(a){ return ordN(a) === ordN(s); }); $(".chk", el).disabled = true; $(".rst", el).disabled = true; fbox(ok, ok ? "" : "<br>" + L("Richtig wäre: ", "Réponse attendue : ") + '<b>' + escR(ordS(it.a[0])) + '</b>'); res(ok); };
   } else if (it.k === "mat") {
     var Ls = shuffle(it.p.map(function(x, i){ return { t: x[0], i: i }; })), Rs = shuffle(it.p.map(function(x, i){ return { t: P(x[1]), i: i }; })), sel = null, got = 0, miss = 0;
     el.innerHTML = '<div class="q">' + L("Ordne zu:", "Associe :") + '</div><div class="mt"><div class="mc l"></div><div class="mc r"></div></div><div class="fb"></div>';
-    Ls.forEach(function(x){ var b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.innerHTML = fmt(x.t); b.setAttribute("data-i", x.i); $(".l", el).appendChild(b); });
-    Rs.forEach(function(x){ var b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.innerHTML = fmt(x.t); b.setAttribute("data-i", x.i); $(".r", el).appendChild(b); });
+    Ls.forEach(function(x){ var b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.innerHTML = fmtR(x.t); b.setAttribute("data-i", x.i); $(".l", el).appendChild(b); });
+    Rs.forEach(function(x){ var b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.innerHTML = fmtR(x.t); b.setAttribute("data-i", x.i); $(".r", el).appendChild(b); });
     $$(".mi", el).forEach(function(b){ b.onclick = function(){
       if (b.classList.contains("fix") || fin) return;
       var side = b.parentNode.classList.contains("l") ? "l" : "r";
@@ -401,12 +414,15 @@ function exItem(it, done){
       if (!sel) { sel = { b: b, side: side }; b.classList.add("sel"); return; }
       var a = sel.b, same = a.getAttribute("data-i") === b.getAttribute("data-i");
       a.classList.remove("sel");
+      if (!same) { var lb = side === "r" ? a : b, rb = side === "r" ? b : a, rw = $('.r .mi[data-i="' + lb.getAttribute("data-i") + '"]', el), lw = $('.l .mi[data-i="' + rb.getAttribute("data-i") + '"]', el);
+        if (rw && rw.innerHTML === rb.innerHTML) { rw.setAttribute("data-i", rb.getAttribute("data-i")); rb.setAttribute("data-i", lb.getAttribute("data-i")); same = true; }
+        else if (lw && lw.innerHTML === lb.innerHTML) { lw.setAttribute("data-i", lb.getAttribute("data-i")); lb.setAttribute("data-i", rb.getAttribute("data-i")); same = true; } }
       if (same) { a.classList.add("fix"); b.classList.add("fix"); got++; if (got === it.p.length) { fbox(miss === 0); res(miss === 0); } }
       else { miss++; a.classList.add("shake"); b.classList.add("shake"); setTimeout(function(){ a.classList.remove("shake"); b.classList.remove("shake"); }, 400); }
       sel = null;
     }; });
   } else if (it.k === "hoer") {
-    el.innerHTML = '<div class="q">🎧 ' + L("Hör zu und antworte.", "Écoute et réponds.") + ' <button type="button" class="btn sm hpl">▶ ' + L("Anhören", "Écouter") + '</button></div><div class="q">' + fmt(it.q) + '</div><div class="opts">' + it.o.map(function(o, i){ return '<button type="button" class="opt" data-i="' + i + '">' + fmt(o) + '</button>'; }).join("") + '</div><div class="fb"></div>';
+    el.innerHTML = '<div class="q">🎧 ' + L("Hör zu und antworte.", "Écoute et réponds.") + ' <button type="button" class="btn sm hpl">▶ ' + L("Anhören", "Écouter") + '</button></div><div class="q">' + fmt(it.q) + '</div><div class="opts">' + it.o.map(function(o, i){ return '<button type="button" class="opt" data-i="' + i + '">' + fmtR(o) + '</button>'; }).join("") + '</div><div class="fb"></div>';
     $(".hpl", el).onclick = function(){ say(it.s); };
     $$(".opt", el).forEach(function(b){ b.onclick = function(){ if (fin) return; var i = +b.getAttribute("data-i"), ok = i === it.a; $$(".opt", el).forEach(function(x, j){ x.disabled = true; if (j === it.a) x.classList.add("right"); }); if (!ok) b.classList.add("wrong"); fbox(ok, '<div class="why">' + L("Text: ", "Texte : ") + '<i>' + fmt(it.s) + '</i></div>'); res(ok); }; });
   } else if (it.k === "diktat") {
@@ -416,10 +432,10 @@ function exItem(it, done){
   } else if (it.k === "sort") {
     var sw = shuffle(it.w.map(function(w, i){ return { w: w[0], c: w[1], i: i }; })), sel2 = null, left = it.w.length, miss2 = 0;
     el.innerHTML = '<div class="q">🗂 ' + L("Sortiere: Tippe ein Wort an, dann die passende Gruppe.", "Trie : touche un mot, puis le bon groupe.") + '</div><div class="sbank"></div><div class="scats">' + it.c.map(function(c, i){ return '<div class="scat" data-c="' + i + '"><button type="button" class="sch">' + fmt(c) + '</button><div class="sin"></div></div>'; }).join("") + '</div><div class="fb"></div>';
-    function drawS(){ $(".sbank", el).innerHTML = sw.map(function(x, k){ return '<button type="button" class="wd' + (sel2 === k ? " sel" : "") + '" data-k="' + k + '">' + fmt(x.w) + '</button>'; }).join("");
+    function drawS(){ $(".sbank", el).innerHTML = sw.map(function(x, k){ return '<button type="button" class="wd' + (sel2 === k ? " sel" : "") + '" data-k="' + k + '">' + fmtR(x.w) + '</button>'; }).join("");
       $$(".sbank .wd", el).forEach(function(b){ b.onclick = function(){ if (fin) return; sel2 = +b.getAttribute("data-k"); drawS(); }; }); }
     $$(".scat", el).forEach(function(cd){ $(".sch", cd).onclick = function(){ if (fin || sel2 === null) return; var x = sw[sel2], ci = +cd.getAttribute("data-c");
-      if (x.c === ci) { var s = document.createElement("span"); s.className = "wd fixd"; s.innerHTML = fmt(x.w); $(".sin", cd).appendChild(s); sw.splice(sel2, 1); sel2 = null; left--; drawS(); if (!left) { fbox(miss2 === 0); res(miss2 === 0); } }
+      if (x.c === ci) { var s = document.createElement("span"); s.className = "wd fixd"; s.innerHTML = fmtR(x.w); $(".sin", cd).appendChild(s); sw.splice(sel2, 1); sel2 = null; left--; drawS(); if (!left) { fbox(miss2 === 0); res(miss2 === 0); } }
       else { miss2++; cd.classList.add("shake"); setTimeout(function(){ cd.classList.remove("shake"); }, 400); } }; });
     drawS();
   }
@@ -452,11 +468,22 @@ function searchText(l){
   var tt = l.t[0] + " " + l.t[1] + " " + (l.s ? l.s[0] + " " + l.s[1] : "") + " " + t.join(" ");
   return l._s = fold(tt);
 }
+/* Wort-Treffer: zeigt das gesuchte Wort selbst mit Bedeutung/Beispiel und Kapitel – nicht nur Kapitel-Titel. */
+function wordHits(q){
+  var A = [], seen = {}; function tok(c){ return fold(plain(P(c))).split(/[^a-z0-9'’-]+/); }
+  function hit(c){ var t = fold(plain(P(c))); return q.indexOf(" ") > 0 ? (t.indexOf(q) >= 0 ? 1 : 0) : (tok(c).indexOf(q) >= 0 ? 2 : (q.length > 3 && tok(c).some(function(x){ return x.indexOf(q) === 0; }) ? 1 : 0)); }
+  DE.lessons.forEach(function(l){ if (l.locked) return; (l.b || []).forEach(function(b){ if (!b || !/^(voc|bw|tb|gl)$/.test(b.t)) return; b.r.forEach(function(r){
+    if (!Array.isArray(r)) return; var w = b.t === "bw" ? r[1] : r[0], m = b.t === "bw" ? r[3] : r[1], e = b.t === "bw" ? "" : r[2], s = Math.max(hit(w) * 2, I && m && (b.t !== "tb") ? hit(m) * 2 - 1 : 0, b.t === "tb" && m ? hit(m) : 0); if (!s) return;
+    var a = plain(P(w)), k = fold(a); if (!a || a.length > 90 || seen[k]) return; seen[k] = 1;
+    var g = b.t === "tb" ? plain(P(m || "")) : (I ? plain(P(m || "")) : ""), x = plain(P(e || "")); if (x.length > 110) x = ""; if (g.length > 110) g = "";
+    A.push({ s: s + (b.t === "tb" ? 0 : 1), h: '<li><a href="#/l/' + l.id + '">' + badge(l.lv) + '<span><b>' + esc(a) + '</b>' + (g ? ' – ' + esc(g) : '') + (x ? '<br><i>' + esc(x) + '</i>' : '') + '<br><small>→ ' + esc(P(l.t)) + '</small></span></a></li>' }); }); }); });
+  A.sort(function(a, b){ return b.s - a.s; }); return A.slice(0, 12).map(function(x){ return x.h; }).join("");
+}
 function search(q){
   var out = $("#dSR"); q = fold(q.trim()); if (q.length < 2) { out.innerHTML = ""; return; }
   var ws = q.split(/\s+/), hits = DE.lessons.filter(function(l){ var s = searchText(l); return ws.every(function(w){ return s.indexOf(w) >= 0; }); });
   hits.sort(function(a, b){ var ta = fold(a.t[0] + a.t[1]).indexOf(ws[0]) >= 0 ? 0 : 1, tb = fold(b.t[0] + b.t[1]).indexOf(ws[0]) >= 0 ? 0 : 1; return ta - tb; });
-  out.innerHTML = hits.length ? '<ul class="hits">' + hits.slice(0, 30).map(function(l){ return '<li><a href="#/l/' + l.id + '">' + badge(l.lv) + '<span><b>' + esc(l.t[I]) + '</b><br><small>' + esc(P(l.s || "")) + '</small></span></a></li>'; }).join("") + '</ul>' : '<p class="muted">' + L("Nichts gefunden.", "Rien trouvé.") + '</p>';
+  var wh = wordHits(q); out.innerHTML = (wh ? '<h4 style="margin:12px 0 4px">' + (WZ.lang === "fr" ? "Mots" : WZ.lang === "en" ? "Words" : "Wörter") + '</h4><ul class="hits">' + wh + '</ul>' : "") + (wh && hits.length ? '<h4 style="margin:12px 0 4px">' + (WZ.lang === "fr" ? "Chapitres" : WZ.lang === "en" ? "Chapters" : "Kapitel") + '</h4>' : "") + (hits.length ? '<ul class="hits">' + hits.slice(0, 30).map(function(l){ return '<li><a href="#/l/' + l.id + '">' + badge(l.lv) + '<span><b>' + esc(l.t[I]) + '</b><br><small>' + esc(P(l.s || "")) + '</small></span></a></li>'; }).join("") + '</ul>' : wh ? "" : '<p class="muted">' + L("Nichts gefunden.", "Rien trouvé.") + '</p>' );
 }
 
 function level(k){
@@ -536,7 +563,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "30", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "31", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/12yXc", price: "14,99 €" }, a2: { url: "https://payhip.com/b/UO5mh", price: "9,99 €" }, b1: { url: "https://payhip.com/b/yId6z", price: "9,99 €" }, b2: { url: "https://payhip.com/b/3w6NP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/kF2E3", price: "9,99 €" }, alle: { url: "https://payhip.com/b/5K0f8", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

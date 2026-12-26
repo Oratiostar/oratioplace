@@ -1,3 +1,4 @@
+(function(){var E=window.EN;if(!E)return;E.addFr({"1thlth7":"be- est toujours inséparable.","1dxzr7d":"Ich fahre ___ dem Zug. (moyen de transport)","m1p5sm":"Wir ___ gern die Speisekarte. (haben, poli)","1qlaen4":"wir hätten gern = commander poliment."});E.add({"1thlth7":"be- is always inseparable.","1dxzr7d":"Ich fahre ___ dem Zug. (means of transport)","m1p5sm":"Wir ___ gern die Speisekarte. (haben, polite)","1qlaen4":"wir hätten gern = ordering politely."});})();
 // Deutschkurs A1 – Teil 2 (Lektionen 8–14)
 (function(){
 var D = DE, p = D.p, h = D.h, tip = D.tip, warn = D.warn, ul = D.ul, tb = D.tb, ex = D.ex, voc = D.voc, dlg = D.dlg, mc = D.mc, gap = D.gap, ord = D.ord, mat = D.mat, xg = D.xg, story = D.story, gl = D.gl, tf = D.tf, gc = D.gc, gn = D.gn;
@@ -60,7 +61,7 @@ D.add({ id: "a1-possessiv", lv: "A1", t: ["Familie und Possessivartikel", "La fa
       mat([["ich", "mein"], ["du", "dein"], ["wir", "unser"], ["ihr", "euer"], ["Sie (höflich)", "Ihr"]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
-      gn("Ich liebe ___ Frau. (Possessiv, er → sie gehört ihm)", "seine", "Besitzer er → sein-, Frau feminin → seine."),
+      gn("Paul und ___ Frau wohnen in Passau. (er)", "seine", "Besitzer er → sein-, Frau feminin → seine."),
       gn("Das ist ___ Haus. (wir; neutrum)", "unser", "Neutrum Nominativ: keine Endung."),
       gn("Wo sind ___ Kinder? (ihr, Plural)", "eure", "euer + e: eure Kinder."),
       mc("Welche Schreibung ist richtig?", ["Oratio's Auto", "Oratios Auto", "Oratioes Auto"], 1, "Kein Apostroph beim Genitiv-s."),
@@ -198,7 +199,7 @@ D.add({ id: "a1-trennbar", lv: "A1", t: ["Trennbare Verben und Alltag", "Verbes 
       gn("Ich ___ um 6 Uhr auf. (ich, Präsens)", "stehe", "Verb auf Position 2: Ich stehe um 6 Uhr auf."),
       gn("einkaufen → Ich habe gestern ___. (Partizip II)", "eingekauft", "ein + ge + kauft."),
       ord(["Der", "Zug", "fährt", "um", "acht", "ab."], "Der Zug fährt um acht ab."),
-      mc("Welches Verb ist untrennbar?", ["ankommen", "verstehen", "einsteigen"], 1, "ver- ist immer untrennbar."),
+      mc("Welches Verb ist untrennbar?", ["ankommen", "bezahlen", "einsteigen"], 1, "be- ist immer untrennbar."),
       mc("Wie bildet man das Partizip II von „anrufen“?", ["geanrufen", "angerufen", "angerufet"], 1, "an + ge + rufen.")
     ])
   ] });
@@ -248,7 +249,7 @@ D.add({ id: "a1-imperativ", lv: "A1", t: ["Imperativ und höfliche Bitten", "Imp
       mc(["Du sprichst zu einem Freund: „___ bitte langsamer!“", "Tu parles à un ami : « ___ bitte langsamer ! »"], ["Sprechen Sie", "Sprich", "Sprecht", "Sprechst"], 1, "du → Sprich (e→i bleibt)."),
       mc(["Du sprichst zu deiner Chefin: „___ bitte Platz!“", "Tu parles à ta cheffe : « ___ bitte Platz ! »"], ["Nehmt", "Nimm", "Nehmen Sie", "Nehm"], 2, "höflich → Nehmen Sie."),
       mc(["Du sprichst zu drei Kindern: „___ leise!“", "Tu parles à trois enfants : « ___ leise ! »"], ["Sei", "Seid", "Sind", "Seien Sie"], 1, "ihr → Seid."),
-      mc(["Was ist die du-Form von fahren?", "Quelle est la forme du de fahren ?"], ["Fähr!", "Fahr!", "Fährst!", "Fahre!"], 1, "a→ä fällt im Imperativ weg: Fahr!")
+      mc(["Was ist die du-Form von fahren?", "Quelle est la forme du de fahren ?"], ["Fähr!", "Fahr!", "Fährst!", "Fahren!"], 1, "a→ä fällt im Imperativ weg: Fahr!")
     ]),
     xg("Schreib selbst den Imperativ", "Écris toi-même l'impératif", [
       gn("(lesen, du) ___ das Buch!", "Lies", "lesen → Lies!"),
@@ -256,9 +257,9 @@ D.add({ id: "a1-imperativ", lv: "A1", t: ["Imperativ und höfliche Bitten", "Imp
       gn("(kommen, ihr) ___ schnell!", "Kommt", "ihr → Kommt!")
     ]),
     xg("Bau den Satz", "Construis la phrase", [
-      ord(["Setzen", "Sie", "sich", "bitte."], "Setzen Sie sich bitte."),
+      ord(["Setzen", "Sie", "sich", "bitte."], ["Setzen Sie sich bitte.", "Bitte setzen Sie sich."]),
       ord(["Sprechen", "Sie", "bitte", "langsamer."], "Sprechen Sie bitte langsamer."),
-      ord(["Macht", "bitte", "die", "Tür", "zu!"], "Macht bitte die Tür zu!")
+      ord(["Macht", "bitte", "die", "Tür", "zu!"], ["Macht bitte die Tür zu!", "Macht die Tür bitte zu!"])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       gn("Sprechen → ___ bitte langsamer! (du)", "Sprich", "e → i bleibt im Imperativ."),
@@ -319,7 +320,7 @@ D.add({ id: "a1-praep", lv: "A1", t: ["Wichtige Präpositionen: Ort, Zeit, Richt
     xg("wo – woher – wohin: Wähle", "wo – woher – wohin : choisis", [
       mc(["„Ich gehe ___ Arzt.“", "« Ich gehe ___ Arzt. »"], ["zum", "beim", "vom", "im"], 0, "Richtung zu einer Person: zum Arzt."),
       mc(["„Ich bin ___ Arzt.“", "« Ich bin ___ Arzt. »"], ["zum", "beim", "vom", "ins"], 1, "Ort bei einer Person: beim Arzt."),
-      mc(["„Er kommt ___ Arzt.“", "« Er kommt ___ Arzt. »"], ["zum", "beim", "vom", "im"], 2, "Herkunft von einer Person: vom Arzt."),
+      mc(["„Er war beim Arzt. Jetzt kommt er ___ Arzt zurück.“", "« Er war beim Arzt. Jetzt kommt er ___ Arzt zurück. »"], ["zum", "beim", "vom", "im"], 2, "Herkunft von einer Person: vom Arzt."),
       mc(["Wohin? Ich gehe ___ Hause.", "Wohin ? Ich gehe ___ Hause."], ["zu", "nach", "in", "an"], 1, "nach Hause (Richtung), zu Hause (Ort).")
     ]),
     xg("Schreib selbst die Präposition", "Écris toi-même la préposition", [
@@ -328,7 +329,7 @@ D.add({ id: "a1-praep", lv: "A1", t: ["Wichtige Präpositionen: Ort, Zeit, Richt
       gn("Er arbeitet ___ 9 ___ 17 Uhr.", ["von", "bis"], "Zeitraum → von … bis.")
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
-      gn("Ich fahre ___ dem Zug. (Dativ-Präposition: avec)", "mit", "mit + Dativ."),
+      gn("Ich fahre ___ dem Zug. (Verkehrsmittel)", "mit", "mit + Dativ."),
       gn("Das Geschenk ist ___ dich. (Akkusativ: pour)", "für", "für + Akkusativ."),
       mc("Ich gehe ___ Küche.", ["in der", "in die", "in den"], 1, "wohin? → in die (Akkusativ)."),
       mc("Ich bin ___ Küche.", ["in der", "in die", "in das"], 0, "wo? → in der (Dativ)."),
@@ -396,7 +397,7 @@ D.add({ id: "a1-essen", lv: "A1", t: ["Essen, Einkaufen und Restaurant", "Manger
       mat([["der Apfel", ["Obst", "fruit"]], ["die Kartoffel", ["Gemüse", "légume"]], ["der Käse", ["Milchprodukt", "produit laitier"]], ["das Schnitzel", ["Fleisch", "viande"]], ["der Kaffee", ["Getränk", "boisson"]]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
-      gn("Ich ___ gern einen Kaffee. (höflich bestellen, Konjunktiv II von „haben“)", "hätte", "ich hätte gern = höflich bestellen."),
+      gn("Wir ___ gern die Speisekarte. (haben, höflich)", "hätten", "wir hätten gern = höflich bestellen."),
       gn("Zwei ___ Äpfel, bitte! (Maßeinheit, 1000 g, ohne Plural)", "Kilo", "Nach Maßeinheiten kein Plural."),
       mc("Der Kellner fragt „Zusammen oder getrennt?“. Er will wissen …", ["ob du zusammen isst", "ob ihr gemeinsam oder einzeln zahlt", "ob du drinnen oder draußen sitzt"], 1, "Rechnung teilen."),
       mc("Wie viel ist ein Pfund?", ["250 g", "500 g", "1000 g"], 1, "1 Pfund = 500 g."),

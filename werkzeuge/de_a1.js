@@ -488,7 +488,7 @@ D.add({ id: "a1-satz", lv: "A1", t: ["Der Satz: Wortstellung, Fragen, Verneinung
       gc("___ lernst du Deutsch? – Weil ich in Berlin arbeite.", "Warum", "Grund → warum.")
     ]),
     xg("Verständnis", "Compréhension", [
-      mc(["„Hast du kein Auto?“ – Antwort „Ja, ich habe eins“:", "« Hast du kein Auto ? » – Réponse « J'en ai un » :"], ["Ja!", "Doch!", "Nein!", "Nicht!"], 1, "Auf eine negative Frage widersprichst du mit **doch**."),
+      mc(["Du hast ein Auto. Jemand fragt: „Hast du kein Auto?“ – Wie antwortest du?", "Tu as une voiture. On te demande : « Hast du kein Auto? » – Que réponds-tu ?"], ["Ja!", "Doch!", "Nein!", "Nicht!"], 1, "Auf eine negative Frage widersprichst du mit **doch**."),
       mc(["Wo steht das Verb im Aussagesatz?", "Où est le verbe dans la phrase affirmative ?"], ["Position 1", "Position 2", "am Ende", "Position 3"], 1)
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [

@@ -103,7 +103,7 @@ D.extend("a1-colours", { x: [
     D.gap("The sea is ___ .", ["blue"], pr("blue.", "blue.", "blue.")),
     D.gap("A carrot is ___ .", ["orange"], pr("orange.", "orange.", "orange.")),
     D.gap("Chocolate is ___ .", ["brown"], pr("brown.", "brown.", "brown.")),
-    D.gap("Coal is ___ .", ["white"], pr("white.", "white.", "white."))]),
+    D.gap("Coal is ___ .", ["black"], pr("black.", "black.", "black."))]),
   xg(["Colour words in sentences", "Farbwörter in Sätzen", "Mots de couleur dans des phrases"], [
     D.mc(pr("Which is correct?", "Was ist richtig?", "Qu'est-ce qui est correct ?"), ["two green books", "two greens books", "two books green", "two green book"], 0, pr("The colour stays the same and comes before the noun.", "Die Farbe bleibt gleich und steht vor dem Nomen.", "La couleur ne change pas et se place avant le nom.")),
     D.mc(pr("What colour is a zebra?", "Welche Farbe hat ein Zebra?", "De quelle couleur est un zèbre ?"), ["black and white", "red and green", "purple", "pink and yellow"], 0, pr("A zebra is black and white.", "Ein Zebra ist schwarz und weiß.", "Un zèbre est noir et blanc.")),

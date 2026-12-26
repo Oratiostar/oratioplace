@@ -1,3 +1,4 @@
+(function(){var E=window.EN;if(!E)return;E.addFr({"x6v1fj":"Pluriel de « der Apfel » ?","nsv4aq":"Le verbe est en tête, on répond par oui ou non.","1veqwdh":"mir ist schlecht = j'ai la nausée.","1tmjtwy":"Die Jacke ist mir zu klein. Ich brauche sie eine Nummer ___ . (groß, comparatif)","zqf7nv":"Que dit-on quand on a fait un faux numéro ?","1teqh5d":"falsch verbunden = faux numéro."});E.add({"x6v1fj":"Plural of 'der Apfel'?","nsv4aq":"The verb comes first; you answer yes or no.","1veqwdh":"mir ist schlecht = I feel sick.","1tmjtwy":"Die Jacke ist mir zu klein. Ich brauche sie eine Nummer ___ . (groß, comparative)","zqf7nv":"What do you say when you have dialled the wrong number?","1teqh5d":"falsch verbunden = wrong number."});})();
 // Deutschkurs A1 – Vertiefung Teil 2
 (function(){
 var D = DE, mc = D.mc, gap = D.gap, gn = D.gn, ord = D.ord, mat = D.mat, xg = D.xg, tf = D.tf, voc = D.voc;
@@ -92,7 +93,7 @@ D.extend("a1-artikel", {
       D.hoer("Das Kind spielt im Garten.", "Welcher Artikel steht bei „Kind“?", ["der", "die", "das"], 2, "das Kind."),
       D.diktat("Die Katze schläft auf dem Sofa.", "die Katze – dem Sofa."),
       mc("Welche Endung ist fast immer feminin?", ["-ung", "-er", "-chen", "-ling"], 0, "-ung → die."),
-      mc("Plural von „das Kind“?", ["die Kinder", "die Kinds", "die Kindes", "die Kinden"], 0, "Kinder."),
+      mc("Plural von „der Apfel“?", ["die Äpfel", "die Apfels", "die Äpfeln", "die Apfel"], 0, "Apfel → Äpfel."),
       gn("Ich habe zwei ___ . (Bruder, Plural)", "Brüder", "Bruder → Brüder.")
     ])
   ]
@@ -141,7 +142,7 @@ D.extend("a1-satz", {
       ord(["Warum", "lernst", "du", "Deutsch", "?"], "Warum lernst du Deutsch ?", "W-Frage."),
       ord(["Ich", "habe", "kein", "Auto", "."], "Ich habe kein Auto .", "kein + Nomen."),
       D.diktat("Ich bin müde, aber ich arbeite noch.", "aber: Komma davor."),
-      D.hoer("Wohnst du in München oder in Berlin?", "Welche Frage ist das?", ["Ja/Nein-Frage", "W-Frage", "Aussage"], 0, "Ja/Nein-Frage mit „oder“.")
+      D.hoer("Wohnst du in München?", "Welche Frage ist das?", ["Ja/Nein-Frage", "W-Frage", "Aussage"], 0, "Das Verb steht am Anfang, die Antwort ist ja oder nein.")
     ])
   ]
 });
@@ -328,7 +329,7 @@ D.extend("a1-koerper", {
       D.hoer("Ich habe seit zwei Tagen Fieber und Husten.", "Seit wann ist die Person krank?", ["seit zwei Tagen", "seit zwei Wochen", "seit gestern"], 0, "Zwei Tage."),
       D.diktat("Mir tut der Kopf weh.", "Dativ: mir."),
       D.sort(["Kopf", "Beine und Arme"], [["die Nase", 0], ["das Ohr", 0], ["der Mund", 0], ["das Knie", 1], ["der Fuß", 1], ["die Hand", 1]], "Körperteile sortieren."),
-      gn("Ich habe ___ und Husten. (Temperatur über 38)", "Fieber", "Fieber."),
+      gn("Mir ___ schlecht. (sein)", "ist", "mir ist schlecht = ich fühle mich nicht gut."),
       mc("Was sagt man zu einem Kranken?", ["Gute Besserung!", "Guten Appetit!", "Viel Spaß!", "Gute Nacht!"], 0, "Gute Besserung!")
     ])
   ]
@@ -350,7 +351,7 @@ D.extend("a1-kleidung", {
       D.hoer("Ich suche eine warme Winterjacke in Größe M, bitte in Schwarz.", "Welche Farbe möchte die Person?", ["schwarz", "blau", "grau"], 0, "Schwarz."),
       D.diktat("Die Hose ist leider zu klein.", "zu klein."),
       D.sort(["Oberkörper", "Beine und Füße"], [["das Hemd", 0], ["der Pullover", 0], ["die Jacke", 0], ["die Hose", 1], ["die Socken", 1], ["die Schuhe", 1]], "Wo trägt man es?"),
-      gn("Die Jacke ist mir zu ___ . (nicht groß)", "klein", "zu klein."),
+      gn("Die Jacke ist mir zu klein. Ich brauche sie eine Nummer ___ . (groß, Vergleich)", "größer", "groß → größer."),
       mc("Welche Farbe hat Schnee?", ["weiß", "schwarz", "rot", "grün"], 0, "Weiß."),
       mc("Was sagt man an der Kasse?", ["Ich zahle mit Karte.", "Ich esse mit Karte.", "Ich schlafe mit Karte.", "Ich gehe mit Karte."], 0, "bezahlen.")
     ])
@@ -375,7 +376,7 @@ D.extend("a1-telefon", {
       D.sort(["Person", "Adresse"], [["Vorname", 0], ["Familienname", 0], ["Geburtsdatum", 0], ["Straße", 1], ["Hausnummer", 1], ["Postleitzahl", 1]], "Formularfelder."),
       gn("Am Telefon sagt man zum Schluss: Auf ___ ! (hören)", "Wiederhören", "Auf Wiederhören."),
       mc("Wie buchstabiert man „Koevi“?", ["K-O-E-V-I", "K-O-V-I", "C-O-E-V-I", "K-U-E-V-I"], 0, "K-O-E-V-I."),
-      mc("Wie schreibt man das Datum?", ["06.11.1992", "1992.11.06", "11/06/92 amerikanisch", "nur Jahr"], 0, "Tag.Monat.Jahr.")
+      mc("Was sagt man, wenn man sich verwählt hat?", ["Entschuldigung, falsch verbunden.", "Guten Appetit.", "Das ist mir egal.", "Herzlichen Glückwunsch."], 0, "falsch verbunden = die falsche Nummer.")
     ])
   ]
 });

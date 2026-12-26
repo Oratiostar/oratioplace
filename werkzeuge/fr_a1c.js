@@ -128,7 +128,7 @@ D.add({ id: "a1-corps", lv: "A1", t: ["Der Körper und beim Arzt", "Le corps et 
       mc("Welche Zahl ruft man bei einem Notfall in Frankreich?", ["15 oder 112", "110", "144", "999"], 0, "SAMU 15 / 112."),
       mc("*Ça va mieux* bedeutet …", ["Es geht mir besser.", "Es geht mir schlechter.", "Ich habe Hunger.", "Ich bin müde."], 0, "besser."),
       mc("Woran erkennt man eine Apotheke?", ["grünes Kreuz", "rotes Dreieck", "blauer Kreis", "gelber Stern"], 0, "croix verte."),
-      gap("J'ai mal ___ ventre. (Bauch, au/à la)", "au", "mal au ventre."),
+      gap("J'ai mal ___ ventre. (au/à la)", "au", "mal au ventre."),
       gap("J'ai mal ___ tête. (Kopf)", "à la", "à la tête."),
       gap("J'ai mal ___ pieds. (Füße)", "aux", "aux pieds."),
       gap("Je tousse ___ hier. (seit)", "depuis", "depuis hier."),
@@ -286,7 +286,7 @@ D.add({ id: "a1-telephone", lv: "A1", t: ["Telefon, Nachrichten und Formulare", 
       mc("Wie spricht man *06 12 34 56 78* ?", ["in Zweiergruppen", "Ziffer für Ziffer", "als eine Zahl", "gar nicht"], 0, "Zweiergruppen."),
       mc("Wie sagt man den ersten Mai?", ["le premier mai", "le un mai", "le une mai", "le mai premier"], 0, "premier."),
       gn("Salut Tom, j'arrive ___ 19 heures. (um)", "à", "à 19 heures."),
-      gn("Je voudrais parler ___ Madame Dupont. (mit)", "à", "parler à."),
+      gn("Je voudrais parler ___ Madame Dupont. (mit)", "à|avec", "parler à."),
       ord(["Je", "voudrais", "prendre", "rendez-vous", "mardi", "."], "Je voudrais prendre rendez-vous mardi .")
     ])
   ] });

@@ -1,3 +1,4 @@
+(function(){var E=window.EN;if(!E)return;E.addFr({"g6cmy6":"Pluriel de « un journal » ?","1909na8":"Ouvre (sans -s).","115qfi0":"Que veut dire *Ne quittez pas !* au téléphone ?","h7uljw":"Restez en ligne !","citgc9":"Raccrochez !","kcb6wr":"Parlez plus fort !","w3m0vb":"Rappelez plus tard !","13381gh":"ne pas quitter = rester en ligne."});E.add({"g6cmy6":"Plural of 'un journal'?","1909na8":"Ouvre (no -s).","115qfi0":"What does *Ne quittez pas !* mean on the phone?","h7uljw":"Hold the line!","citgc9":"Hang up!","kcb6wr":"Speak up!","w3m0vb":"Call back later!","13381gh":"ne pas quitter = to stay on the line."});})();
 // Französischkurs A1 – Vertiefung: Lernziele, Redemittel, typische Fehler, Hören, Diktat, Sortieren
 (function(){
 var D = FZ, mc = D.mc, gap = D.gap, gn = D.gn, ord = D.ord, mat = D.mat, xg = D.xg, tf = D.tf, voc = D.voc;
@@ -93,7 +94,7 @@ D.extend("a1-artikel", {
       D.hoer("Les enfants jouent dans le jardin.","Welcher Artikel steht bei „enfants“?",["les","le","la"],0,"les enfants – Plural."),
       D.diktat("La chatte dort sur le canapé.","la chatte, le canapé."),
       mc("Welche Endung ist fast immer feminin?",["-tion","-age","-ment","-eau"],0,"-tion → la."),
-      mc("Plural von „un cheval“?",["des chevaux","des chevals","des chevales","des chevaus"],0,"chevaux."),
+      mc("Plural von „un journal“?",["des journaux","des journals","des journales","des journaus"],0,"-al → -aux: journaux."),
       gn("___ eau est froide. (Artikel + Vokal)","L'","l'eau.")
     ])
   ]
@@ -232,7 +233,7 @@ D.extend("a1-tagesablauf", {
       D.hoer("Je me lève à six heures, je prends une douche et je pars à sept heures.","Wann steht die Person auf?",["um sechs Uhr","um sieben Uhr","um acht Uhr"],0,"six heures."),
       D.diktat("Je me couche à onze heures du soir.","du soir."),
       D.sort(["Morgen","Abend"],[["se réveiller",0],["se lever",0],["petit-déjeuner",0],["dîner",1],["regarder la télé",1],["se coucher",1]],"Tageszeit."),
-      gn("Il ___ lève à huit heures. (se)","se","il se lève."),
+      gn("Il ___ lève à huit heures. (se/me/te)","se","il se lève."),
       gn("Nous ___ couchons tard. (se)","nous","nous nous couchons."),
       mc("Welche Zeitangabe passt: onze heures ___ ?",["du soir","au soir","de matin","par jour"],0,"du soir.")
     ])
@@ -255,7 +256,7 @@ D.extend("a1-imperativ", {
       D.hoer("Ouvrez la fenêtre et fermez la porte, s'il vous plaît.","Was soll man schließen?",["die Tür","das Fenster","das Buch"],0,"la porte."),
       D.diktat("Viens vite, s'il te plaît !","viens."),
       D.sort(["tu","vous"],[["Viens !",0],["Écoute !",0],["Parle !",0],["Venez !",1],["Écoutez !",1],["Parlez !",1]],"Imperativformen."),
-      gn("___ la porte ! (fermer, tu)","Ferme","Ferme (ohne -s)."),
+      gn("___ la fenêtre ! (ouvrir, tu)","Ouvre","Ouvre (ohne -s)."),
       gn("Ne ___ pas ! (partir, tu)","pars","Ne pars pas."),
       mc("Welche Form ist richtig? (vous, faire)",["Faites !","Faisez !","Fait !","Faire !"],0,"Faites.")
     ])
@@ -442,7 +443,7 @@ D.extend("a1-telephone", {
       D.diktat("Je voudrais prendre rendez-vous.","prendre rendez-vous."),
       D.sort(["Person","Adresse"],[["le prénom",0],["le nom",0],["la date de naissance",0],["la rue",1],["le numéro",1],["le code postal",1]],"Formularfelder."),
       gn("Ne ___ pas ! (bleiben Sie dran, quitter, vous-Form)","quittez","Ne quittez pas."),
-      mc("Wie schreibt man das Datum in Frankreich?",["06/11/1992","1992/11/06","11/06/1992","92-11-06"],0,"Tag/Monat/Jahr."),
+      mc("Was heißt am Telefon *Ne quittez pas !* ?",["Bleiben Sie dran!","Legen Sie auf!","Sprechen Sie lauter!","Rufen Sie später an!"],0,"ne pas quitter = in der Leitung bleiben."),
       mc("Wie sagt man „Auf Wiederhören“ am Telefon?",["Au revoir","Bonne nuit","Bonjour","Salut les amis"],0,"Au revoir (auch am Telefon).")
     ])
   ]

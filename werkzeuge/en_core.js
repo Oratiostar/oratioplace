@@ -38,11 +38,25 @@ EN.walk2 = function(o, seen){
   for (var k in o) { if (SKIP[k] || typeof o[k] === "function") continue; var y = o[k];
     if (typeof y === "string") { var w = EN.d[EN.h(y, "")]; if (w != null) o[k] = w; } else EN.walk2(y, seen); }
 };
+/* Übungen: Wörter der Kurssprache (Satz bauen, Lösungen, Diktat, Hörtext, Sortierwörter) werden NIE übersetzt.
+   Antworten zur Auswahl werden entweder alle übersetzt oder keine – nie gemischt (sonst verrät die Übersetzung die Lösung). */
+function hold(o){ var L = []; (o && o.x || []).forEach(function(g){ (g && g.i || []).forEach(function(it){ if (!it) return;
+    function take(k){ if (it[k] !== undefined) { L.push([it, k, it[k]]); it[k] = null; } }
+    if (it.k === "ord") { take("w"); take("a"); } else if (it.k === "gap") take("a"); else if (it.k === "diktat") take("s");
+    else if (it.k === "sort") take("w"); else if (it.k === "mc" || it.k === "hoer") { if (it.k === "hoer") take("s"); take("o"); } }); }); return L; }
+function optT(x){ var v = EN.d[EN.h(x, "opt")]; if (v == null) v = EN.d[EN.h(x, "")]; return v; }
+function back(L){ L.forEach(function(e){ var it = e[0], k = e[1], v = e[2];
+    if (k === "o" && Array.isArray(v)) {
+      var all = true, gap = it.k === "mc" && /___/.test(Array.isArray(it.q) ? it.q.join(" ") : String(it.q || ""));
+      var t = v.map(function(x){ if (typeof x === "string") { if (!/[A-Za-zÄÖÜäöüßÀ-ÿ]/.test(x)) return x; var y = optT(x); if (y == null) all = false; return y; }
+        if (Array.isArray(x) && typeof x[0] === "string") { if (EN.fr) return x; var z = EN.d[EN.h(x[0], x[1])]; return z == null ? x : [x[0], z]; } return x; });
+      if (all && !(gap && window.DE && !window.FZ)) v = t; }
+    it[k] = v; }); }
 EN.tr = function(o){
-  if (EN.fr) { EN.walk2(o); return o; }
-  if (!EN.on) return o;
-  EN.walk(o, function(arr, i, j){ var v = EN.d[EN.h(arr[i], i === j ? "" : arr[j])]; if (v != null) { arr[j] = v; if (i !== j) EN.hit.add(arr); } });
-  EN.walk2(o);
+  if (!EN.fr && !EN.on) return o;
+  var L = hold(o);
+  if (EN.on) EN.walk(o, function(arr, i, j){ var v = EN.d[EN.h(arr[i], i === j ? "" : arr[j])]; if (v != null) { arr[j] = v; if (i !== j) EN.hit.add(arr); } });
+  EN.walk2(o); back(L);
   return o;
 };
 EN.ui2 = function(de, fr, en){ var v = EN.ui[de]; return v != null ? v : en != null ? en : de; };

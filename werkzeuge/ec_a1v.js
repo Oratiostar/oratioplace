@@ -12,8 +12,9 @@ var xg = function(title, items){ var v = t(title[0], title[1], title[2]); return
 function bw(title, rows){ return { t: "bw", x: ttl(title[0], title[1], title[2]), r: rows.map(function(r){ return [r[0], r[1], "", gl(r[2], r[3])]; }) }; }
 function word(w){ return w.replace(/^(an?|the|some)\s+/i, ""); }
 function pics(rows, n){ /* "Was ist das?" – Bildfragen aus der Wortliste, Antwort steht nie vorab da */
-  var out = [], N = rows.length, step = Math.max(1, Math.floor(N / n));
-  for (var i = 0; i < n; i++){ var k = (i * step + (i % 3)) % N, r = rows[k], pos = (i + 1) % 4, opts = [];
+  var out = [], used = {}, N = rows.length, step = Math.max(1, Math.floor(N / n));
+  n = Math.min(n, N);
+  for (var i = 0; i < n; i++){ var k = (i * step + (i % 3)) % N; while (used[k]) k = (k + 1) % N; used[k] = 1; var r = rows[k], pos = (i + 1) % 4, opts = [];
     var d = [1, 5, 9].map(function(o, j){ return rows[(k + o + j * 2) % N][1]; });
     for (var q = 0, di = 0; q < 4; q++) opts.push(q === pos ? r[1] : d[di++]);
     out.push(D.mc(pr(r[0] + "  What is this?", r[0] + "  Was ist das?", r[0] + "  Qu'est-ce que c'est ?"), opts, pos, pr("Look at the picture and choose the right word.", "Schau auf das Bild und wähle das passende Wort.", "Regarde l'image et choisis le bon mot."))); }

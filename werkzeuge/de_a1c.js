@@ -1,3 +1,4 @@
+(function(){var E=window.EN;if(!E)return;E.addFr({"mprei5":"Ich wohne ___ meinen Eltern. (dans la maison des parents)","2k1avd":"Ich gehe ___ Bahnhof. (zu + dem, un seul mot)","yzsu8g":"Quel numéro appelle-t-on pour une ambulance ?","1estnvr":"Quand dit-on « Gute Besserung » ?","1iizp08":"quand quelqu'un est malade","17k4haz":"avant le repas","f72dna":"avant un voyage","1uq883o":"le jour de l'anniversaire","1ugexcx":"On souhaite que le malade aille vite mieux.","1c2fy7":"Quelles pièces compte-t-on dans une « 3-Zimmer-Wohnung » ?","1ws7whf":"toutes les pièces, cuisine et salle de bains comprises","1w27yp0":"seulement les chambres","15442qz":"seulement le séjour et les chambres"});E.add({"mprei5":"Ich wohne ___ meinen Eltern. (in my parents' house)","2k1avd":"Ich gehe ___ Bahnhof. (zu + dem, one word)","yzsu8g":"Which number do you call for an ambulance?","1estnvr":"When do you say 'Gute Besserung'?","1iizp08":"when somebody is ill","17k4haz":"before a meal","f72dna":"before a journey","1uq883o":"on someone's birthday","1ugexcx":"You hope the person will soon feel better.","1c2fy7":"Which rooms count in a '3-Zimmer-Wohnung'?","1ws7whf":"all rooms, including kitchen and bathroom","1w27yp0":"only the bedrooms","15442qz":"only living rooms and bedrooms"});})();
 // Deutschkurs A1 – Teil 3 (zusätzliche Alltags-Kapitel, kostenlos)
 (function(){
 var D = DE, p = D.p, h = D.h, tip = D.tip, warn = D.warn, ul = D.ul, tb = D.tb, ex = D.ex, voc = D.voc, dlg = D.dlg, mc = D.mc, gap = D.gap, ord = D.ord, mat = D.mat, xg = D.xg, story = D.story, gl = D.gl, tf = D.tf, gc = D.gc, gn = D.gn;
@@ -39,8 +40,8 @@ D.add({ id: "a1-weg", lv: "A1", t: ["Der Weg: S-Bahn, U-Bahn und Wegbeschreibung
       mc("Welcher Artikel? Ich fahre mit ___ Bus.", ["dem", "den", "der", "das"], 0, "mit + Dativ: dem."),
       gap("Ich fahre mit ___ S-Bahn. (der/dem)", "der", "die S-Bahn → mit der."),
       gn("Gehen Sie ___ bis zur Ampel. (tout droit)", "geradeaus", "geradeaus."),
-      gap("Der Zug fährt um 8 Uhr ___ . (trennbares Präfix)", "ab", "abfahren."),
-      gn("Ich gehe zu ___ Bahnhof. (zu + dem, ein Wort)", "zum", "zum = zu dem."),
+      gap("Der Zug fährt um 8 Uhr ___ . (trennbares Präfix)", "ab|los|weg", "abfahren."),
+      gn("Ich gehe ___ Bahnhof. (zu + dem, ein Wort)", "zum", "zum = zu dem."),
       ord(["Wie", "komme", "ich", "zum", "Bahnhof", "?"], "Wie komme ich zum Bahnhof ?"),
       mat([["links", ["nicht rechts", "à gauche"]], ["geradeaus", ["nicht abbiegen", "tout droit"]], ["die Haltestelle", ["Bus oder Tram", "arrêt"]], ["die Fahrkarte", ["Ticket", "billet"]], ["umsteigen", ["die Linie wechseln", "changer"]]])
     ]),
@@ -49,7 +50,7 @@ D.add({ id: "a1-weg", lv: "A1", t: ["Der Weg: S-Bahn, U-Bahn und Wegbeschreibung
       mc("Wie viel kostet Schwarzfahren ungefähr?", ["60 Euro", "6 Euro", "6000 Euro", "nichts"], 0, "60 Euro."),
       mc("Welches Verb ist trennbar?", ["aussteigen", "besuchen", "verstehen", "gehören"], 0, "aus|steigen."),
       mc("„Die Ampel ist rot.“ Was tun Fußgänger?", ["warten", "laufen", "singen", "sich setzen"], 0, "Bei Rot wartet man."),
-      ord(["Biegen", "Sie", "an", "der", "Ampel", "links", "ab", "."], "Biegen Sie an der Ampel links ab .")
+      ord(["Biegen", "Sie", "an", "der", "Ampel", "links", "ab", "."], ["Biegen Sie an der Ampel links ab .", "Biegen Sie links an der Ampel ab ."])
     ])
   ] });
 
@@ -86,8 +87,8 @@ D.add({ id: "a1-koerper", lv: "A1", t: ["Der Körper und beim Arzt", "Le corps e
     xg("Körper und Gesundheit", "Corps et santé", [
       mc("Was sagt man beim Arzt?", ["Ich habe Kopfschmerzen.", "Ich habe Hunger.", "Ich habe Zeit.", "Ich habe Geld."], 0, "Beschwerde."),
       mc("Mir tut der ___ weh.", ["Kopf", "Kopfes", "Köpfe", "Köpfen"], 0, "Der Kopf (Singular)."),
-      mc("Welche Nummer ruft man im Notfall?", ["112", "110", "122", "211"], 0, "112."),
-      mc("Was bedeutet „Gute Besserung“?", ["Bon rétablissement", "Bon voyage", "Bon appétit", "Bonne nuit"], 0, "Gute Besserung."),
+      mc("Welche Nummer ruft man, wenn man einen Krankenwagen braucht?", ["112", "110", "122", "211"], 0, "112."),
+      mc("Wann sagt man „Gute Besserung“?", ["wenn jemand krank ist", "vor dem Essen", "vor einer Reise", "am Geburtstag"], 0, "Man wünscht, dass es dem Kranken bald besser geht."),
       gap("Mir tun die ___ weh. (Plural von „der Fuß“)", "Füße", "Plural: Füße."),
       gap("Ich habe ___ und Husten. Das Thermometer zeigt 39 Grad.", "Fieber", "Fieber."),
       gap("Seit ___ Tagen bin ich krank. (Zahl 3 als Wort)", "drei", "seit drei Tagen."),
@@ -192,7 +193,7 @@ D.add({ id: "a1-telefon", lv: "A1", t: ["Telefon, Nachrichten und Formulare", "T
       gap("Der Termin ist ___ neun Uhr. (Präposition für Uhrzeiten)", "um", "um neun Uhr."),
       gap("Ich möchte einen Termin ___ . (Verb mit v-: einen Termin fest ausmachen)", "vereinbaren", "einen Termin vereinbaren."),
       gap("Mein Geburtstag ist am ___ November. (Ordnungszahl zu 6)", "sechsten", "sechsten."),
-      ord(["Können", "Sie", "das", "bitte", "wiederholen", "?"], "Können Sie das bitte wiederholen ?"),
+      ord(["Können", "Sie", "das", "bitte", "wiederholen", "?"], ["Können Sie das bitte wiederholen ?", "Können Sie bitte das wiederholen ?"]),
       mat([["der Vorname", ["Oratio", "prénom"]], ["die Unterschrift", ["unten am Formular", "signature"]], ["buchstabieren", ["K-O-E-V-I", "épeler"]], ["die Vorwahl", ["089", "indicatif"]], ["die Nachricht", ["WhatsApp", "message"]]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
@@ -257,8 +258,8 @@ D.add({ id: "a1-wohnen", lv: "A1", t: ["Wohnen, Wetter und Farben", "Logement, m
       mat([["groß", "klein"], ["neu", "alt"], ["billig", "teuer"], ["warm", "kalt"], ["schnell", "langsam"]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
-      gn("Ich wohne ___ meinen Eltern. (Präposition + Dativ: chez)", "bei", "bei + Dativ = chez."),
-      mc("Eine 3-Zimmer-Wohnung hat …", ["3 Zimmer + Küche + Bad", "3 Räume insgesamt", "nur 3 Wohnräume ohne Küche/Bad"], 2, "Küche und Bad zählen nicht."),
+      gn("Ich wohne ___ meinen Eltern. (im Haus der Eltern)", "bei|mit", "bei + Dativ."),
+      mc("Welche Räume zählen bei einer „3-Zimmer-Wohnung“ als Zimmer?", ["alle Räume, auch Küche und Bad", "nur die Schlafzimmer", "nur Wohn- und Schlafräume"], 2, "Küche und Bad zählen nicht."),
       mc("Wo wohnt man im Erdgeschoss?", ["im ersten Stock", "unten", "im Keller"], 1, "EG = unten, Etage 0."),
       mc("Die Warmmiete enthält …", ["nur die Wohnung", "auch Heizung und Wasser", "nichts"], 1, "Warmmiete = Kaltmiete + Nebenkosten."),
       tf("Am Sonntag soll man in Wohnhäusern besonders leise sein.", true, "Sonntag ist Ruhetag.")

@@ -1,3 +1,4 @@
+(function(){var E=window.EN;if(!E)return;E.addFr({"1beo733":"beau → beaux, cheval → chevaux ; devant un adjectif, des devient de.","15dg0ih":"une ___ lampe (nouveau, féminin)","msn251":"être → ___ prudent ! (tu)"});E.add({"1beo733":"beau → beaux, cheval → chevaux; before an adjective des becomes de.","15dg0ih":"une ___ lampe (nouveau, feminine)","msn251":"être → ___ prudent ! (tu)"});})();
 // Französischkurs A1 – Teil 2 (Lektionen 8–15).
 (function(){
 var D = FZ, p = D.p, h = D.h, tip = D.tip, warn = D.warn, ul = D.ul, tb = D.tb, ex = D.ex, voc = D.voc, dlg = D.dlg, mc = D.mc, gap = D.gap, ord = D.ord, mat = D.mat, xg = D.xg, tf = D.tf, gn = D.gn, gc = D.gc;
@@ -83,7 +84,7 @@ D.add({ id: "a1-adjektive", lv: "A1", t: ["Adjektive: Stellung und Angleichung",
     xg("Übung 1 – Adjektive", "Exercice 1 – Adjectifs", [
       mc("Die weibliche Form von *heureux* ist …", ["heureuxe", "heureuse", "heureuze", "heureuve"], 1, "-eux → -euse."),
       mc("Welcher Satz ist richtig?", ["Une voiture rouge.", "Une rouge voiture.", "Une voiture rougée.", "Un voiture rouge."], 0, "Farben stehen hinter dem Nomen."),
-      mc("Der Plural von *un beau cheval* ist …", ["des beaux chevaux", "des beau chevals", "des beaus chevaux", "des beaux chevals"], 0, "beau → beaux, cheval → chevaux."),
+      mc("Der Plural von *un beau cheval* ist …", ["de beaux chevaux", "des beau chevals", "des beaus chevaux", "de beaux chevals"], 0, "beau → beaux, cheval → chevaux; vor einem Adjektiv wird des zu de."),
       mc("Welche Form passt: ___ hôtel (neu)?", ["nouveau", "nouvel", "nouvelle", "nouveaux"], 1, "Vor Vokal / stummem h: nouvel hôtel."),
       gap("Une ___ maison. (grand, weiblich)", "grande", "grande."),
       gap("Les fleurs sont ___. (blanc, Plural weiblich)", "blanches", "blanches."),
@@ -93,7 +94,7 @@ D.add({ id: "a1-adjektive", lv: "A1", t: ["Adjektive: Stellung und Angleichung",
       mat([["rouge", "rot"], ["jaune", "gelb"], ["noir", "schwarz"], ["vert", "grün"], ["gris", "grau"]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
-      gn("une lampe ___ (neu, weiblich)", "nouvelle", "nouveau → nouvelle."),
+      gn("une ___ lampe (nouveau, weiblich)", "nouvelle", "nouveau → nouvelle."),
       gn("un ___ homme (schön, vor Vokal)", "bel", "bel homme."),
       gn("des filles ___ (glücklich, Plural weiblich)", "heureuses", "heureuse + s."),
       mc("Wie sagt man „ein neuer Freund“?", ["un nouveau ami", "un nouvel ami", "un nouvelle ami"], 1, "nouveau → nouvel vor Vokal."),
@@ -333,7 +334,7 @@ D.add({ id: "a1-imperativ", lv: "A1", t: ["Der Imperativ", "L'impératif"], s: [
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       gn("regarder → ___ ce mur ! (du, Imperativ)", "Regarde", "Regarde ! ohne -s."),
       gn("écouter → ___, Oratio ! (du)", "Écoute", "Écoute !"),
-      gn("être → ___ gentil ! (du)", "Sois", "sois."),
+      gn("être → ___ prudent ! (du)", "Sois", "sois."),
       gn("se lever → ___-toi ! (du, Imperativ)", "Lève", "Lève-toi !"),
       mc("Wie sagt man „Geht nicht weg!“ (ihr)?", ["Ne partez pas !", "Partez ne pas !", "Ne pas partez !"], 0, "Ne partez pas !"),
       mc("Wie sagt man „Gehen wir!“?", ["Allons-y !", "Allez !", "Vas-y !"], 0, "nous: Allons-y.")

@@ -26,7 +26,7 @@ D.extend("a1-weg", {
       D.sort(["öffentlicher Verkehr", "Weg zu Fuß"], [["die S-Bahn", 0], ["die Fußgängerzone", 1], ["die Tageskarte", 0], ["der Stadtplan", 1], ["das Gleis", 0], ["die Kreuzung", 1], ["der Fahrplan", 0], ["geradeaus", 1]], "Verkehrsmittel gegen Wegbeschreibung."),
       mc("Was passt nicht? Bus – Tram – Fahrrad – U-Bahn", ["Bus", "Tram", "Fahrrad", "U-Bahn"], 2, "Das Fahrrad gehört nicht zum öffentlichen Verkehr."),
       mc("Wie fragt man nach der Dauer?", ["Wie lange dauert die Fahrt?", "Wie alt ist die Fahrt?", "Wo ist die Fahrt?", "Was kostet die Dauer?"], 0, "Wie lange dauert …?"),
-      gap("Ich habe mich ___ . (sich verlaufen, Perfekt)", ["verlaufen"], "Partizip II von „sich verlaufen“."),
+      gap("Ich habe mich ___ . (den falschen Weg genommen)", ["verlaufen"], "Partizip II von „sich verlaufen“."),
       gn("Der Zug fällt ___ . (Verb: ausfallen)", "aus", "Trennbares Verb: Das Präfix steht am Satzende."),
       ord(["Fährt", "dieser", "Bus", "zum", "Marienplatz", "?"], "Fährt dieser Bus zum Marienplatz ?", "Verb an erster Stelle bei Ja/Nein-Fragen.")
     ])

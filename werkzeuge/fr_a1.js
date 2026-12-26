@@ -1,3 +1,4 @@
+(function(){var E=window.EN;if(!E)return;E.addFr({"26f0vf":"Le pluriel de *un gâteau* est …","2lxqog":"C'est ___ école. (à moi)","6zvwsg":"devant une voyelle : mon école."});E.add({"26f0vf":"The plural of *un gâteau* is …","2lxqog":"C'est ___ école. (my)","6zvwsg":"before a vowel: mon école."});})();
 // Französischkurs A1 – Teil 1 (Lektionen 1–7). Erklärungen auf Deutsch, Beispiele auf Französisch.
 (function(){
 var D = FZ, p = D.p, h = D.h, tip = D.tip, warn = D.warn, ul = D.ul, tb = D.tb, ex = D.ex, voc = D.voc, dlg = D.dlg, mc = D.mc, gap = D.gap, ord = D.ord, mat = D.mat, xg = D.xg, tf = D.tf, gn = D.gn, gc = D.gc;
@@ -374,7 +375,7 @@ D.add({ id: "a1-artikel", lv: "A1", t: ["Nomen, Artikel und Plural", "Noms, arti
       gn("Je mange ___ pain. (Teilungsartikel männlich)", "du", "du pain."),
       gn("Je ne mange pas ___ pain. (nach Verneinung)", "de", "Nach Verneinung: de."),
       gn("Il parle ___ film. (de + le)", "du", "de + le = du."),
-      mc("Der Plural von *un cheval* ist …", ["des chevals", "des chevaux", "des chevales"], 1, "-al → -aux."),
+      mc("Der Plural von *un gâteau* ist …", ["des gâteaus", "des gâteaux", "des gâteau"], 1, "-eau → -eaux."),
       mc("Welcher Artikel passt zu *tour* in der Bedeutung „Turm“?", ["le", "la", "les"], 1, "la tour = der Turm; le tour = die Runde."),
       gn("Elle boit ___ eau. (Teilungsartikel vor Vokal)", "de l'|de l", "de l'eau.")
     ])
@@ -649,7 +650,7 @@ D.add({ id: "a1-possessiv", lv: "A1", t: ["Familie und Possessivbegleiter", "La 
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       gn("Lina parle de ___ grand-mère. (ihre, weiblich Sg.)", "sa", "grand-mère ist weiblich: sa."),
-      gn("C'est ___ amie. (meine, Freundin mit Vokal)", "mon", "vor Vokal: mon amie."),
+      gn("C'est ___ école. (meine)", "mon", "vor Vokal: mon école."),
       gn("Voici Odile et Marcel avec ___ enfants. (ihre, Plural)", "leurs", "leurs enfants."),
       gn("Le frère ___ Lina s'appelle Théo. (von)", "de", "le frère de Lina."),
       mc("Welche Form passt: ___ parents sont ici. (unsere)", ["notre", "nos", "nous"], 1, "parents = Plural: nos."),

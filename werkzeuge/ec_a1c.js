@@ -90,7 +90,7 @@ D.add({ id: "a1-directions", lv: "A1", t: ttl("Asking the way", "Nach dem Weg fr
     xg(["Giving directions", "Wegbeschreibung", "Indiquer le chemin"], [
       gap("___ straight on to the traffic lights.", "Go", pr("imperative: Go.", "imperative: Go.", "imperative: Go.")),
       gap("___ left at the bank.", "Turn", pr("Turn left.", "Turn left.", "Turn left.")),
-      gap("___ the road, please. (cross)", "Cross", pr("Cross the road.", "Cross the road.", "Cross the road.")),
+      gap("___ the road, please. (cross/turn/stop)", "Cross", pr("Cross the road.", "Cross the road.", "Cross the road.")),
       gap("___ be late! (negative)", "Don't", pr("Don't + verb.", "Don't + verb.", "Don't + verb.")),
       mc(["How do you ask the way politely?", "Wie fragst du höflich nach dem Weg?", "Comment demander poliment le chemin ?"], ["Where is station?", "Excuse me, how do I get to the station?", "You tell me station.", "Station where?"], 1, ["Excuse me, how do I get to …?", "Excuse me, how do I get to …?", "Excuse me, how do I get to …?"]),
       mc(["“It's opposite the station” means …", "„It's opposite the station“ bedeutet …", "« It's opposite the station » signifie …"], ["next to the station", "behind the station", "across from the station", "in the station"], 2, ["opposite = across from.", "opposite = gegenüber.", "opposite = en face de."])
@@ -129,7 +129,7 @@ D.add({ id: "a1-describing", lv: "A1", t: ttl("Describing people: have got and c
       gap("She ___ got red hair. (have)", "has", pr("she has got.", "she has got.", "she has got.")),
       gap("I ___ got a car. (negative)", "haven't", pr("I haven't got.", "I haven't got.", "I haven't got.")),
       gap("___ you got a sister?", "Have", pr("Have you got …?", "Have you got …?", "Have you got …?")),
-      gap("He can ___ books. (repair)", "repair", pr("no to, no s.", "no to, no s.", "no to, no s.")),
+      gap("He can ___ books. (repair/repairs/repairing)", "repair", pr("no to, no s.", "no to, no s.", "no to, no s.")),
       mc(["Which sentence is correct?", "Welcher Satz ist richtig?", "Quelle phrase est correcte ?"], ["She cans dance.", "She can dance.", "She can to dance.", "She can dances."], 1, ["can + base verb.", "can + Grundform.", "can + forme de base."]),
       mc(["“Isla's aunt” means …", "„Isla's aunt“ bedeutet …", "« Isla's aunt » signifie …"], ["the aunt of Isla", "Isla is an aunt", "Isla has an aunt", "Isla and aunt"], 0, ["'s = belongs to.", "'s = gehört zu.", "'s = appartient à."])
     ])
@@ -169,7 +169,7 @@ D.add({ id: "a1-yesterday", lv: "A1", t: ttl("Yesterday: was / were and the past
       gap("They ___ in Brighton last week. (be)", "were", pr("they were.", "they were.", "they were.")),
       gap("We ___ the café yesterday. (visit)", "visited", pr("visit + ed.", "visit + ed.", "visit + ed.")),
       gap("She ___ in London in 2020. (live)", "lived", pr("live + d.", "live + d.", "live + d.")),
-      gap("He didn't ___ the letter. (read)", "read", pr("didn't + base form.", "didn't + base form.", "didn't + base form.")),
+      gap("He didn't ___ the letter. (read/reads/reading)", "read", pr("didn't + base form.", "didn't + base form.", "didn't + base form.")),
       mc(["Which sentence is correct?", "Welcher Satz ist richtig?", "Quelle phrase est correcte ?"], ["Did you visited her?", "Did you visit her?", "Do you visited her?", "You did visit her?"], 1, ["Did + base form.", "Did + Grundform.", "Did + forme de base."]),
       mc(["“Two days ago” means …", "„Two days ago“ bedeutet …", "« Two days ago » signifie …"], ["in two days", "two days before today", "for two days", "every two days"], 1, ["ago = before now.", "ago = vor.", "ago = il y a."])
     ])
