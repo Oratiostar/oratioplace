@@ -216,16 +216,28 @@ function vocOf(l){ var o = []; (l.b || []).forEach(function(b){ if (b.t === "voc
 function prepGaps(l){
   if (l._pg) return; l._pg = 1;
   var pool = [], gaps = [];
-  (l.x || []).forEach(function(g){ g.i.forEach(function(it){ if (it.k !== "gap") return; if (it.n) return; if (it.c) { gaps.push({ it: it, g: g }); return; } var m = /\s*\(([^)]*)\)\s*$/.exec(it.s); if (!m) return;
-    var hints = m[1].split(/\s*(?:\/|…|,|\.\.\.)\s*/).map(norm).filter(Boolean), ans = it.a.map(function(a){ return norm(a.split("|")[0]); });
-    var leak = hints.some(function(h){ return ans.some(function(a){ return a === h || a.indexOf(h) >= 0 || h.indexOf(a) >= 0; }); });
-    if (!leak) return; it.s = it.s.slice(0, m.index); gaps.push({ it: it, g: g }); }); });
+  function splitH(t){ return String(t).replace(/\?\s*$/, "").split(/\s*(?:\/|…|,|\.\.\.|\boder\b|\bou\b|\bor\b)\s*/).map(function(x){ return x.trim().replace(/\?$/, ""); }).filter(Boolean); }
+  (l.x || []).forEach(function(g){ g.i.forEach(function(it){ if (it.k !== "gap") return; if (it.n) return; var m = /\s*\(([^)]*)\)\s*$/.exec(it.s); if (!m) { if (it.c) gaps.push({ it: it, g: g }); return; }
+    var raw = splitH(m[1]), hints = raw.map(norm), ans = it.a.map(function(a){ return norm(a.split("|")[0]); });
+    /* 1) Der Hinweis nennt selbst die Auswahl (das/dass, ß oder ss, der/dem): genau diese Wörter werden zur Auswahl, Groß-/Kleinschreibung und ß/ss zählen. */
+    var araw = /[,;:!=…]|\.\.\./.test(m[1]) ? [] : String(m[1]).replace(/\?\s*$/, "").split(/\s*(?:\/|\boder\b|\bou\b|\bor\b)\s*/).map(function(x){ return x.trim(); }).filter(Boolean), seen = {}, alt = araw.filter(function(w){ var k = w.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+    if (alt.length >= 2 && alt.length <= 4 && ans.every(function(a){ return alt.some(function(w){ return norm(w) === a; }); })) { it.s = it.s.slice(0, m.index); it._alt = alt; return; }
+    /* 2) Der Hinweis ist genau die Lösung: Hinweis entfernen, Wortbank aus anderen Lösungen dieser Lektion. */
+    if (!hints.some(function(h){ return ans.indexOf(h) >= 0; })) { if (it.c) gaps.push({ it: it, g: g }); return; }
+    it._s0 = it.s; it.s = it.s.slice(0, m.index); gaps.push({ it: it, g: g }); }); });
   gaps.forEach(function(o){ var parts = o.it.s.split("___"); o.it.a.forEach(function(a, i){ var w = a.split("|")[0], start = !i && /^\s*$/.test(parts[0]) || /[.!?:]\s*$/.test(parts[i]); pool.push({ w: start ? w.charAt(0).toLowerCase() + w.slice(1) : w, k: norm(w), sec: i > 0 }); }); });
   var uniq = {}; pool = pool.filter(function(x){ if (uniq[x.k]) return false; uniq[x.k] = 1; return true; });
+  /* Auswahl aus dem Hinweis */
+  (l.x || []).forEach(function(g){ g.i.forEach(function(it){ if (!it._alt) return; var parts = it.s.split("___");
+    it._o = it.a.map(function(a, i){ var right = a.split("|")[0], start = !i && /^\s*$/.test(parts[0]) || /[.!?:]\s*$/.test(parts[i]), opts = it._alt.map(function(x){ return start ? x.charAt(0).toUpperCase() + x.slice(1) : x; });
+      if (opts.indexOf(right) < 0) { var k = norm(right), j = opts.findIndex(function(x){ return norm(x) === k; }); if (j >= 0) opts[j] = right; else opts.push(right); }
+      return shuffle(opts); }); }); });
   gaps.forEach(function(o){ var parts = o.it.s.split("___"); o.it._o = o.it.a.map(function(a, i){
     var key = norm(a.split("|")[0]), start = !i && /^\s*$/.test(parts[0]) || /[.!?:]\s*$/.test(parts[i]), others = shuffle(pool.filter(function(x){ return !x.sec && x.k !== key && o.it.a.map(function(z){ return norm(z.split("|")[0]); }).indexOf(x.k) < 0; })).slice(0, Math.min(5, Math.max(3, pool.length - 1))).map(function(x){ return x.w; });
     var right = a.split("|")[0]; right = start ? right.charAt(0).toLowerCase() + right.slice(1) : right;
-    var opts = shuffle(others.concat([right])); return start ? opts.map(function(x){ return x.charAt(0).toUpperCase() + x.slice(1); }) : opts; }); });
+    var opts = shuffle(others.concat([right])); return start ? opts.map(function(x){ return x.charAt(0).toUpperCase() + x.slice(1); }) : opts; });
+    /* Zu wenig Auswahl (weniger als 3 Wörter): keine Wortbank, die Lücke bleibt zum Selbstschreiben (mit Hinweis, falls es einen gab). */
+    if (o.it._o.some(function(a){ return a.length < 3; })) { delete o.it._o; if (o.it._s0) o.it.s = o.it._s0; } });
 }
 function exItem(it, done){
   var el = document.createElement("div"); el.className = "ei"; var fin = false;
@@ -253,7 +265,7 @@ function exItem(it, done){
     }
     function check(){
       if (fin) return; var all = true;
-      ins.forEach(function(inp, i){ var ok = it.a[i].split("|").some(function(a){ return norm(a) === norm(inp.value); }); inp.classList.add(ok ? "ok" : "bad"); if (!ok) { all = false; } inp.readOnly = true; inp.disabled = true; });
+      ins.forEach(function(inp, i){ var ok = it.a[i].split("|").some(function(a){ return it._alt ? a.trim() === String(inp.value).trim() : norm(a) === norm(inp.value); }); inp.classList.add(ok ? "ok" : "bad"); if (!ok) { all = false; } inp.readOnly = true; inp.disabled = true; });
       $(".chk", el).disabled = true; if (it._o) { var gb2 = $(".gbank", el); if (gb2) gb2.style.display = "none"; ins.forEach(function(b){ b.classList.remove("act"); }); }
       fbox(all, all ? "" : "<br>" + L("Richtig wäre: ", "Réponse attendue : ") + '<b>' + it.a.map(function(a){ return esc(a.split("|")[0]); }).join(" · ") + '</b>'); res(all);
     }
@@ -417,7 +429,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "27", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "28", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/3yem0", price: "14,99 €" }, a2: { url: "https://payhip.com/b/T8qjt", price: "9,99 €" }, b1: { url: "https://payhip.com/b/smPrZ", price: "9,99 €" }, b2: { url: "https://payhip.com/b/w3n1m", price: "9,99 €" }, c1: { url: "https://payhip.com/b/p1wNg", price: "9,99 €" }, alle: { url: "https://payhip.com/b/Jaw4F", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

@@ -116,7 +116,7 @@ D.add({ id: "a1-modal", lv: "A1", t: ["Modalverben: können, müssen, wollen …
       gc("Ich ___ gut Klavier spielen. (Fähigkeit)", "kann", "Fähigkeit → können."),
       gc("Du ___ heute arbeiten. (Pflicht)", "musst", "Pflicht → müssen."),
       gc("Ich ___ einen Tee, bitte. (höflich im Café)", "möchte", "Höflicher Wunsch → möchte."),
-      gc("Er ___ Arzt werden. (großer Wunsch)", "will", "Starker Wunsch → wollen.")
+      gc("Er ___ Arzt werden. (großer Wunsch)", "will|möchte", "Starker Wunsch → wollen.")
     ]),
     xg("Konjugiere selbst", "Conjugue toi-même", [
       gn("Du ___ (können) das.", "kannst", "du kannst."),
@@ -312,7 +312,7 @@ D.add({ id: "a1-praep", lv: "A1", t: ["Wichtige Präpositionen: Ort, Zeit, Richt
     xg("Welche Präposition? (Wähle)", "Quelle préposition ? (choisis)", [
       gc("Wir treffen uns ___ 8 Uhr.", "um", "Uhrzeit → um."),
       gc("Ich habe ___ Mai Geburtstag.", "im", "Monat → im."),
-      gc("Er kommt ___ Spanien.", "aus", "Herkunft → aus."),
+      gc("Er kommt ___ Spanien.", "aus|nach", "Herkunft → aus."),
       gc("Wir fahren ___ Paris.", "nach", "Stadt, Richtung → nach."),
       gc("Wir fahren ___ dem Zug.", "mit", "Verkehrsmittel → mit.")
     ]),

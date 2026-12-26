@@ -316,7 +316,7 @@ D.add({ id: "a1-artikel", lv: "A1", t: ["Nomen, Artikel und Plural", "Noms, arti
       gc("___ Zeitung ist neu.", "Die", "Wörter auf -ung sind feminin."),
       gc("___ Lehrer ist nett.", "Der", "Wörter auf -er für Personen sind meist maskulin."),
       gc("___ Montag ist ein Tag.", "Der", "Wochentage sind maskulin."),
-      gc("Das ist ___ Lampe.", "eine", "Lampe ist feminin → eine.")
+      gc("Das ist ___ Lampe.", "eine|die", "Lampe ist feminin → eine.")
     ]),
     xg("Genus-Regeln anwenden", "Appliquer les règles de genre", [
       mc(["Welcher Artikel passt zu Wörtern auf -ung?", "Quel article va avec les mots en -ung ?"], ["der", "die", "das", "den"], 1, "-ung, -heit, -keit, -schaft, -ion → **die**."),
@@ -544,11 +544,11 @@ D.add({ id: "a1-akkusativ", lv: "A1", t: ["Der Akkusativ", "L'accusatif"], s: ["
       tf("Lina bekommt einen Anruf von einem Freund aus Hamburg.", true, "Ja.")
     ]),
     xg("Welcher Artikel? (Wähle)", "Quel article ? (choisis)", [
-      gc("Ich kaufe ___ Tisch.", "den", "Tisch ist maskulin → Akkusativ: den."),
+      gc("Ich kaufe ___ Tisch.", "den|einen|keinen", "Tisch ist maskulin → Akkusativ: den."),
       gc("Wir sehen ___ Lampe.", "die", "Lampe ist feminin → die (keine Änderung)."),
-      gc("Er hat ___ Hund.", "einen", "Hund ist maskulin → einen."),
+      gc("Er hat ___ Hund.", "einen|den|keinen", "Hund ist maskulin → einen."),
       gc("Sie liest ___ Buch.", "das", "Buch ist neutral → das (keine Änderung)."),
-      gc("Ich habe ___ Bruder.", "keinen", "Bruder ist maskulin → keinen.")
+      gc("Ich habe ___ Bruder.", "keinen|einen", "Bruder ist maskulin → keinen.")
     ]),
     xg("Pronomen im Akkusativ", "Pronoms à l'accusatif", [
       mc(["Kennst du den Film? – Ja, ich kenne ___.", "Connais-tu le film ? – Oui, je ___ connais."], ["er", "ihn", "ihm", "sein"], 1, "Film ist maskulin → **ihn** (Akkusativ von er)."),
