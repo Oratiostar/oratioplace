@@ -15,15 +15,15 @@ var mc = function(q, o, a, e){ return D.mc(pr(q[0], q[1], q[2]), o, a, pr(e[0], 
 var tf = function(q, ok, e){ var tt = t("true", "richtig", "vrai"), ff = t("false", "falsch", "faux"); return { k: "mc", q: pr(q[0], q[1], q[2]), o: [[tt, tt], [ff, ff]], a: ok ? 0 : 1, e: pr(e[0], e[1], e[2]) }; };
 function bw(title, rows){ return { t: "bw", x: ttl(title[0], title[1], title[2]), r: rows.map(function(r){ return [r[0], r[1], "", gl(r[2], r[3])]; }) }; }
 function pics(rows, n){ /* "Was ist das?" – Bildfragen aus der Wortliste, Antwort steht nie vorab da */
-  var out = [], N = rows.length, step = Math.max(1, Math.floor(N / n));
-  for (var i = 0; i < n; i++){ var k = (i * step + (i % 3)) % N, r = rows[k], pos = (i + 1) % 4, opts = [];
+  var out = [], used = {}, N = rows.length, step = Math.max(1, Math.floor(N / n));
+  for (var i = 0; i < n; i++){ var k = (i * step + (i % 3)) % N; while (used[k]) k = (k + 1) % N; used[k] = 1; var r = rows[k], pos = (i + 1) % 4, opts = [];
     var d = [1, 5, 9].map(function(o, j){ return rows[(k + o + j * 2) % N][1]; });
     for (var q = 0, di = 0; q < 4; q++) opts.push(q === pos ? r[1] : d[di++]);
     out.push(D.mc(pr(r[0] + "  What is this?", r[0] + "  Was ist das?", r[0] + "  Qu'est-ce que c'est ?"), opts, pos, pr("Look at the picture and choose the right word.", "Schau auf das Bild und wähle das passende Wort.", "Regarde l'image et choisis le bon mot."))); }
   return out; }
 function picsQ(rows, n, q){ /* wie pics, aber mit eigener Frage und kleineren Listen */
   var out = [], N = rows.length, step = Math.max(1, Math.floor(N / n));
-  for (var i = 0; i < n; i++){ var k = (i * step) % N, r = rows[k], pos = (i + 1) % 4, opts = [];
+  var used = {}; for (var i = 0; i < n && i < N; i++){ var k = (i * step) % N; while (used[k]) k = (k + 1) % N; used[k] = 1; var r = rows[k], pos = (i + 1) % 4, opts = [];
     var d = [1, 3, 5].map(function(o){ return rows[(k + o) % N][1]; });
     for (var z = 0, di = 0; z < 4; z++) opts.push(z === pos ? r[1] : d[di++]);
     out.push(D.mc(pr(r[0] + "  " + q[0], r[0] + "  " + q[1], r[0] + "  " + q[2]), opts, pos, pr("Look at the picture and choose the right word.", "Schau auf das Bild und wähle das passende Wort.", "Regarde l'image et choisis le bon mot."))); }

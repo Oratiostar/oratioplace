@@ -43,9 +43,13 @@ EN.walk2 = function(o, seen){
 function hold(o){ var L = []; (o && o.x || []).forEach(function(g){ (g && g.i || []).forEach(function(it){ if (!it) return;
     function take(k){ if (it[k] !== undefined) { L.push([it, k, it[k]]); it[k] = null; } }
     if (it.k === "ord") { take("w"); take("a"); } else if (it.k === "gap") take("a"); else if (it.k === "diktat") take("s");
-    else if (it.k === "sort") take("w"); else if (it.k === "mc" || it.k === "hoer") { if (it.k === "hoer") take("s"); take("o"); } }); }); return L; }
+    else if (it.k === "sort") { take("w"); take("c"); } else if (it.k === "mat") take("p"); else if (it.k === "mc" || it.k === "hoer") { if (it.k === "hoer") take("s"); take("o"); } }); }); return L; }
+/* Zuordnen und Sortieren: eigener Schlüssel "mat", damit die Umschreibung nur in der Übung erscheint und nicht in Wortlisten. */
+function matT(x){ var v = EN.d[EN.h(x, "mat")]; if (v == null) v = EN.d[EN.h(x, "")]; return v == null ? x : v; }
 function optT(x){ var v = EN.d[EN.h(x, "opt")]; if (v == null) v = EN.d[EN.h(x, "")]; return v; }
 function back(L){ L.forEach(function(e){ var it = e[0], k = e[1], v = e[2];
+    if (k === "c" && Array.isArray(v)) v = v.map(function(x){ return typeof x === "string" ? matT(x) : x; });
+    if (k === "p" && Array.isArray(v)) v = v.map(function(p){ return Array.isArray(p) ? p.map(function(x){ return typeof x === "string" ? matT(x) : x; }) : p; });
     if (k === "o" && Array.isArray(v)) {
       var all = true, gap = it.k === "mc" && /___/.test(Array.isArray(it.q) ? it.q.join(" ") : String(it.q || ""));
       var t = v.map(function(x){ if (typeof x === "string") { if (!/[A-Za-zÄÖÜäöüßÀ-ÿ]/.test(x)) return x; var y = optT(x); if (y == null) all = false; return y; }
