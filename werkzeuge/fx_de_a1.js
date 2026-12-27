@@ -1118,4 +1118,9 @@ if(window.EN&&EN.addFr)EN.addFr({
 "yeo278":"Datif : mir.",
 "1pxi7h4":"Datif : ihm.",
 "hi0a0":"einen kleinen Balkon (accusatif).",
-"1rtsg5x":"bei + datif."}); })();
+"1rtsg5x":"bei + datif.",
+"1e0fqb3":"-e (+ tréma)",
+"kf5kji":"-er (+ tréma)",
+"puce31":"position 2",
+"cphd1p":"position 1",
+"lcu8ph":"position 1"}); })();

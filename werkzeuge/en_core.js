@@ -45,11 +45,12 @@ function hold(o){ var L = []; (o && o.x || []).forEach(function(g){ (g && g.i ||
     if (it.k === "ord") { take("w"); take("a"); } else if (it.k === "gap") take("a"); else if (it.k === "diktat") take("s");
     else if (it.k === "sort") { take("w"); take("c"); } else if (it.k === "mat") take("p"); else if (it.k === "mc" || it.k === "hoer") { if (it.k === "hoer") take("s"); take("o"); } }); }); return L; }
 /* Zuordnen und Sortieren: eigener Schlüssel "mat", damit die Umschreibung nur in der Übung erscheint und nicht in Wortlisten. */
+function matP(x){ var v = EN.d[EN.h(x[0], x[1])]; if (v == null) v = EN.d[EN.h(x[1], "mat")]; if (v == null) v = EN.d[EN.h(x[1], "")]; return v == null ? x : [x[0], v]; }
 function matT(x){ var v = EN.d[EN.h(x, "mat")]; if (v == null) v = EN.d[EN.h(x, "")]; return v == null ? x : v; }
 function optT(x){ var v = EN.d[EN.h(x, "opt")]; if (v == null) v = EN.d[EN.h(x, "")]; return v; }
 function back(L){ L.forEach(function(e){ var it = e[0], k = e[1], v = e[2];
     if (k === "c" && Array.isArray(v)) v = v.map(function(x){ return typeof x === "string" ? matT(x) : x; });
-    if (k === "p" && Array.isArray(v)) v = v.map(function(p){ return Array.isArray(p) ? p.map(function(x){ return typeof x === "string" ? matT(x) : x; }) : p; });
+    if (k === "p" && Array.isArray(v)) v = v.map(function(p){ return Array.isArray(p) ? p.map(function(x){ return typeof x === "string" ? matT(x) : EN.on && Array.isArray(x) && x.length === 2 && typeof x[0] === "string" && typeof x[1] === "string" ? matP(x) : x; }) : p; });
     if (k === "o" && Array.isArray(v)) {
       var all = true, gap = it.k === "mc" && /___/.test(Array.isArray(it.q) ? it.q.join(" ") : String(it.q || ""));
       var t = v.map(function(x){ if (typeof x === "string") { if (!/[A-Za-zÄÖÜäöüßÀ-ÿ]/.test(x)) return x; var y = optT(x); if (y == null) all = false; return y; }
@@ -57,9 +58,16 @@ function back(L){ L.forEach(function(e){ var it = e[0], k = e[1], v = e[2];
       if (all && !(gap && window.DE && !window.FZ)) v = t; }
     it[k] = v; }); }
 EN.tr = function(o){
+  /* Kapitel, die für diese Oberfläche eigene Inhalte haben (z. B. falsche Freunde) */
+  var R = EN.repl && EN.repl[o && o.id]; if (R) o = R(o) || o;
   if (!EN.fr && !EN.on) return o;
   var L = hold(o);
+  /* Tabellen: Erklärungen in einzelnen Zellen; der Schlüssel enthält die Nachbarzelle, damit nur diese Stelle gemeint ist */
+  (o && o.b || []).forEach(function(b){ if (b && b.t === "tb") (b.r || []).forEach(function(r){ if (!Array.isArray(r)) return;
+    var raw = r.slice(); for (var n = 0; n < raw.length; n++) if (typeof raw[n] === "string") { var c = n ? raw[0] : raw[1], v = EN.d[EN.h(raw[n], "\u00a6" + n + "\u00a6" + (typeof c === "string" ? c : ""))]; if (v != null) r[n] = v; } }); });
   if (EN.on) EN.walk(o, function(arr, i, j){ var v = EN.d[EN.h(arr[i], i === j ? "" : arr[j])]; if (v != null) { arr[j] = v; if (i !== j) EN.hit.add(arr); } });
+  /* Überschriften der Übungen: [Kurssprache, Übersetzung] */
+  if (EN.on) (o && o.x || []).forEach(function(g){ var t = g && g.t; if (Array.isArray(t) && t.length > 1 && !EN.hit.has(t)) { var v = EN.d[EN.h(t[1], "")]; if (v != null) t[1] = v; } });
   EN.walk2(o); back(L);
   return o;
 };
