@@ -1,1 +1,3 @@
-
+Hier kommen die Wort-Bilder hinein.
+Name: klein geschrieben, genau wie in der Bilderliste, z. B. apfel.jpg
+Format: .jpg oder .png, quadratisch
