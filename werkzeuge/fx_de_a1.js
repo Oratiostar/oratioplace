@@ -590,3 +590,5 @@ if (window.EN && EN.addFr) EN.addFr({"kgggvr":"Faux : Berger l'a **enlevée** il
 "puce31":"position 2",
 "cphd1p":"position 1",
 "lcu8ph":"position 1"});
+
+if (window.EN && EN.addFr) EN.addFr({"vhv1bm":"Non : le métro ne circule pas aujourd'hui à cause de travaux. C'est pourquoi il prend le bus.","16zbyyw":"Oui : le composteur est à côté de la porte.","1odn0ql":"Oui : à pied, il va plus vite.","b4vf6b":"Non : Tom fait une blague et rit."});
