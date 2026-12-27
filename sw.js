@@ -1,5 +1,5 @@
 /* Oratio Place – Service Worker (Offline-Funktion). Bei Änderungen VERSION erhöhen. */
-const VERSION = 'oratio-285';
+const VERSION = 'oratio-286';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'logo-place.png', '404.html',
   'werkzeuge/glass.css', 'werkzeuge/glass.js', 'werkzeuge/wz.css', 'werkzeuge/wz.js', 'werkzeuge/fr.js',
   'fonts/Inter-Regular.woff', 'fonts/Inter-SemiBold.woff', 'fonts/Inter-Bold.woff', 'fonts/Poppins-Bold.woff'];
@@ -14,7 +14,8 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
-  const statisch = /\.(png|jpe?g|webp|gif|svg|woff2?|wasm|ico|mp3|ogg)$/i.test(u.pathname) || u.pathname.includes('/lib/');
+  const kursbild = /\/bilder\/(woerter|geschichten)\//.test(u.pathname); // darf jederzeit ersetzt werden
+  const statisch = !kursbild && (/\.(png|jpe?g|webp|gif|svg|woff2?|wasm|ico|mp3|ogg)$/i.test(u.pathname) || u.pathname.includes('/lib/'));
   if (statisch) {
     e.respondWith(caches.match(r).then(c => c || fetch(r).then(n => {
       if (n.ok) { const k = n.clone(); caches.open(VERSION).then(x => x.put(r, k)); }
