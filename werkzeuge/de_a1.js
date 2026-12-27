@@ -64,7 +64,7 @@ D.add({ id: "a1-aussprache", lv: "A1", t: ["Alphabet und Aussprache", "Alphabet 
       mc(["Welche Schreibung ist richtig?", "Quelle graphie est correcte ?"], ["Das buch ist neu.", "Das Buch ist neu.", "das Buch ist neu.", "Das buch Ist neu."], 1, ["Nomen und Satzanfang schreibt man groß.", "Les noms et le début de phrase prennent une majuscule."])
     ]),
     xg("Zuordnen", "Associer", [
-      mat([["Ö", "[eu]"], ["Ü", "[u] français"], ["Ä", "[è]"], ["ß", "ss"], ["W", "[v]"], ["J", "[y]"]])
+      mat([["Ö", ["sch_n", "comme « eu » dans « peu »"]], ["Ü", ["T_r", "comme « u » dans « rue »"]], ["Ä", ["K_se", "comme « è » dans « mère »"]], ["ß", ["Stra_e", "comme « ss » dans « poisson »"]], ["W", ["_asser", "comme « v » dans « vélo »"]], ["J", ["_acke", "comme « y » dans « yaourt »"]]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       mc("In welchem Wort hört man den ach-Laut (wie in „Bach“)?", ["ich", "Buch", "Milch", "Küche"], 1, "Nach a, o, u, au klingt ch hart: Buch. Nach i, e, ä, ö, ü weich: ich."),

@@ -28,7 +28,9 @@ function picsQ(rows, n, q){ /* wie pics, aber mit eigener Frage und kleineren Li
     for (var z = 0, di = 0; z < 4; z++) opts.push(z === pos ? r[1] : d[di++]);
     out.push(D.mc(pr(r[0] + "  " + q[0], r[0] + "  " + q[1], r[0] + "  " + q[2]), opts, pos, pr("Look at the picture and choose the right word.", "Schau auf das Bild und wähle das passende Wort.", "Regarde l'image et choisis le bon mot."))); }
   return out; }
-function mats(rows){ var a = rows.slice(0, 6).map(function(r){ return [r[0], r[1]]; }), b = rows.slice(6, 12).map(function(r){ return [r[0], r[1]]; }); return [mat(a), mat(b)]; }
+/* Bilder, die das Wort nicht eindeutig zeigen, kommen nicht in die Bildaufgaben. */
+var NOPIC = {"a head":1,"a neck":1,"a shoulder":1,"a back":1,"a chest":1,"a stomach":1,"a wrist":1,"an ankle":1,"a toe":1,"a chin":1,"a jumper":1,"a changing room":1,"a size":1,"the morning":1,"the evening":1,"the afternoon":1,"a neighbour":1};
+function mats(rows){ rows = rows.filter(function(r){ return !NOPIC[r[1]]; }); var a = rows.slice(0, 6).map(function(r){ return [r[0], r[1]]; }), b = rows.slice(6, 12).map(function(r){ return [r[0], r[1]]; }); return b.length > 3 ? [mat(a), mat(b)] : [mat(a.concat(b))]; }
 function gp(items, hint){ return items.map(function(i){ var tr = gl(i[1], i[2]).replace(/___\s*/g, "").replace(/\s+\./g, ".").trim(); return gap((tr ? tr + "  →  " : "") + i[0], i[3], t(hint[0], hint[1], hint[2])); }); }
 function R(e, en, de, fr){ return [e, en, de, fr]; }
 var PICQ = ["Look and choose the word.", "Schau und wähle das Wort.", "Regarde et choisis le mot."];
@@ -159,7 +161,7 @@ D.add({ id: "a1-days-months", lv: "A1", t: ttl("Days, months and seasons","Tage,
         tf(["In British English 'autumn' is normal; 'fall' is American.","Im britischen Englisch ist „autumn“ normal; „fall“ ist amerikanisch.","En anglais britannique, « autumn » est normal ; « fall » est américain."],true,["Yes.","Ja.","Oui."])]),
       xg(["The date and writing","Datum und Schreibweise","La date et l'écriture"], gp([["It's the ___ of May. (5th)","Es ist der 5. Mai.","On est le 5 mai.",["fifth"]],["My birthday is on the ___ of June. (3rd)","Mein Geburtstag ist am 3. Juni.","Mon anniversaire est le 3 juin.",["third"]],["It's the ___ of March. (1st)","Es ist der 1. März.","On est le 1er mars.",["first"]],["Christmas Day is on the ___ of December. (25th)","Weihnachten ist am 25. Dezember.","Noël est le 25 décembre.",["twenty-fifth"]],["The day after Sunday is ___ .","Der Tag nach Sonntag ist …","Le jour après dimanche, c'est …",["Monday"]],["The month before March is ___ .","Der Monat vor März ist …","Le mois avant mars, c'est …",["February"]]], ["Write the word. Remember capital letters!","Schreibe das Wort. Denk an Großbuchstaben!","Écris le mot. Pense aux majuscules !"])),
       xg(["Match picture and word","Bild und Wort zuordnen","Associer image et mot"], mats(SEAS.concat(DAYP).concat(TIMEW.slice(4,6)))),
-      xg(["Match the months","Monate zuordnen","Associer les mois"], mats(MONTHS))] });
+      xg(["Match the months","Monate zuordnen","Associer les mois"], [0, 6].map(function(k){ return mat(MONTHS.slice(k, k + 6).map(function(r, n){ return [String(k + n + 1), r[1]]; })); }))] });
 
 /* ====================================================================== 3. KÖRPER ====================================================================== */
 var BODY1 = [R("🗣️","a head","der Kopf","la tête"),R("🙂","a face","das Gesicht","le visage"),R("💇","hair","das Haar / die Haare","les cheveux"),R("👁️","an eye","das Auge","l'œil"),R("👂","an ear","das Ohr","l'oreille"),R("👃","a nose","die Nase","le nez"),R("👄","a mouth","der Mund","la bouche"),R("👅","a tongue","die Zunge","la langue"),R("🦷","a tooth","der Zahn","la dent"),R("🧠","a brain","das Gehirn","le cerveau"),R("🫀","a heart","das Herz","le cœur"),R("🦴","a bone","der Knochen","l'os")];

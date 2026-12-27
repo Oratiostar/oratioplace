@@ -151,7 +151,7 @@ D.add({ id: "a1-cafe", lv: "A1", t: ttl("At the café: ordering and would like",
       gap("Do you have ___ sugar?", "any", pr("any in questions.", "any in questions.", "any in questions.")),
       gap("We haven't got ___ scones.", "any", pr("any in negatives.", "any in verneinten Sätzen.", "any dans les phrases négatives.")),
       mc(["Which noun is uncountable?", "Welches Nomen ist unzählbar?", "Quel nom est indénombrable ?"], ["scone", "cup", "milk", "sandwich"], 2, ["milk – a cup of milk.", "milk – a cup of milk.", "milk – a cup of milk."]),
-      mc(["“How much is that?” means …", "„How much is that?“ bedeutet …", "« How much is that? » signifie …"], ["Wie viel macht das?", "Wie spät ist es?", "Wo ist das?", "Wer ist das?"], 0, ["It asks for the price.", "Es fragt nach dem Preis.", "Ça demande le prix."])
+      mc(["“How much is that?” means …", "„How much is that?“ bedeutet …", "« How much is that? » signifie …"], [["It asks: what does it cost?", "Wie viel macht das?", "Ça fait combien ?"], ["It asks: what is the time?", "Wie spät ist es?", "Quelle heure est-il ?"], ["It asks: where is it?", "Wo ist das?", "Où est-ce ?"], ["It asks: who is it?", "Wer ist das?", "Qui est-ce ?"]], 0, ["It asks for the price.", "Es fragt nach dem Preis.", "Ça demande le prix."])
     ])
   ]
 });

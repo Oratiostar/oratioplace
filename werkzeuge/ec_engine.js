@@ -41,7 +41,7 @@ function othItem(it){
 var esc = function(s){ s = String(s == null ? "" : s); if (IMM) s = cleanEn(s); return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 function P(x){ return Array.isArray(x) ? x[I] : x; }
 function oth(x){ return x; }
-function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/\n/g, "<br>"); }
+function fmt(s){ return esc(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»").replace(/\n/g, "<br>"); }
 function plain(s){ return String(P(s) == null ? "" : P(s)).replace(/\*\*|\{\{|\}\}/g, ""); }
 
 /* Bildwörter: Symbol zu einem Wort (Emoji oder Farbpunkt) */
@@ -231,7 +231,7 @@ function renderBlock(b){
     case "tief": return '<section class="tief"><div class="th">🔬 ' + fmt(b.x) + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></section>';
     case "gl": return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="gls">' + b.r.map(function(r){ return '<div class="gw"><div class="gwh"><b>' + fmt(r[0]) + '</b>' + sayBtn(r[0]) + '</div><div class="gwm">' + fmt(r[1]) + '</div>' + (r[2] ? '<div class="gwe"><span class="de">' + fmt(r[2]) + '</span>' + sayBtn(r[2]) + (I && r[3] ? '<span class="tr">' + fmt(r[3]) + '</span>' : "") + '</div>' : "") + '</div>'; }).join("") + '</div>';
     case "bw": return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="bwg">' + b.r.map(function(r){ var pic = String(r[0]).charAt(0) === "#" ? '<span class="bsw" style="background:' + r[0] + '"></span>' : '<span class="bpe">' + r[0] + '</span>', word = esc(r[1]).replace(/\b(der|die|das|le|la|les)\b|\bl'/gi, function(m){ var q = m.toLowerCase(), g = q === "der" || q === "le" ? "m" : q === "das" ? "n" : q === "les" ? "pl" : (q === "die" ? (r[2] === "pl" ? "pl" : "f") : q === "la" ? "f" : (r[2] || "m")); return '<span class="art ' + g + '">' + m + '</span>'; }); return '<div class="bwc">' + pic + '<b>' + word + '</b>' + (I && r[3] ? '<i>' + esc(r[3]) + '</i>' : "") + '</div>'; }).join("") + '</div>';
-    case "voc": var vp = b.r.map(function(r){ return oPic(r[0]); }), vany = vp.some(function(x){ return x; }); return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="tw"><table class="dt voc' + (vany ? ' vp' : '') + '"><tbody>' + b.r.map(function(r, ri){ return '<tr>' + (vany ? '<td class="pic">' + vp[ri] + '</td>' : "") + '<td class="de">' + fmt(r[0]) + sayBtn(r[0]) + '</td>' + (I ? '<td>' + fmt(r[1]) + '</td>' : "") + (r[2] ? '<td class="nt">' + fmt(r[2]) + '</td>' : "") + '</tr>'; }).join("") + '</tbody></table></div>';
+    case "voc": var vp = b.r.map(function(r){ return oPic(r[0]); }), vany = vp.length > 0 && vp.every(function(x){ return x; }); return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="tw"><table class="dt voc' + (vany ? ' vp' : '') + '"><tbody>' + b.r.map(function(r, ri){ return '<tr>' + (vany ? '<td class="pic">' + vp[ri] + '</td>' : "") + '<td class="de">' + fmt(r[0]) + sayBtn(r[0]) + '</td>' + (I ? '<td>' + fmt(r[1]) + '</td>' : "") + (r[2] ? '<td class="nt">' + fmt(r[2]) + '</td>' : "") + '</tr>'; }).join("") + '</tbody></table></div>';
     case "dlg": return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="dlg">' + b.r.map(function(r, i){ return '<div class="ln ' + (i % 2 ? "b" : "a") + '"><b>' + esc(r[0]) + '</b><div><span class="de">' + fmt(r[1]) + '</span>' + sayBtn(r[1]) + (I && r[2] ? '<span class="tr">' + fmt(r[2]) + '</span>' : "") + '</div></div>'; }).join("") + '</div>';
   }
   return "";
@@ -243,7 +243,7 @@ function vocOf(l){ var o = []; (l.b || []).forEach(function(b){ if (b.t === "voc
 /* Verrät der Hinweis in Klammern die Antwort, wird er entfernt und die Lücke wird zur Auswahl (Wortbank). */
 /* Texte auf Knöpfen und Lösungen: unverändert anzeigen (die Sprach-Bereinigung darf keine Antwort leeren) */
 function escR(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function fmtR(s){ return escR(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>"); }
+function fmtR(s){ return escR(P(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>").replace(/\{\{(.+?)\}\}/g, "<mark>$1</mark>").replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»"); }
 function prepGaps(l){
   if (l._pg) return; l._pg = 1; gapFix(l);
   var pool = [], gaps = [];
@@ -327,24 +327,31 @@ function exItem(it, done){
     $(".rst", el).onclick = function(){ if (fin) return; words = words.concat(line); line = []; draw(); };
     $(".chk", el).onclick = function(){ if (fin || !line.length) return; var s = line.map(function(x){ return x.w; }).join(" "), ok = it.a.some(function(a){ return ordN(a) === ordN(s); }); $(".chk", el).disabled = true; $(".rst", el).disabled = true; fbox(ok, ok ? "" : "<br>" + L("Richtig wäre: ", "Réponse attendue : ") + '<b>' + escR(ordS(it.a[0])) + '</b>'); res(ok); };
   } else if (it.k === "mat") {
-    var Ls = shuffle(it.p.map(function(x, i){ return { t: x[0], i: i }; })), Rs = shuffle(it.p.map(function(x, i){ return { t: P(x[1]), i: i }; })), sel = null, got = 0, miss = 0;
-    el.innerHTML = '<div class="q">' + L("Ordne zu:", "Associe :") + '</div><div class="mt"><div class="mc l"></div><div class="mc r"></div></div><div class="fb"></div>';
-    Ls.forEach(function(x){ var b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.innerHTML = fmtR(x.t); b.setAttribute("data-i", x.i); $(".l", el).appendChild(b); });
-    Rs.forEach(function(x){ var b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.innerHTML = fmtR(x.t); b.setAttribute("data-i", x.i); $(".r", el).appendChild(b); });
-    $$(".mi", el).forEach(function(b){ b.onclick = function(){
-      if (b.classList.contains("fix") || fin) return;
-      var side = b.parentNode.classList.contains("l") ? "l" : "r";
-      if (sel && sel.side === side) { sel.b.classList.remove("sel"); sel = null; }
-      if (!sel) { sel = { b: b, side: side }; b.classList.add("sel"); return; }
-      var a = sel.b, same = a.getAttribute("data-i") === b.getAttribute("data-i");
-      a.classList.remove("sel");
-      if (!same) { var lb = side === "r" ? a : b, rb = side === "r" ? b : a, rw = $('.r .mi[data-i="' + lb.getAttribute("data-i") + '"]', el), lw = $('.l .mi[data-i="' + rb.getAttribute("data-i") + '"]', el);
-        if (rw && rw.innerHTML === rb.innerHTML) { rw.setAttribute("data-i", rb.getAttribute("data-i")); rb.setAttribute("data-i", lb.getAttribute("data-i")); same = true; }
-        else if (lw && lw.innerHTML === lb.innerHTML) { lw.setAttribute("data-i", lb.getAttribute("data-i")); lb.setAttribute("data-i", rb.getAttribute("data-i")); same = true; } }
-      if (same) { a.classList.add("fix"); b.classList.add("fix"); got++; if (got === it.p.length) { fbox(miss === 0); res(miss === 0); } }
-      else { miss++; a.classList.add("shake"); b.classList.add("shake"); setTimeout(function(){ a.classList.remove("shake"); b.classList.remove("shake"); }, 400); }
-      sel = null;
-    }; });
+    /* Eine Frage nach der anderen: oben das Wort, darunter Antworten; gelöste Paare bleiben als Liste stehen. */
+    var ps = shuffle(it.p.map(function(x){ return { l: fmtR(x[0]), r: fmtR(P(x[1])) }; })), at = 0, miss = 0, busy = false;
+    el.innerHTML = '<div class="q">' + L("Was passt dazu?", "Qu'est-ce qui va avec ?") + ' <span class="mn"></span></div><div class="mq" aria-live="polite"></div><div class="mo"></div><div class="md"></div><div class="fb"></div>';
+    var ask = function(){
+      var c = ps[at], ok = {}, all = []; busy = false;
+      ps.forEach(function(x){ if (x.l === c.l) ok[x.r] = 1; if (all.indexOf(x.r) < 0) all.push(x.r); });
+      var opts = shuffle(shuffle(all.filter(function(r){ return !ok[r]; })).slice(0, 3).concat([c.r])), first = true;
+      $(".mn", el).textContent = (at + 1) + " / " + ps.length;
+      $(".mq", el).innerHTML = c.l; $(".mq", el).classList.toggle("em", !/[A-Za-z0-9\u00c0-\u017f]/.test($(".mq", el).textContent));
+      $(".mo", el).innerHTML = opts.map(function(r){ return '<button type="button" class="mi">' + r + '</button>'; }).join("");
+      $(".mo", el).classList.toggle("one", $$(".mi", el).some(function(b){ return b.textContent.length > 20; }));
+      $$(".mi", el).forEach(function(b, k){ b.onclick = function(){
+        if (busy || fin) return;
+        if (opts[k] !== c.r) { if (first) { miss++; first = false; } b.classList.add("no"); b.disabled = true; return; }
+        busy = true; b.classList.add("fix");
+        $(".md", el).insertAdjacentHTML("beforeend", '<div class="mp' + (first ? "" : " re") + '"><b>' + c.l + '</b><span>' + c.r + '</span></div>');
+        setTimeout(function(){
+          if (++at < ps.length) { ask(); return; }
+          $(".mq", el).remove(); $(".mo", el).remove(); $(".mn", el).textContent = "";
+          fbox(miss === 0); if (miss) { $(".fb", el).className = "fb re"; $(".fb", el).innerHTML = "↻ " + (ps.length - miss) + " / " + ps.length + " " + L("beim ersten Versuch richtig.", "justes du premier coup."); }
+          res(miss === 0);
+        }, 600);
+      }; });
+    };
+    ask();
   } else if (it.k === "hoer") {
     el.innerHTML = '<div class="q">🎧 ' + L("Hör zu und antworte.", "Écoute et réponds.") + ' <button type="button" class="btn sm hpl">▶ ' + L("Anhören", "Écouter") + '</button></div><div class="q">' + fmt(it.q) + '</div><div class="opts">' + it.o.map(function(o, i){ return '<button type="button" class="opt" data-i="' + i + '">' + fmtR(o) + '</button>'; }).join("") + '</div><div class="fb"></div>';
     $(".hpl", el).onclick = function(){ say(it.s); };
@@ -487,7 +494,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/ec_", ver: "30", key: "ec-code", course: "en", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/ec_", ver: "32", key: "ec-code", course: "en", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/WIKoC", price: "14,99 €" }, a2: { url: "https://payhip.com/b/OPigM", price: "9,99 €" }, b1: { url: "https://payhip.com/b/07gJ8", price: "9,99 €" }, b2: { url: "https://payhip.com/b/KVMFP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/FcQtA", price: "9,99 €" }, alle: { url: "https://payhip.com/b/fjsSe", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

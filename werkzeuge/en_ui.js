@@ -16,7 +16,7 @@ EN.addUi({
  "Bilde einen Satz:": "Build a sentence:",
  "Zurück": "Undo",
  "Tippe die Wörter in der richtigen Reihenfolge an.": "Tap the words in the right order.",
- "Ordne zu:": "Match:",
+ "Was passt dazu?": "What goes with it?", "beim ersten Versuch richtig.": "right first time.",
  "Hör zu und antworte.": "Listen and answer.",
  "Anhören": "Listen",
  "Text: ": "Text: ",

@@ -48,9 +48,9 @@ function hold(o){ var L = []; (o && o.x || []).forEach(function(g){ (g && g.i ||
 function matP(x){ var v = EN.d[EN.h(x[0], x[1])]; if (v == null) v = EN.d[EN.h(x[1], "mat")]; if (v == null) v = EN.d[EN.h(x[1], "")]; return v == null ? x : [x[0], v]; }
 function matT(x){ var v = EN.d[EN.h(x, "mat")]; if (v == null) v = EN.d[EN.h(x, "")]; return v == null ? x : v; }
 function optT(x){ var v = EN.d[EN.h(x, "opt")]; if (v == null) v = EN.d[EN.h(x, "")]; return v; }
-function back(L){ L.forEach(function(e){ var it = e[0], k = e[1], v = e[2];
+function back(L, id){ L.forEach(function(e){ var it = e[0], k = e[1], v = e[2];
     if (k === "c" && Array.isArray(v)) v = v.map(function(x){ return typeof x === "string" ? matT(x) : x; });
-    if (k === "p" && Array.isArray(v)) v = v.map(function(p){ return Array.isArray(p) ? p.map(function(x){ return typeof x === "string" ? matT(x) : EN.on && Array.isArray(x) && x.length === 2 && typeof x[0] === "string" && typeof x[1] === "string" ? matP(x) : x; }) : p; });
+    if (k === "p" && Array.isArray(v)) v = v.map(function(p){ return Array.isArray(p) ? p.map(function(x, n){ if (n === 1 && typeof p[0] === "string") { var y = EN.d[EN.h(p[0], "mat@" + id)]; if (y != null) return y; } if (!n && typeof x === "string") return x; return typeof x === "string" ? matT(x) : EN.on && Array.isArray(x) && x.length === 2 && typeof x[0] === "string" && typeof x[1] === "string" ? matP(x) : x; }) : p; });
     if (k === "o" && Array.isArray(v)) {
       var all = true, gap = it.k === "mc" && /___/.test(Array.isArray(it.q) ? it.q.join(" ") : String(it.q || ""));
       var t = v.map(function(x){ if (typeof x === "string") { if (!/[A-Za-zÄÖÜäöüßÀ-ÿ]/.test(x)) return x; var y = optT(x); if (y == null) all = false; return y; }
@@ -65,10 +65,13 @@ EN.tr = function(o){
   /* Tabellen: Erklärungen in einzelnen Zellen; der Schlüssel enthält die Nachbarzelle, damit nur diese Stelle gemeint ist */
   (o && o.b || []).forEach(function(b){ if (b && b.t === "tb") (b.r || []).forEach(function(r){ if (!Array.isArray(r)) return;
     var raw = r.slice(); for (var n = 0; n < raw.length; n++) if (typeof raw[n] === "string") { var c = n ? raw[0] : raw[1], v = EN.d[EN.h(raw[n], "\u00a6" + n + "\u00a6" + (typeof c === "string" ? c : ""))]; if (v != null) r[n] = v; } }); });
+  /* Kästen und Erklärungen: ausführlicher französischer Text, Schlüssel ist das Paar (deutsch, kurz französisch) */
+  if (EN.fr) (o && o.b || []).forEach(function(b){ if (!b || !/^(lz|krass|tief|box|p|tip|warn)$/.test(b.t)) return;
+    (Array.isArray(b.r) ? b.r : []).concat([b.x]).forEach(function(p){ if (!Array.isArray(p) || typeof p[0] !== "string" || typeof p[1] !== "string") return; var v = EN.d[EN.h(p[0], p[1])]; if (v != null) { p[1] = v; EN.hit.add(p); } }); });
   if (EN.on) EN.walk(o, function(arr, i, j){ var v = EN.d[EN.h(arr[i], i === j ? "" : arr[j])]; if (v != null) { arr[j] = v; if (i !== j) EN.hit.add(arr); } });
   /* Überschriften der Übungen: [Kurssprache, Übersetzung] */
   if (EN.on) (o && o.x || []).forEach(function(g){ var t = g && g.t; if (Array.isArray(t) && t.length > 1 && !EN.hit.has(t)) { var v = EN.d[EN.h(t[1], "")]; if (v != null) t[1] = v; } });
-  EN.walk2(o); back(L);
+  EN.walk2(o); back(L, o && o.id);
   return o;
 };
 EN.ui2 = function(de, fr, en){ var v = EN.ui[de]; return v != null ? v : en != null ? en : de; };

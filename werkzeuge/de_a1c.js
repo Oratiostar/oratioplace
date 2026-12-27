@@ -43,7 +43,7 @@ D.add({ id: "a1-weg", lv: "A1", t: ["Der Weg: S-Bahn, U-Bahn und Wegbeschreibung
       gap("Der Zug fährt um 8 Uhr ___ . (trennbares Präfix)", "ab|los|weg", "abfahren."),
       gn("Ich gehe ___ Bahnhof. (zu + dem, ein Wort)", "zum", "zum = zu dem."),
       ord(["Wie", "komme", "ich", "zum", "Bahnhof", "?"], "Wie komme ich zum Bahnhof ?"),
-      mat([["links", ["nicht rechts", "à gauche"]], ["geradeaus", ["nicht abbiegen", "tout droit"]], ["die Haltestelle", ["Bus oder Tram", "arrêt"]], ["die Fahrkarte", ["Ticket", "billet"]], ["umsteigen", ["die Linie wechseln", "changer"]]])
+      mat([["links", ["nicht rechts", "à gauche"]], ["geradeaus", ["nicht abbiegen", "tout droit"]], ["die Haltestelle", ["hier hält der Bus", "arrêt"]], ["die Fahrkarte", ["Ticket", "billet"]], ["umsteigen", ["die Linie wechseln", "changer"]]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       mc("Welcher Satz ist richtig?", ["Wissen Sie, wo der Bahnhof ist?", "Wissen Sie, wo ist der Bahnhof?", "Wissen Sie wo der ist Bahnhof?", "Wissen Sie ist wo der Bahnhof?"], 0, "Nebensatz: Verb am Ende."),
@@ -94,7 +94,7 @@ D.add({ id: "a1-koerper", lv: "A1", t: ["Der Körper und beim Arzt", "Le corps e
       gap("Seit ___ Tagen bin ich krank. (Zahl 3 als Wort)", "drei", "seit drei Tagen."),
       gn("Er ___ sich schlecht. (fühlen)", "fühlt", "er fühlt sich."),
       ord(["Mir", "tut", "der", "Kopf", "weh", "."], "Mir tut der Kopf weh ."),
-      mat([["der Kopf", ["oben", "tête"]], ["der Fuß", ["unten", "pied"]], ["die Hand", ["fünf Finger", "main"]], ["der Zahn", ["im Mund", "dent"]], ["der Rücken", ["hinten", "dos"]]])
+      mat([["der Kopf", ["hier sind Augen, Mund und Nase", "tête"]], ["der Fuß", ["damit geht man", "pied"]], ["die Hand", ["sie hat fünf Finger", "main"]], ["der Zahn", ["er ist im Mund", "dent"]], ["der Rücken", ["die Seite hinten am Körper", "dos"]]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       mc("Welcher Satz ist richtig?", ["Ihm tut der Rücken weh.", "Er tut der Rücken weh.", "Ihn tut der Rücken weh.", "Sein tut der Rücken weh."], 0, "Dativ: ihm."),
@@ -143,7 +143,7 @@ D.add({ id: "a1-kleidung", lv: "A1", t: ["Kleidung und Farben", "Vêtements et c
       gn("Die Jacke ___ mir gut. (passen)", "passt", "sie passt mir gut."),
       gap("Die Hose ist zu ___ . (Gegenteil von „groß“)", "klein", "zu klein."),
       ord(["Ich", "suche", "eine", "Jacke", "in", "Größe", "M", "."], "Ich suche eine Jacke in Größe M ."),
-      mat([["der Winter", ["kalt", "hiver"]], ["der Sommer", ["heiß", "été"]], ["die Jacke", ["oben", "veste"]], ["die Schuhe", ["Füße", "chaussures"]], ["die Sonne", ["hell", "soleil"]]])
+      mat([["der Winter", ["die kalte Jahreszeit", "hiver"]], ["der Sommer", ["die warme Jahreszeit", "été"]], ["die Jacke", ["man trägt sie über dem Pullover", "veste"]], ["die Schuhe", ["man trägt sie an den Füßen", "chaussures"]], ["die Sonne", ["sie scheint am Tag", "soleil"]]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       mc("Welcher Satz ist richtig?", ["Das ist der schwarze Mantel.", "Das ist der schwarz Mantel.", "Das ist die schwarze Mantel.", "Das ist der schwarzen Mantel."], 0, "Adjektivendung -e."),
@@ -194,7 +194,7 @@ D.add({ id: "a1-telefon", lv: "A1", t: ["Telefon, Nachrichten und Formulare", "T
       gap("Ich möchte einen Termin ___ . (Verb mit v-: einen Termin fest ausmachen)", "vereinbaren", "einen Termin vereinbaren."),
       gap("Mein Geburtstag ist am ___ November. (Ordnungszahl zu 6)", "sechsten", "sechsten."),
       ord(["Können", "Sie", "das", "bitte", "wiederholen", "?"], ["Können Sie das bitte wiederholen ?", "Können Sie bitte das wiederholen ?"]),
-      mat([["der Vorname", ["Oratio", "prénom"]], ["die Unterschrift", ["unten am Formular", "signature"]], ["buchstabieren", ["K-O-E-V-I", "épeler"]], ["die Vorwahl", ["089", "indicatif"]], ["die Nachricht", ["WhatsApp", "message"]]])
+      mat([["der Vorname", ["Oratio", "prénom"]], ["die Unterschrift", ["dein Name, mit der Hand geschrieben", "signature"]], ["buchstabieren", ["K-O-E-V-I", "épeler"]], ["die Vorwahl", ["089", "indicatif"]], ["die Nachricht", ["ein kurzer Text auf dem Handy", "message"]]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       mc("Welcher Satz ist höflich?", ["Könnten Sie bitte langsamer sprechen?", "Sprich langsamer!", "Langsam!", "Was sagen Sie?"], 0, "Höflich."),
