@@ -20,7 +20,7 @@ if(window.EN&&EN.addFr)EN.addFr({
 "vbg24v":"On vouvoie les inconnus et les clients : vous.",
 "uban3u":"elle s'appelle – la forme pronominale garde le s'.",
 "6hvrum":"Seul le premier jour se dit **le premier** ; ensuite on utilise le nombre ordinaire : le deux, le trois …",
-"speftz":"Allemand",
+"speftz":"Français",
 "dd566l":"demi(e) s'accorde avec heure (f.) : et demie ; mais midi et demi.",
 "eyvm5v":"Familier : horloge sur 12 heures avec « et quart » ; officiel : 15 h 15.",
 "1yjkmf6":"Expressions utiles : l'heure et les rendez-vous",

@@ -115,7 +115,7 @@ D.extend("a1-praesens", {
     xg("Verben hören und anwenden", "Entendre et utiliser les verbes", [
       D.hoer("Sie fährt jeden Tag mit dem Fahrrad zur Arbeit.", "Wie kommt sie zur Arbeit?", ["mit dem Fahrrad", "mit dem Bus", "zu Fuß"], 0, "Fahrrad."),
       D.diktat("Er liest jeden Abend ein Buch.", "er liest (e → ie)."),
-      D.sort(["regelmäßig", "mit Vokalwechsel"], [["wohnen", 0], ["spielen", 0], ["machen", 0], ["fahren", 1], ["lesen", 1], ["sehen", 1]], "Vokalwechsel bei du und er/sie/es."),
+      D.sort(["regelmäßige Verben", "Verben mit Vokalwechsel"], [["wohnen", 0], ["spielen", 0], ["machen", 0], ["fahren", 1], ["lesen", 1], ["sehen", 1]], "Vokalwechsel bei du und er/sie/es."),
       gn("Du ___ gut Deutsch. (sprechen)", "sprichst", "sprechen: du sprichst."),
       gn("Er ___ das Buch. (lesen)", "liest", "lesen: er liest."),
       mc("Welche Form ist richtig?", ["Wir fahren nach München.", "Wir fährt nach München.", "Wir fahrt nach München.", "Wir fahre nach München."], 0, "wir fahren.")
@@ -165,7 +165,7 @@ D.extend("a1-akkusativ", {
       D.diktat("Ich brauche einen neuen Rucksack.", "einen + neuen."),
       D.sort(["Nominativ (Subjekt)", "Akkusativ (Objekt)"], [["der Mann", 0], ["der Lehrer", 0], ["den Mann", 1], ["einen Hund", 1], ["ein Hund", 0], ["meinen Bruder", 1]], "Nur maskulin ändert sich."),
       gn("Ich sehe ___ Mann. (der)", "den", "Maskulin Akkusativ: den."),
-      gn("Er hat ___ Hund. (ein)", "einen", "einen Hund."),
+      gn("Möchtest du ___ Kaffee? (ein)", "einen", "Kaffee ist maskulin → einen."),
       mc("Welcher Satz ist richtig?", ["Ich kaufe einen Apfel.", "Ich kaufe ein Apfel.", "Ich kaufe eine Apfel.", "Ich kaufe der Apfel."], 0, "der Apfel → einen Apfel.")
     ])
   ]
@@ -189,7 +189,7 @@ D.extend("a1-possessiv", {
       D.diktat("Meine Eltern wohnen in einem kleinen Haus.", "meine (Plural), einem kleinen."),
       gn("Das ist ___ Bruder. (von mir)", "mein", "mein Bruder."),
       gn("Das sind ___ Eltern. (von mir, Plural)", "meine", "meine Eltern."),
-      gn("Anna liebt ___ Mann. (von ihr)", "ihren", "ihren Mann (Akkusativ masc.).")
+      gn("Anna liebt ___ Mann. (von ihr)", "ihren", "ihren Mann (Akkusativ, maskulin).")
     ])
   ]
 });

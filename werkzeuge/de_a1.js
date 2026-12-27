@@ -50,10 +50,10 @@ D.add({ id: "a1-aussprache", lv: "A1", t: ["Alphabet und Aussprache", "Alphabet 
     ]),
     xg("Aussprache", "Prononciation", [
       mc(["Wie spricht man „ie“ in „Bier“?", "Comment prononce-t-on « ie » dans « Bier » ?"], ["[aï]", "[i] lang", "[ié]", "[oï]"], 1, ["„ie“ ist ein langes i. „ei“ wäre [aï].", "« ie » est un i long. « ei » serait [aï]."]),
-      mc(["Welches Wort klingt wie „aï“?", "Quel mot sonne comme « aï » ?"], ["Bier", "mein", "Mäuse", "Hund"], 1, ["„ei“ = [aï]: mein.", "« ei » = [aï] : mein."]),
-      mc(["Wie spricht man „sch“?", "Comment prononce-t-on « sch » ?"], ["wie s", "wie k", "wie französisch ch", "wie z"], 2, ["Schule = [choule].", "Schule = [choule]."]),
+      mc(["Welches Wort klingt wie „aï“?", "Quel mot sonne comme « aï » ?"], ["Bier", "mein", "Mäuse", "Hund"], 1, ["„ei“ klingt wie „ai“: mein – Mai.", "« ei » = [aï] : mein."]),
+      mc(["Wie spricht man „sch“?", "Comment prononce-t-on « sch » ?"], ["wie s", "wie k", "wie französisch ch", "wie z"], 2, ["sch = ein Laut, wie in „schön“.", "sch = ein Laut, wie in „schön“."]),
       mc(["Wie spricht man „Stein“?", "Comment prononce-t-on « Stein » ?"], ["[stein]", "[schtain]", "[sain]", "[tsain]"], 1, ["Am Silbenanfang wird „st“ zu „scht“.", "Au début d'une syllabe, « st » devient « scht »."]),
-      mc(["Welcher Buchstabe klingt wie „ts“?", "Quelle lettre sonne comme « ts » ?"], ["s", "z", "w", "v"], 1, ["Zeit = [tsaït].", "Zeit = [tsaït]."]),
+      mc(["Welcher Buchstabe klingt wie „ts“?", "Quelle lettre sonne comme « ts » ?"], ["s", "z", "w", "v"], 1, ["z klingt wie „ts“: Zeit.", "z klingt wie „ts“: Zeit."]),
       mc(["Wie spricht man „Wasser“ am Anfang?", "Comment prononce-t-on le début de « Wasser » ?"], ["wie französisch w (oui)", "wie französisch v", "wie f", "wie gu"], 1, ["Das deutsche w ist ein v.", "Le w allemand se prononce v."]),
       mc(["Wie klingt „Tag“ am Ende?", "Comment sonne la fin de « Tag » ?"], ["[tag]", "[tak]", "[tash]", "[taj]"], 1, ["Auslautverhärtung: g → k.", "Durcissement final : g → k."])
     ]),
@@ -69,7 +69,7 @@ D.add({ id: "a1-aussprache", lv: "A1", t: ["Alphabet und Aussprache", "Alphabet 
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       mc("In welchem Wort hört man den ach-Laut (wie in „Bach“)?", ["ich", "Buch", "Milch", "Küche"], 1, "Nach a, o, u, au klingt ch hart: Buch. Nach i, e, ä, ö, ü weich: ich."),
       mc("Wie klingt das g am Ende von „Tag“?", ["wie k", "wie ein weiches g wie in „gut“", "wie ch wie in „Bach“"], 0, "Auslautverhärtung: Tag = [tak]."),
-      mc("Was ändert sich zwischen „schon“ und „schön“?", ["Nur die Betonung", "Der Vokal: o wird ö", "Nichts, nur die Schreibweise"], 1, "o → ö ändert die Bedeutung: schon (déjà) / schön (beau)."),
+      mc("Was ändert sich zwischen „schon“ und „schön“?", ["Nur die Betonung", "Der Vokal: o wird ö", "Nichts, nur die Schreibweise"], 1, "o → ö ändert die Bedeutung: schon (Zeit) / schön (gutes Aussehen)."),
       tf("Das ß schreibt man nach einem langen Vokal, zum Beispiel in „Straße“.", true, "Nach langem Vokal oder Diphthong: Straße, Fuß, heißen.")
     ])
   ] });
@@ -135,7 +135,7 @@ D.add({ id: "a1-vorstellen", lv: "A1", t: ["Hallo! Sich vorstellen", "Salut ! Se
     xg("Was sagst du? Wähle die passende Antwort", "Que dis-tu ? Choisis la bonne réponse", [
       mc(["Du triffst deinen Chef um 8 Uhr morgens. Du sagst:", "Tu rencontres ton chef à 8 h du matin. Tu dis :"], ["Tschüss!", "Guten Morgen!", "Gute Nacht!", "Hi!"], 1, "Am Morgen und höflich → **Guten Morgen**."),
       mc(["Eine fremde Person: Du fragst nach dem Namen.", "Une personne inconnue : tu demandes son nom."], ["Wie heißt du?", "Wie heißen Sie?", "Wie heißt ihr?", "Wie heiße ich?"], 1, "Fremd = höflich = **Sie** + Verb im Plural."),
-      mc(["„Woher kommst du?“ fragt nach …", "« Woher kommst du ? » demande …"], ["dem Wohnort", "dem Beruf", "der Herkunft", "dem Alter"], 2, "**Woher** = d'où → Herkunft."),
+      mc(["„Woher kommst du?“ fragt nach …", "« Woher kommst du ? » demande …"], ["dem Wohnort", "dem Beruf", "der Herkunft", "dem Alter"], 2, "**Woher** fragt nach der Herkunft."),
       mc(["Was ist richtig?", "Qu'est-ce qui est correct ?"], ["Ich bist Student.", "Ich bin Student.", "Ich ist Student.", "Ich sind Student."], 1, "ich → **bin**."),
       mc(["Du verabschiedest dich von einem Freund:", "Tu prends congé d'un ami :"], ["Auf Wiedersehen, Herr Doktor!", "Tschüss!", "Guten Tag!", "Freut mich!"], 1, "Unter Freunden: locker → **Tschüss**.")
     ]),
@@ -338,7 +338,7 @@ D.add({ id: "a1-artikel", lv: "A1", t: ["Nomen, Artikel und Plural", "Noms, arti
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       mc("Welcher Artikel passt zu „Zeitung“?", ["der", "die", "das"], 1, "-ung → die."),
       mc("Welcher Artikel passt zu „Mädchen“?", ["der", "die", "das"], 2, "-chen → das, immer."),
-      gn("___ Montag ist ein Tag. (bestimmter Artikel, maskulin, Nominativ)", "Der", "Wochentage sind maskulin."),
+      gn("___ Winter in München ist kalt. (bestimmter Artikel, maskulin, Nominativ)", "Der", "Jahreszeiten sind maskulin."),
       mc("Wie heißt der Plural von „das Kind“?", ["die Kinder", "die Kinde", "die Kinds"], 0, "Kind → Kinder (Plural auf -er).")
     ])
   ] });
@@ -407,7 +407,7 @@ D.add({ id: "a1-praesens", lv: "A1", t: ["Verben im Präsens", "Les verbes au pr
       gn("Du ___ (sehen) den Film.", "siehst", "sehen → du siehst."),
       gn("Er ___ (fahren) jeden Tag.", "fährt", "fahren → er fährt."),
       gn("Ich ___ (haben) einen Hund.", "habe", "ich → -e."),
-      gn("Wir ___ (essen) Brot.", "essen", "wir → -en."),
+      gn("Ihr ___ (essen) zu viel Brot.", "esst", "ihr → -t: ihr esst."),
       gn("Er ___ (schlafen) lange.", "schläft", "schlafen → er schläft.")
     ]),
     xg("Ordne zu: Infinitiv → Form", "Associe : infinitif → forme", [
@@ -565,7 +565,7 @@ D.add({ id: "a1-akkusativ", lv: "A1", t: ["Der Akkusativ", "L'accusatif"], s: ["
       mat([["der Tisch", "den Tisch"], ["ein Hund", "einen Hund"], ["kein Mann", "keinen Mann"], ["er", "ihn"], ["ich", "mich"]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
-      gn("Ich kaufe ___ Tisch. (unbestimmter Artikel, maskulin, Akkusativ)", "einen", "Akkusativ maskulin: einen."),
+      gn("Wir brauchen ___ Stuhl für die Küche. (unbestimmter Artikel, maskulin, Akkusativ)", "einen", "Akkusativ maskulin: einen."),
       gn("Siehst du ___ Mann dort? (der → ?)", "den", "der → den."),
       mc("Welcher Satz ist richtig?", ["Das ist den Mann.", "Das ist der Mann.", "Das ist einen Mann."], 1, "Nach sein: Nominativ."),
       mc("Das Geschenk ist für ___ Lehrer.", ["der", "den", "dem"], 1, "für + Akkusativ."),

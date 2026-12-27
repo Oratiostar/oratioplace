@@ -257,7 +257,7 @@ D.add({ id: "a1-tagesablauf", lv: "A1", t: ["Tagesablauf und reflexive Verben", 
       mat([["se lever", "aufstehen"], ["se coucher", "schlafen gehen"], ["s'habiller", "sich anziehen"], ["se laver", "sich waschen"], ["se réveiller", "aufwachen"]])
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
-      gc("Je ___ lève à sept heures. (se lever)", "me", "je me lève."),
+      gc("Le dimanche, vous ___ reposez ? (se reposer)", "vous", "vous vous reposez."),
       gn("s'habiller → Nous nous ___ vite. (habiller, nous)", "habillons", "nous nous habillons."),
       gc("Tu ___ couches à quelle heure ? (se coucher)", "te", "tu te couches."),
       mc("Wie sagt man „gegen acht Uhr“?", ["à huit heures", "vers huit heures", "depuis huit heures"], 1, "vers = gegen."),
@@ -423,7 +423,7 @@ D.add({ id: "a1-praepositionen", lv: "A1", t: ["Präpositionen, Orte und Wege", 
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       gn("Le livre est ___ la table. (auf)", "sur", "sur = auf."),
       gn("Je vais ___ le médecin. (zum Arzt)", "chez", "chez le médecin."),
-      gn("J'habite ___ France. (weiblich, Land)", "en", "en France."),
+      gn("Elle travaille ___ Suisse. (weiblich, Land)", "en", "en Suisse."),
       gn("Il habite ___ Portugal. (männlich, Land)", "au", "au Portugal."),
       mc("Wie sagt man „mit dem Zug“?", ["dans le train", "en train", "au train"], 1, "en train."),
       mc("Wie sagt man „neben dem Café“?", ["à côté du café", "à côté le café", "près au café"], 0, "à côté + de + le = du.")

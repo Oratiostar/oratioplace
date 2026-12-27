@@ -121,7 +121,7 @@ D.add({ id: "a1-modal", lv: "A1", t: ["Modalverben: können, müssen, wollen …
     ]),
     xg("Konjugiere selbst", "Conjugue toi-même", [
       gn("Du ___ (können) das.", "kannst", "du kannst."),
-      gn("Wir ___ (müssen) gehen.", "müssen", "wir müssen."),
+      gn("Ihr ___ (müssen) gehen.", "müsst", "ihr müsst."),
       gn("Ihr ___ (wollen) essen.", "wollt", "ihr wollt."),
       gn("Er ___ (dürfen) hier parken.", "darf", "er darf (keine Endung).")
     ]),
@@ -133,7 +133,7 @@ D.add({ id: "a1-modal", lv: "A1", t: ["Modalverben: können, müssen, wollen …
     ]),
     xg("🔥 Profi-Aufgaben", "🔥 Défis pour pros", [
       gn("Er ___ gut schwimmen. (können, er)", "kann", "ich/er ohne Endung: er kann."),
-      gn("Hier ___ man nicht rauchen. (Verbot: dürfen)", "darf", "Verbot = nicht dürfen."),
+      gn("Im Museum ___ du keine Fotos machen. (Verbot: dürfen)", "darfst", "Verbot = nicht dürfen."),
       ord(["Ich", "möchte", "einen", "Kaffee", "trinken."], "Ich möchte einen Kaffee trinken."),
       mc("Wie sagt man „tu n'es pas obligé de venir“?", ["Du darfst nicht kommen.", "Du musst nicht kommen.", "Du kannst nicht kommen."], 1, "nicht müssen = nicht nötig."),
       mc("Welche Bitte ist höflich?", ["Ich will ein Wasser.", "Ich möchte ein Wasser.", "Gib mir Wasser."], 1, "möchte = höflich.")
@@ -199,7 +199,7 @@ D.add({ id: "a1-trennbar", lv: "A1", t: ["Trennbare Verben und Alltag", "Verbes 
       gn("Ich ___ um 6 Uhr auf. (ich, Präsens)", "stehe", "Verb auf Position 2: Ich stehe um 6 Uhr auf."),
       gn("einkaufen → Ich habe gestern ___. (Partizip II)", "eingekauft", "ein + ge + kauft."),
       ord(["Der", "Zug", "fährt", "um", "acht", "ab."], "Der Zug fährt um acht ab."),
-      mc("Welches Verb ist untrennbar?", ["ankommen", "bezahlen", "einsteigen"], 1, "be- ist immer untrennbar."),
+      mc("Der Unterricht ___ um acht Uhr.", ["fängt an", "beginnt", "anfängt"], 1, "beginnen ist untrennbar; anfangen: Er fängt um acht an."),
       mc("Wie bildet man das Partizip II von „anrufen“?", ["geanrufen", "angerufen", "angerufet"], 1, "an + ge + rufen.")
     ])
   ] });

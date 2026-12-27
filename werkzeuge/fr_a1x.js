@@ -305,7 +305,7 @@ D.extend("a1-essen", {
       D.hoer("Ça fait douze euros cinquante, s'il vous plaît.","Wie viel kostet es?",["12,50 €","12,15 €","2,50 €"],0,"douze cinquante."),
       D.diktat("L'addition, s'il vous plaît.","l'addition."),
       D.sort(["du","de la","de l'"],[["pain",0],["fromage",0],["soupe",1],["salade",1],["eau",2],["huile",2]],"Teilungsartikel nach Genus/Vokal."),
-      gn("Je mange ___ pain. (Teilungsartikel)","du","du pain."),
+      gn("Le matin, je prends ___ confiture. (Teilungsartikel, weiblich)","de la","de la confiture."),
       gn("Je ne bois pas ___ café. (Verneinung)","de","Nach Verneinung: de.")
     ])
   ]
