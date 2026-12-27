@@ -56,6 +56,8 @@ function oPic(txt){
   });
   return out.slice(0, 3).map(function(e){ return e.charAt(0) === "#" ? '<span class="cdot" style="background:' + e + '"></span>' : '<span class="pe">' + e + '</span>'; }).join("");
 }
+/* Name des echten Bildes zu einem Wort (siehe kursbilder.js) */
+function kbA(w){ var f = window.KB ? KB.f("en", curL ? curL.id : "", plain(w)) : ""; return f ? ' data-kb="' + f + '"' : ""; }
 function norm(s){ return String(s).toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/[.,;:!?„“"'’]/g, "").replace(/\s+/g, " ").trim(); }
 function fold(s){ return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss"); }
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -99,7 +101,7 @@ DE.diktat = function(text, e){ return { k: "diktat", s: text, e: e }; };
 DE.extend = function(id, add){ EN.tr(add);
   var l = DE.lessons.filter(function(x){ return x.id === id && !x.locked; })[0]; if (!l) return;
   if (add.b && add.b.length) { l.b = l.b || []; var pos = add.b.filter(function(b){ return b.after; }); add = { b: add.b.filter(function(b){ return !b.after; }), x: add.x, v: add.v };
-    pos.forEach(function(p){ if (l.b.some(function(q){ return q.t === "bild" && q.svg === p.svg && JSON.stringify(q.x) === JSON.stringify(p.x); })) return; var k = -1; l.b.forEach(function(b, j){ if (k < 0 && b.t !== "bild" && b.t !== "story" && b.t !== "lz" && JSON.stringify(b).indexOf(p.after) > -1) k = j; }); if (k < 0) { var kk = -1; l.b.forEach(function(b, j){ if (kk < 0 && (b.t === "krass" || b.t === "tief")) kk = j; }); k = (kk < 0 ? l.b.length : kk) - 1; } l.b.splice(k + 1 + (p.off || 0), 0, p); }); }
+    pos.forEach(function(p){ if (l.b.some(function(q){ return q.t === "bild" && q.svg === p.svg; })) return; var k = -1; l.b.forEach(function(b, j){ if (k < 0 && b.t !== "bild" && b.t !== "story" && b.t !== "lz" && JSON.stringify(b).indexOf(p.after) > -1) k = j; }); if (k < 0) { var kk = -1; l.b.forEach(function(b, j){ if (kk < 0 && (b.t === "krass" || b.t === "tief")) kk = j; }); k = (kk < 0 ? l.b.length : kk) - 1; } l.b.splice(k + 1 + (p.off || 0), 0, p); }); }
   if (add.b && add.b.length) { l.b = l.b || []; var at = -1; l.b.forEach(function(b, k){ if (at < 0 && (b.t === "krass" || b.t === "tief")) at = k; }); if (at < 0) at = l.b.length; l.b.splice.apply(l.b, [at, 0].concat(add.b)); }
   if (add.x && add.x.length) { l.x = l.x || []; var last = l.x[l.x.length - 1], pro = last && /🔥/.test(String(last.t && last.t[0] || "")); if (pro) l.x.splice.apply(l.x, [l.x.length - 1, 0].concat(add.x)); else l.x = l.x.concat(add.x); }
   if (add.v && add.v.length) { l.b = l.b || []; var vi = -1; l.b.forEach(function(b, k){ if (b.t === "voc" && b.x === add.v[0].x) vi = k; }); if (vi > -1) l.b[vi].r = l.b[vi].r.concat(add.v[0].r); else { var at2 = -1; l.b.forEach(function(b, k){ if (at2 < 0 && (b.t === "krass" || b.t === "tief")) at2 = k; }); if (at2 < 0) at2 = l.b.length; l.b.splice.apply(l.b, [at2, 0].concat(add.v)); } }
@@ -205,7 +207,7 @@ function scene(title, paras){
 function storyHtml(b){
   var n = DE.lessons.filter(function(l){ return !isRef(l.lv) && (l.b || []).some(function(x){ return x.t === "story"; }); }).indexOf(curL) + 1;
   var fl = n ? '<div class="sf">' + L("Oratio in London", "Oratio à Londres", "Oratio in London") + ' · ' + L("Folge", "Épisode", "Episode") + ' ' + n + '</div>' : "";
-  return '<figure class="story"><div class="stx">' + fl + (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + b.r.map(function(r){ return '<p><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (I && r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + '</p>'; }).join("") + (b.z ? '<p class="tz">' + fmt(b.z) + '</p>' : "") + '</div></figure>';
+  return '<figure class="story"><div class="stx">' + fl + (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + b.r.map(function(r){ return '<p><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (I && r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + '</p>'; }).join("") + (b.z ? '<p class="tz">' + fmt(b.z) + '</p>' : "") + '</div><div class="pic" data-st="en-' + (curL ? curL.id : "") + '" hidden></div></figure>';
 }
 
 var curL = null;
@@ -230,8 +232,8 @@ function renderBlock(b){
     case "fehlerEn": return '<section class="fhl"><div class="fh">🛠 Typical mistakes of English speakers</div><div class="tw"><table class="dt"><thead><tr><th>✗</th><th>✓</th><th>Why?</th></tr></thead><tbody>' + b.r.map(function(r){ return '<tr><td class="bad">' + fmt(r[0]) + '</td><td class="good">' + fmt(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
     case "tief": return '<section class="tief"><div class="th">🔬 ' + fmt(b.x) + '</div><ul>' + b.r.map(function(r){ return '<li>' + fmt(r) + '</li>'; }).join("") + '</ul></section>';
     case "gl": return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="gls">' + b.r.map(function(r){ return '<div class="gw"><div class="gwh"><b>' + fmt(r[0]) + '</b>' + sayBtn(r[0]) + '</div><div class="gwm">' + fmt(r[1]) + '</div>' + (r[2] ? '<div class="gwe"><span class="de">' + fmt(r[2]) + '</span>' + sayBtn(r[2]) + (I && r[3] ? '<span class="tr">' + fmt(r[3]) + '</span>' : "") + '</div>' : "") + '</div>'; }).join("") + '</div>';
-    case "bw": return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="bwg">' + b.r.map(function(r){ var pic = String(r[0]).charAt(0) === "#" ? '<span class="bsw" style="background:' + r[0] + '"></span>' : '<span class="bpe">' + r[0] + '</span>', word = esc(r[1]).replace(/\b(der|die|das|le|la|les)\b|\bl'/gi, function(m){ var q = m.toLowerCase(), g = q === "der" || q === "le" ? "m" : q === "das" ? "n" : q === "les" ? "pl" : (q === "die" ? (r[2] === "pl" ? "pl" : "f") : q === "la" ? "f" : (r[2] || "m")); return '<span class="art ' + g + '">' + m + '</span>'; }); return '<div class="bwc">' + pic + '<b>' + word + '</b>' + (I && r[3] ? '<i>' + esc(r[3]) + '</i>' : "") + '</div>'; }).join("") + '</div>';
-    case "voc": var vp = b.r.map(function(r){ return oPic(r[0]); }), vany = vp.length > 0 && vp.every(function(x){ return x; }); return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="tw"><table class="dt voc' + (vany ? ' vp' : '') + '"><tbody>' + b.r.map(function(r, ri){ return '<tr>' + (vany ? '<td class="pic">' + vp[ri] + '</td>' : "") + '<td class="de">' + fmt(r[0]) + sayBtn(r[0]) + '</td>' + (I ? '<td>' + fmt(r[1]) + '</td>' : "") + (r[2] ? '<td class="nt">' + fmt(r[2]) + '</td>' : "") + '</tr>'; }).join("") + '</tbody></table></div>';
+    case "bw": return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="bwg">' + b.r.map(function(r){ var pic = String(r[0]).charAt(0) === "#" ? '<span class="bsw" style="background:' + r[0] + '"></span>' : '<span class="bpe"' + kbA(r[1]) + '>' + r[0] + '</span>', word = esc(r[1]).replace(/\b(der|die|das|le|la|les)\b|\bl'/gi, function(m){ var q = m.toLowerCase(), g = q === "der" || q === "le" ? "m" : q === "das" ? "n" : q === "les" ? "pl" : (q === "die" ? (r[2] === "pl" ? "pl" : "f") : q === "la" ? "f" : (r[2] || "m")); return '<span class="art ' + g + '">' + m + '</span>'; }); return '<div class="bwc">' + pic + '<b>' + word + '</b>' + (I && r[3] ? '<i>' + esc(r[3]) + '</i>' : "") + '</div>'; }).join("") + '</div>';
+    case "voc": var vp = b.r.map(function(r){ return oPic(r[0]); }), vany = vp.length > 0 && vp.every(function(x){ return x; }), vkb = b.r.length > 2 && b.r.every(function(r){ return kbA(r[0]); }); return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="tw"><table class="dt voc' + (vany ? ' vp' : '') + '"><tbody>' + b.r.map(function(r, ri){ return '<tr>' + (vany || vkb ? '<td class="pic' + (vany ? "" : " kbx") + '"' + kbA(r[0]) + '>' + (vany ? vp[ri] : "") + '</td>' : "") + '<td class="de">' + fmt(r[0]) + sayBtn(r[0]) + '</td>' + (I ? '<td>' + fmt(r[1]) + '</td>' : "") + (r[2] ? '<td class="nt">' + fmt(r[2]) + '</td>' : "") + '</tr>'; }).join("") + '</tbody></table></div>';
     case "dlg": return (b.x ? '<h4>' + fmt(Array.isArray(b.x) && b.x.length === 3 ? b.x[WZ.lang === 'en' ? 0 : WZ.lang === 'fr' ? 2 : 1] : b.x) + '</h4>' : "") + '<div class="dlg">' + b.r.map(function(r, i){ return '<div class="ln ' + (i % 2 ? "b" : "a") + '"><b>' + esc(r[0]) + '</b><div><span class="de">' + fmt(r[1]) + '</span>' + sayBtn(r[1]) + (I && r[2] ? '<span class="tr">' + fmt(r[2]) + '</span>' : "") + '</div></div>'; }).join("") + '</div>';
   }
   return "";
@@ -290,6 +292,7 @@ function exItem(it, done){
   if (it.k === "mc") {
     el.innerHTML = '<div class="q">' + fmt(it.q3 ? it.q3() : it.q) + '</div>' + (it.q3 ? '<p class="muted" style="margin:-4px 0 8px">' + fmt(it.q).replace(/_{3,}/g, "…") + '</p>' : '') + '<div class="opts">' + it.o.map(function(o, i){ return '<button type="button" class="opt" data-i="' + i + '">' + fmtR(o) + '</button>'; }).join("") + '</div><div class="fb"></div>';
     $$(".opt", el).forEach(function(b){ b.onclick = function(){ if (fin) return; var i = +b.getAttribute("data-i"), ok = i === it.a; $$(".opt", el).forEach(function(x, j){ x.disabled = true; if (j === it.a) x.classList.add("right"); }); if (!ok) b.classList.add("wrong"); fbox(ok); res(ok); }; });
+    if (window.KB && it.o[it.a] && /^\p{Extended_Pictographic}\S*\s/u.test(plain(it.q3 ? it.q3() : it.q))) KB.q($(".q", el), KB.f("en", curL ? curL.id : "", plain(it.o[it.a])));
   } else if (it.k === "gap") {
     var parts = it.s.split("___"), n = parts.length - 1, h = "";
     parts.forEach(function(p, i){ h += esc(p); if (i < n && it._o) h += '<button type="button" class="gi gs" data-nsel="1" data-i="' + i + '" aria-label="' + L("Lücke", "blanc") + ' ' + (i + 1) + '">…</button>'; else if (i < n) h += '<input class="gi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + L("Lücke", "blanc") + ' ' + (i + 1) + '" size="' + Math.max(5, Math.min(14, (it.a[i] || "").split("|")[0].length + 2)) + '">'; });
@@ -328,7 +331,7 @@ function exItem(it, done){
     $(".chk", el).onclick = function(){ if (fin || !line.length) return; var s = line.map(function(x){ return x.w; }).join(" "), ok = it.a.some(function(a){ return ordN(a) === ordN(s); }); $(".chk", el).disabled = true; $(".rst", el).disabled = true; fbox(ok, ok ? "" : "<br>" + L("Richtig wäre: ", "Réponse attendue : ") + '<b>' + escR(ordS(it.a[0])) + '</b>'); res(ok); };
   } else if (it.k === "mat") {
     /* Eine Frage nach der anderen: oben das Wort, darunter Antworten; gelöste Paare bleiben als Liste stehen. */
-    var ps = shuffle(it.p.map(function(x){ return { l: fmtR(x[0]), r: fmtR(P(x[1])) }; })), at = 0, miss = 0, busy = false;
+    var ps = shuffle(it.p.map(function(x){ return { l: fmtR(x[0]), r: fmtR(P(x[1])), w: x[1] }; })), at = 0, miss = 0, busy = false;
     el.innerHTML = '<div class="q">' + L("Was passt dazu?", "Qu'est-ce qui va avec ?") + ' <span class="mn"></span></div><div class="mq" aria-live="polite"></div><div class="mo"></div><div class="md"></div><div class="fb"></div>';
     var ask = function(){
       var c = ps[at], ok = {}, all = []; busy = false;
@@ -352,6 +355,7 @@ function exItem(it, done){
       }; });
     };
     ask();
+    if (window.KB && ps.every(function(x){ return !/[A-Za-z0-9\u00c0-\u017f]/.test(x.l); })) KB.all(ps.map(function(x){ return KB.f("en", curL ? curL.id : "", plain(x.w)); }), function(R){ var old = at < ps.length ? ps[at].l : ""; ps.forEach(function(x, i){ x.l = KB.img(R[i]); }); var q = $(".mq", el); if (q && q.innerHTML === old) q.innerHTML = ps[at].l; });
   } else if (it.k === "hoer") {
     el.innerHTML = '<div class="q">🎧 ' + L("Hör zu und antworte.", "Écoute et réponds.") + ' <button type="button" class="btn sm hpl">▶ ' + L("Anhören", "Écouter") + '</button></div><div class="q">' + fmt(it.q) + '</div><div class="opts">' + it.o.map(function(o, i){ return '<button type="button" class="opt" data-i="' + i + '">' + fmtR(o) + '</button>'; }).join("") + '</div><div class="fb"></div>';
     $(".hpl", el).onclick = function(){ say(it.s); };
@@ -494,7 +498,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/ec_", ver: "32", key: "ec-code", course: "en", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/ec_", ver: "33", key: "ec-code", course: "en", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/WIKoC", price: "14,99 €" }, a2: { url: "https://payhip.com/b/OPigM", price: "9,99 €" }, b1: { url: "https://payhip.com/b/07gJ8", price: "9,99 €" }, b2: { url: "https://payhip.com/b/KVMFP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/FcQtA", price: "9,99 €" }, alle: { url: "https://payhip.com/b/fjsSe", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }
