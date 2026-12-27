@@ -30,6 +30,6 @@ function run(){
   document.querySelectorAll(".pic[data-st]:not([data-kbd])").forEach(function(p){ p.setAttribute("data-kbd", "1"); KB.load("geschichten/" + p.getAttribute("data-st"), function(u){ if (u) { p.innerHTML = KB.img(u, "ks"); p.hidden = false; } }); });
 }
 var t = 0; new MutationObserver(function(){ if (t) return; t = 1; requestAnimationFrame(function(){ t = 0; run(); }); }).observe(document.documentElement, { childList: true, subtree: true });
-var st = document.createElement("style"); st.textContent = ".kb{display:block;background:#fff;object-fit:contain;border-radius:12px;margin:0 auto}.bpe .kb{width:92px;height:92px}td.pic .kb{width:58px;height:58px;border-radius:9px}td.kbx{display:none!important}.mq .kb{width:150px;height:150px}.kq{width:170px;height:170px;margin:0 0 8px}.kb.ks{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:0}";
+var st = document.createElement("style"); st.textContent = ".kb{display:block;width:92px;height:92px;max-width:100%;background:#fff;object-fit:contain;border-radius:12px;margin:0 auto}.mp{align-items:center}.mp b:has(.kb){display:flex;align-items:center;gap:8px}.mp .kb{width:56px;height:56px;border-radius:9px;margin:0}.bpe .kb{width:92px;height:92px}td.pic .kb{width:58px;height:58px;border-radius:9px}td.kbx{display:none!important}.mq .kb{width:150px;height:150px}.kq{width:170px;height:170px;margin:0 0 8px}.kb.ks{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:0}";
 document.head.appendChild(st);
 })();
