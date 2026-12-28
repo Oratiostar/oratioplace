@@ -15,21 +15,36 @@ KB.load = function(p, cb){
   (function next(){ if (n >= ext.length) { ok[p] = ""; cb(""); return; } var u = "bilder/" + p + ext[n++], im = new Image(); im.onload = function(){ ok[p] = u; cb(u); }; im.onerror = next; im.src = u; })();
 };
 /* Alle Bilder einer Gruppe oder keins: Fehlt das erste, wird nicht weitergesucht. */
-KB.all = function(L, cb){
-  if (!L.length || L.some(function(x){ return !x; })) return;
-  KB.load("woerter/" + L[0], function(u){ if (!u) return; var R = [], n = L.length, bad = false;
-    L.forEach(function(x, i){ KB.load("woerter/" + x, function(v){ R[i] = v; if (!v) bad = true; if (!--n && !bad) cb(R); }); }); });
+KB.all = function(L, cb, nein){
+  nein = nein || function(){};
+  if (!L.length || L.some(function(x){ return !x; })) { nein(); return; }
+  KB.load("woerter/" + L[0], function(u){ if (!u) { nein(); return; } var R = [], n = L.length, bad = false;
+    L.forEach(function(x, i){ KB.load("woerter/" + x, function(v){ R[i] = v; if (!v) bad = true; if (!--n) { if (bad) nein(); else cb(R); } }); }); });
 };
 KB.img = function(u, c){ return '<img class="kb ' + (c || "") + '" src="' + u + '" alt="" draggable="false">'; };
 /* Frage mit Bild am Anfang („🍎 Was ist das?“) */
 KB.q = function(q, file){ if (!q || !file) return; KB.all([file], function(R){ q.innerHTML = KB.img(R[0], "kq") + q.innerHTML.replace(/^\s*[^A-Za-zÀ-ÿ<„“'«¿]+/, ""); }); };
+/* Das Foto der nächsten und der vorigen Lektion schon im Hintergrund holen, dann ist es beim Weiterblättern sofort da. */
+function vorladen(id){
+  var X = window.DE || window.FZ, sp = id.slice(0, 3); if (!X || !X.lessons) return;
+  var S = X.lessons.filter(function(l){ return l.b && l.b.some(function(x){ return x.t === "story"; }); }), i = S.map(function(l){ return sp + l.id; }).indexOf(id);
+  if (i < 0) return;
+  setTimeout(function(){ [S[i + 1], S[i - 1]].forEach(function(l){ if (l) KB.load("geschichten/" + sp + l.id, function(){}); }); }, 300);
+}
 function run(){
   document.querySelectorAll(".bwg:not([data-kbd]), table.voc:not([data-kbd])").forEach(function(g){
     g.setAttribute("data-kbd", "1"); var P = [].slice.call(g.querySelectorAll(".bpe, .bsw, td.pic")), L = P.map(function(p){ return p.getAttribute("data-kb"); });
-    KB.all(L, function(R){ P.forEach(function(p, i){ p.innerHTML = KB.img(R[i]); p.classList.remove("kbx"); }); if (g.tagName === "TABLE") g.classList.add("vp"); }); });
-  document.querySelectorAll(".pic[data-st]:not([data-kbd])").forEach(function(p){ p.setAttribute("data-kbd", "1"); KB.load("geschichten/" + p.getAttribute("data-st"), function(u){ if (u) { p.innerHTML = KB.img(u, "ks"); p.hidden = false; } }); });
+    // Bis klar ist, ob es Fotos gibt, bleiben die alten Symbole unsichtbar (kein kurzes Aufblitzen).
+    function zeig(){ g.classList.remove("kbw"); }
+    g.classList.add("kbw"); setTimeout(zeig, 4000);
+    KB.all(L, function(R){ P.forEach(function(p, i){ p.innerHTML = KB.img(R[i]); p.classList.remove("kbx"); }); if (g.tagName === "TABLE") g.classList.add("vp"); zeig(); }, zeig); });
+  // Die gezeichnete Szene erscheint nur noch, wenn es wirklich kein Foto gibt.
+  document.querySelectorAll(".pic[data-st]:not([data-kbd])").forEach(function(p){
+    p.setAttribute("data-kbd", "1"); var id = p.getAttribute("data-st");
+    KB.load("geschichten/" + id, function(u){ if (u) { p.innerHTML = KB.img(u, "ks"); p.hidden = false; vorladen(id); } else p.classList.add("kz"); });
+  });
 }
-var t = 0; new MutationObserver(function(){ if (t) return; t = 1; requestAnimationFrame(function(){ t = 0; run(); }); }).observe(document.documentElement, { childList: true, subtree: true });
-var st = document.createElement("style"); st.textContent = ".kb{display:block;width:92px;height:92px;max-width:100%;background:#fff;object-fit:contain;border-radius:12px;margin:0 auto}.mp{align-items:center}.mp b:has(.kb){display:flex;align-items:center;gap:8px}.mp .kb{width:56px;height:56px;border-radius:9px;margin:0}.bpe .kb{width:92px;height:92px}td.pic .kb{width:58px;height:58px;max-width:none;border-radius:9px}td.kbx{display:none!important}.mq .kb{width:150px;height:150px}.kq{width:170px;height:170px;margin:0 0 8px}.kb.ks{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:0}@media (min-width:761px){.story:has(.ks){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}@media (max-width:760px){.story .pic:has(.ks){max-width:none;transform:none}}";
+new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
+var st = document.createElement("style"); st.textContent = ".kb{display:block;width:92px;height:92px;max-width:100%;background:#fff;object-fit:contain;border-radius:12px;margin:0 auto}.mp{align-items:center}.mp b:has(.kb){display:flex;align-items:center;gap:8px}.mp .kb{width:56px;height:56px;border-radius:9px;margin:0}.bpe .kb{width:92px;height:92px}td.pic .kb{width:58px;height:58px;max-width:none;border-radius:9px}td.kbx{display:none!important}.mq .kb{width:150px;height:150px}.kq{width:170px;height:170px;margin:0 0 8px}.kb.ks{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:0}.pic[data-st]:not(.kz)>svg{visibility:hidden}.kbw .bpe,.kbw .bsw,.kbw td.pic{visibility:hidden}.pic[data-st^=\"de-\"]:not(.kz){background:#efe6d6}.pic[data-st^=\"de-\"]:not(.kz)>svg{aspect-ratio:3/2}@media (min-width:761px){.story:has(.ks),.story:has(.pic[data-st^=\"de-\"]:not(.kz)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}@media (max-width:760px){.story .pic:has(.ks),.story .pic[data-st^=\"de-\"]:not(.kz){max-width:none;transform:none;width:100%;box-sizing:border-box}}";
 document.head.appendChild(st);
 })();
