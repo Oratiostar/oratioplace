@@ -262,22 +262,26 @@ function backdrop(k){
   }
 }
 function scene(title, paras){
-  var all = (title + " " + paras.map(function(r){ return plain(r[0]); }).join(" ")).toLowerCase(), t = all;
-  function pick(s){
-    if (/keller|werkstatt|radio|schaltung|platine|archiv/.test(s)) return "keller";
-    if (/café|cafe|restaurant|kellner|kellnerin|linde/.test(s)) return "cafe";
-    if (/markt|flohmarkt|bäcker|bäckerei|kaufhaus/.test(s)) return "markt";
-    if (/zug|bahnhof|reise|hamburg/.test(s)) return "zug";
-    if (/küche|wg-/.test(s)) return "kueche";
-    if (/büro|chef|bewerb|besprechung|homeoffice|museum|eröffnung|rede/.test(s)) return "buero";
-    if (/arzt|ärztin|praxis|apotheke|fieber|krankenhaus/.test(s)) return "arzt";
-    if (/\bsee\b|park|ausflug|bootshaus/.test(s)) return "see";
-    if (/wohnung|zimmer|möbel|sofa|umzug|treppenhaus/.test(s)) return "wohn";
-    return "";
-  }
-  var k = pick(String(title).toLowerCase()) || pick(all) || "muc";
-  var found = [], names = ["Oratio", "Lina", "Tom", "Mia", "Berger", "Falk"];
-  names.forEach(function(n){ if (t.indexOf(n.toLowerCase()) > -1 && found.length < 3) found.push(n); });
+  // Ort und Personen nur nach ganzen Wörtern suchen ("Automaten" ist nicht Tom); der Ort mit den meisten Treffern gewinnt, der Titel zählt fünffach.
+  var ti = plain(String(title)).toLowerCase(), t = paras.map(function(r){ return plain(r[0]); }).join(" ").toLowerCase();
+  var ORTE = [
+    ["keller", /(^|[^a-zà-ÿœß])(?:keller[a-zà-ÿœß]*|werkstatt[a-zà-ÿœß]*|werkbank|lötkolben[a-zà-ÿœß]*|platine[a-zà-ÿœß]*|archiv[a-zà-ÿœß]*)(?![a-zà-ÿœß])/g],
+    ["cafe", /(^|[^a-zà-ÿœß])(?:cafés?|cafe|restaurants?|kellner[a-zà-ÿœß]*|biergarten[a-zà-ÿœß]*|wirtshaus[a-zà-ÿœß]*|gasthaus[a-zà-ÿœß]*|speisekarte[a-zà-ÿœß]*)(?![a-zà-ÿœß])/g],
+    ["markt", /(^|[^a-zà-ÿœß])(?:supermarkt[a-zà-ÿœß]*|markt|märkte|viktualienmarkt[a-zà-ÿœß]*|marktst[a-zà-ÿœß]+|flohmarkt[a-zà-ÿœß]*|bäcker[a-zà-ÿœß]*|kaufhaus[a-zà-ÿœß]*|laden|kasse|pfandautomat[a-zà-ÿœß]*|einkauf[a-zà-ÿœß]*)(?![a-zà-ÿœß])/g],
+    ["zug", /(^|[^a-zà-ÿœß])(?:zug|züge|zügen|ice|bahnhof[a-zà-ÿœß]*|hauptbahnhof[a-zà-ÿœß]*|bahnsteig[a-zà-ÿœß]*|gleis[a-zà-ÿœß]*|s-bahn[a-zà-ÿœß]*|u-bahn[a-zà-ÿœß]*|abteil|schaffner[a-zà-ÿœß]*|regionalbahn[a-zà-ÿœß]*)(?![a-zà-ÿœß])/g],
+    ["kueche", /(^|[^a-zà-ÿœß])(?:küche[a-zà-ÿœß]*|wg-küche[a-zà-ÿœß]*|wg|herd|kocht|kochen|frühstück[a-zà-ÿœß]*)(?![a-zà-ÿœß])/g],
+    ["buero", /(^|[^a-zà-ÿœß])(?:büro[a-zà-ÿœß]*|chef[a-zà-ÿœß]*|bewerbung[a-zà-ÿœß]*|vorstellungsgespräch[a-zà-ÿœß]*|besprechung[a-zà-ÿœß]*|homeoffice|firma|kolleg[a-zà-ÿœß]+|bürgerbüro[a-zà-ÿœß]*|amt|formular[a-zà-ÿœß]*|konferenz[a-zà-ÿœß]*)(?![a-zà-ÿœß])/g],
+    ["arzt", /(^|[^a-zà-ÿœß])(?:arzt[a-zà-ÿœß]*|ärzt[a-zà-ÿœß]+|praxis|apothek[a-zà-ÿœß]+|fieber[a-zà-ÿœß]*|krankenhaus[a-zà-ÿœß]*|klinik[a-zà-ÿœß]*|wartezimmer[a-zà-ÿœß]*|rezept)(?![a-zà-ÿœß])/g],
+    ["see", /(^|[^a-zà-ÿœß])(?:see|sees|seeufer|starnberger|park|parks|garten|isar[a-zà-ÿœß]*|ufer|ausflug[a-zà-ÿœß]*|berg|berge|bergen|wander[a-zà-ÿœß]*|wiese[a-zà-ÿœß]*)(?![a-zà-ÿœß])/g],
+    ["wohn", /(^|[^a-zà-ÿœß])(?:wohnung[a-zà-ÿœß]*|zimmer[a-zà-ÿœß]*|wohnzimmer[a-zà-ÿœß]*|möbel[a-zà-ÿœß]*|sofa[a-zà-ÿœß]*|umzug[a-zà-ÿœß]*|umzugs[a-zà-ÿœß]+|treppenhaus[a-zà-ÿœß]*|vermieter[a-zà-ÿœß]*|miete|karton[a-zà-ÿœß]*)(?![a-zà-ÿœß])/g]
+  ];
+  function zahl(re, s){ return (s.match(re) || []).length; }
+  var k = "muc", best = 1;
+  ORTE.forEach(function(o){ var z = 5 * zahl(o[1], ti) + zahl(o[1], t); if (z > best) { best = z; k = o[0]; } });
+  var names = ["Oratio", "Lina", "Tom", "Mia", "Berger", "Falk"];
+  var n0 = names.map(function(n){ return [n, zahl(new RegExp("(^|[^a-zà-ÿœß])" + n.toLowerCase() + "s?(?![a-zà-ÿœß])", "g"), t)]; }).filter(function(x){ return x[1]; });
+  var top3 = n0.slice().sort(function(a, b){ return b[1] - a[1]; }).slice(0, 3);
+  var found = n0.filter(function(x){ return top3.indexOf(x) > -1; }).map(function(x){ return x[0]; });
   if (!found.length) found = ["Oratio"];
   var xs = found.length === 1 ? [200] : found.length === 2 ? [130, 270] : [90, 200, 310];
   var svg = '<svg viewBox="0 0 400 300" role="img" aria-label="' + esc(plain(title)) + '" preserveAspectRatio="xMidYMid slice">' + backdrop(k) + found.map(function(n, i){ return bust(xs[i], CAST[n], n === "Berger" ? "Herr Berger" : n === "Falk" ? "Herr Falk" : n); }).join("") + '</svg>';
