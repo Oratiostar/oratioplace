@@ -61,6 +61,7 @@ EN.tr = function(o){
   /* Kapitel, die für diese Oberfläche eigene Inhalte haben (z. B. falsche Freunde) */
   var R = EN.repl && EN.repl[o && o.id]; if (R) o = R(o) || o;
   if (!EN.fr && !EN.on) return o;
+  var TV = EN.tabVor ? EN.tabVor(o) : null;
   var L = hold(o);
   /* Tabellen: Erklärungen in einzelnen Zellen; der Schlüssel enthält die Nachbarzelle, damit nur diese Stelle gemeint ist */
   (o && o.b || []).forEach(function(b){ if (b && b.t === "tb") (b.r || []).forEach(function(r){ if (!Array.isArray(r)) return;
@@ -71,7 +72,7 @@ EN.tr = function(o){
   if (EN.on) EN.walk(o, function(arr, i, j){ var v = EN.d[EN.h(arr[i], i === j ? "" : arr[j])]; if (v != null) { arr[j] = v; if (i !== j) EN.hit.add(arr); } });
   /* Überschriften der Übungen: [Kurssprache, Übersetzung] */
   if (EN.on) (o && o.x || []).forEach(function(g){ var t = g && g.t; if (Array.isArray(t) && t.length > 1 && !EN.hit.has(t)) { var v = EN.d[EN.h(t[1], "")]; if (v != null) t[1] = v; } });
-  EN.walk2(o); back(L, o && o.id);
+  EN.walk2(o); back(L, o && o.id); if (EN.tabNach) EN.tabNach(o, TV);
   return o;
 };
 EN.ui2 = function(de, fr, en){ var v = EN.ui[de]; return v != null ? v : en != null ? en : de; };

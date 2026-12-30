@@ -216,6 +216,13 @@ function say(txt){
   if (!synth) return;
   try { synth.cancel(); var u = new SpeechSynthesisUtterance(plain(txt)); u.lang = "de-DE"; if (voice) u.voice = voice; u.rate = .88; synth.speak(u); } catch(e){}
 }
+document.documentElement.classList.add("ui-" + (WZ.lang || "de"));
+if (window.EN && EN.addUi) EN.addUi({ "wann?": "when?", "warum?": "why?", "wie?": "how?", "wo? wohin?": "where?" });
+/* Übersetzungen für Beispielsätze in Tabellen: Schlüssel = Satz ohne Fettdruck */
+DE.TT = {}; DE.tt = function(o){ for (var k in o) DE.TT[k] = o[k]; };
+function ttr(c){ if (!I || typeof c !== "string") return ""; var v = DE.TT[EN.h(c.replace(/\*\*|\{\{|\}\}/g, "").trim(), "tt")]; return v ? '<span class="tr">' + fmt(v[WZ.lang === "fr" ? 0 : 1]) + '</span>' : ""; }
+/* Beispiele an das Ende eines Abschnitts setzen (Überschrift = deutscher Text) */
+DE.nach = function(id, head, bl){ var l = DE.lessons.filter(function(x){ return x.id === id && !x.locked; })[0]; if (!l || !l.b) return; var k = -1; l.b.forEach(function(b, j){ if (k < 0 && b.t === "h" && (Array.isArray(b.x) ? b.x[0] : b.x).replace(/\*/g, "") === head) k = j; }); if (k < 0) { if (window.console) console.warn("nach?", id, head); return; } k++; while (k < l.b.length && !/^(h|krass|tief|lz|fehler)$/.test(l.b[k].t)) k++; l.b.splice(k, 0, bl); };
 var HLON = true; try { HLON = localStorage.getItem("de_hl") !== "0"; } catch(e){} document.documentElement.classList.toggle("nohl", !HLON);
 var SAYON = false; try { SAYON = localStorage.getItem("de_say") === "1"; } catch(e){}
 function sayBtn(txt){ return (synth && SAYON) ? ' <button type="button" class="say" data-s="' + esc(plain(txt)) + '" aria-label="' + L("Vorlesen", "Écouter") + '">🔊</button>' : ""; }
@@ -305,8 +312,10 @@ function renderBlock(b){
     case "tb": var tbh = b.h.map(function(c){ return noGl(P(c)); }), keep = tbh.map(function(c, i){ return !(IMM && (GLH.test(String(c).replace(/\*/g, "").trim()) || frCol(b.r, i))); });
       if (IMM && !keep.some(Boolean)) keep = keep.map(function(){ return true; });
       if (IMM) { var rws = b.r.filter(function(r){ var n = 0, f = 0; r.forEach(function(c){ c = P(c); if (typeof c === "string" && c.trim() && c.trim() !== "–") { n++; if (frFrac(c) >= 0.5) f++; } }); return !(n >= 3 && f / n >= 0.5); }); if (rws.length && rws.length < b.r.length) b = { t: b.t, h: b.h, r: rws, n: b.n }; }
-      return '<div class="tw"><table class="dt c' + keep.filter(Boolean).length + '"><thead><tr>' + b.h.map(function(c, i){ return keep[i] ? '<th>' + fmt(noGl(P(c))) + '</th>' : ""; }).join("") + '</tr></thead><tbody>' + b.r.map(function(r){ return '<tr>' + r.map(function(c, i){ return keep[i] === false ? "" : '<td>' + fmt(noGl(P(c))) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>' + (b.n ? '<p class="cap">' + fmt(b.n) + '</p>' : "");
+      return '<div class="tw"><table class="dt c' + keep.filter(Boolean).length + '"><thead><tr>' + b.h.map(function(c, i){ return keep[i] ? '<th>' + fmt(noGl(P(c))) + '</th>' : ""; }).join("") + '</tr></thead><tbody>' + b.r.map(function(r){ return '<tr>' + r.map(function(c, i){ return keep[i] === false ? "" : '<td>' + fmt(noGl(P(c))) + ttr(P(c)) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>' + (b.n ? '<p class="cap">' + fmt(b.n) + '</p>' : "");
     case "ex": return '<ul class="exl">' + b.r.map(function(r){ return '<li><div><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (I && r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + (r[2] ? '<span class="nt">' + fmt(r[2]) + '</span>' : "") + '</div></li>'; }).join("") + '</ul>';
+    case "tk": var TKN = { te: L("wann?", "quand ?"), ka: L("warum?", "pourquoi ?"), mo: L("wie?", "comment ?"), lo: L("wo? wohin?", "où ?") };
+      return '<div class="tkb">' + b.r.map(function(r){ var s = r[0].replace(/\[(te|ka|mo|lo):([^\]]+)\]/g, "$2"); return '<div class="tkz"><div class="tks">' + esc(r[0]).replace(/\[(te|ka|mo|lo):([^\]]+)\]/g, function(m, k, w){ return '<span class="tk ' + k + '"><b>' + w + '</b><small>' + TKN[k] + '</small></span>'; }) + sayBtn(s) + '</div>' + (I ? '<span class="tr">' + esc(r[WZ.lang === "en" ? 2 : 1]) + '</span>' : "") + '</div>'; }).join("") + '</div>';
     case "story": return storyHtml(b);
     case "krass": return '<aside class="krass"><div class="kh">🤯 ' + L("Krass!", "Dingue !") + '</div>' + b.r.map(function(r){ return '<p>' + fmt(r) + '</p>'; }).join("") + '</aside>';
     case "bild": return '<figure class="bild"><div class="bh">' + fmt(Array.isArray(b.x) ? L(b.x[0], b.x[1], b.x[1]) : b.x) + '</div>' + (typeof b.svg === "function" ? b.svg() : b.svg) + (b.c ? '<figcaption>' + fmt(Array.isArray(b.c) ? L(b.c[0], b.c[1], b.c[1]) : b.c) + '</figcaption>' : "") + '</figure>';
@@ -582,7 +591,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "40", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/de_", ver: "43", key: "de-code", course: "de", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/12yXc", price: "14,99 €" }, a2: { url: "https://payhip.com/b/UO5mh", price: "9,99 €" }, b1: { url: "https://payhip.com/b/yId6z", price: "9,99 €" }, b2: { url: "https://payhip.com/b/3w6NP", price: "9,99 €" }, c1: { url: "https://payhip.com/b/kF2E3", price: "9,99 €" }, alle: { url: "https://payhip.com/b/5K0f8", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }

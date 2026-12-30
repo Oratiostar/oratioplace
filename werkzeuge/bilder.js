@@ -395,6 +395,12 @@ function map2(L){
   return svg(360, 244, s, "Stadtplan");
 }
 
-window.OB = { wohin: wohin, duo: duo, mail: mail, svg: svg, clock: clocks, week: week, months: months, body: body, tree: tree, rooms: rooms, prep: prep, map: map, timeline: timeline, flow: flow, sentence: sentence, klammer: klammer, grid: grid, colors: colors, bars: bars, bins: bins, cards: cards, pillars: pillars, keypad: keypad, money: money };
+/* Echte Fotos aus bilder/woerter statt gezeichneter Symbole */
+var GC = { m: "#2f6fd0", f: "#d64545", n: "#2f9e44", pl: "#7b4bc4" };
+function foto(n, st){ return '<img src="bilder/woerter/' + n + '.jpg" alt="" loading="lazy" draggable="false" style="' + st + '" onerror="this.style.visibility=\'hidden\'">'; }
+function fotos(items, cols){ return '<div style="display:grid;grid-template-columns:repeat(' + (cols || 3) + ',1fr);gap:' + (cols > 4 ? 6 : 10) + 'px">' + items.map(function(it){ return '<div style="text-align:center">' + foto(it[0], "width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#fff;display:block") + '<b style="display:block;margin-top:6px;font-size:15px;line-height:1.25;color:' + (GC[it[2]] || "inherit") + '">' + it[1] + '</b>' + (it[3] ? '<span style="display:block;font-size:clamp(10.5px,2.9vw,15px);line-height:1.3;white-space:nowrap">' + it[3] + '</span>' : "") + '</div>'; }).join("") + '</div>'; }
+/* Steigerung: dasselbe Foto in drei Größen, alle stehen auf einer Linie */
+function stufen(rows){ return rows.map(function(r, k){ return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;color:#1b1b1b;border-radius:14px;padding:12px 10px 10px;margin-top:' + (k ? 10 : 0) + 'px">' + r[1].map(function(t, i){ return '<div style="text-align:center;display:flex;flex-direction:column;justify-content:flex-end">' + '<div>' + foto(r[0], "width:" + r[2][i] + "%;height:auto;margin:0 auto;display:block") + '</div><b style="font-size:15px;line-height:1.25;margin-top:6px">' + t + '</b></div>'; }).join("") + '</div>'; }).join(""); }
+window.OB = { fotos: fotos, stufen: stufen, wohin: wohin, duo: duo, mail: mail, svg: svg, clock: clocks, week: week, months: months, body: body, tree: tree, rooms: rooms, prep: prep, map: map, timeline: timeline, flow: flow, sentence: sentence, klammer: klammer, grid: grid, colors: colors, bars: bars, bins: bins, cards: cards, pillars: pillars, keypad: keypad, money: money };
 window.OB.wohin=wohin2;OB.body=body3;OB.tree=tree2;OB.rooms=rooms2;OB.prep=prep2;OB.bins=bins2;OB.bars=bars2;OB.colors=colors2;OB.map=map2;
 })();

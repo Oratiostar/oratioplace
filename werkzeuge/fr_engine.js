@@ -111,6 +111,12 @@ function say(txt){
   if (!synth) return;
   try { synth.cancel(); var u = new SpeechSynthesisUtterance(plain(txt)); u.lang = "fr-FR"; if (voice) u.voice = voice; u.rate = .88; synth.speak(u); } catch(e){}
 }
+document.documentElement.classList.add("ui-" + (WZ.lang || "de"));
+/* Übersetzungen für Beispielsätze in Tabellen: Schlüssel = Satz ohne Fettdruck */
+DE.TT = {}; DE.tt = function(o){ for (var k in o) DE.TT[k] = o[k]; };
+function ttr(c){ if (!GL || typeof c !== "string") return ""; var v = DE.TT[EN.h(c.replace(/\*\*|\{\{|\}\}/g, "").trim(), "tt")]; return v ? '<span class="tr">' + fmt(v[WZ.lang === "de" ? 0 : 1]) + '</span>' : ""; }
+/* Beispiele an das Ende eines Abschnitts setzen (Überschrift = deutscher Text) */
+DE.nach = function(id, head, bl){ var l = DE.lessons.filter(function(x){ return x.id === id && !x.locked; })[0]; if (!l || !l.b) return; var k = -1; l.b.forEach(function(b, j){ if (k < 0 && b.t === "h" && (Array.isArray(b.x) ? b.x[0] : b.x).replace(/\*/g, "") === head) k = j; }); if (k < 0) { if (window.console) console.warn("nach?", id, head); return; } k++; while (k < l.b.length && !/^(h|krass|tief|lz|fehler)$/.test(l.b[k].t)) k++; l.b.splice(k, 0, bl); };
 var HLON = true; try { HLON = localStorage.getItem("fz_hl") !== "0"; } catch(e){} document.documentElement.classList.toggle("nohl", !HLON);
 var SAYON = false; try { SAYON = localStorage.getItem("fz_say") === "1"; } catch(e){}
 function sayBtn(txt){ return (synth && SAYON) ? ' <button type="button" class="say" data-s="' + esc(plain(txt)) + '" aria-label="' + L("Vorlesen", "Écouter") + '">🔊</button>' : ""; }
@@ -201,7 +207,7 @@ function renderBlock(b){
     case "ul": return '<ul class="ul">' + b.r.map(function(x){ return '<li>' + fmt(x) + '</li>'; }).join("") + '</ul>';
     case "tb": var tbh = b.h.map(function(c){ return noGl(P(c)); }), keep = tbh.map(function(c, i){ return !(IMM && (GLH.test(String(c).replace(/\*/g, "").trim()) || deCol(b.r, i) || glCol(c, b.r, i))); });
       if (IMM && !keep.some(Boolean)) keep = keep.map(function(){ return true; });
-      return '<div class="tw"><table class="dt c' + keep.filter(Boolean).length + '"><thead><tr>' + b.h.map(function(c, i){ return keep[i] ? '<th>' + fmt(noGl(P(c))) + '</th>' : ""; }).join("") + '</tr></thead><tbody>' + b.r.filter(function(r){ return !IMM || r.some(function(c){ return plain(c).trim(); }); }).map(function(r){ return '<tr>' + r.map(function(c, i){ return keep[i] === false ? "" : '<td>' + fmt(noGl(P(c))) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>' + (b.n ? '<p class="cap">' + fmt(b.n) + '</p>' : "");
+      return '<div class="tw"><table class="dt c' + keep.filter(Boolean).length + '"><thead><tr>' + b.h.map(function(c, i){ return keep[i] ? '<th>' + fmt(noGl(P(c))) + '</th>' : ""; }).join("") + '</tr></thead><tbody>' + b.r.filter(function(r){ return !IMM || r.some(function(c){ return plain(c).trim(); }); }).map(function(r){ return '<tr>' + r.map(function(c, i){ return keep[i] === false ? "" : '<td>' + fmt(noGl(P(c))) + ttr(P(c)) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>' + (b.n ? '<p class="cap">' + fmt(b.n) + '</p>' : "");
     case "ex": return '<ul class="exl">' + b.r.map(function(r){ return '<li><div><span class="de">' + fmt(r[0]) + '</span>' + sayBtn(r[0]) + (GL && r[1] ? '<span class="tr">' + fmt(r[1]) + '</span>' : "") + (r[2] ? '<span class="nt">' + fmt(r[2]) + '</span>' : "") + '</div></li>'; }).join("") + '</ul>';
     case "story": return storyHtml(b);
     case "krass": return '<aside class="krass"><div class="kh">🤯 ' + L("Krass!", "Dingue !") + '</div>' + b.r.map(function(r){ return '<p>' + fmt(r) + '</p>'; }).join("") + '</aside>';
@@ -477,7 +483,7 @@ function cards(id){
 /* ---------- Gesperrte Stufen (A2–C1): je Stufe eine eigene verschlüsselte Datei, Freischaltung per Lizenzschlüssel ---------- */
 /* PREISE UND KAUFLINKS: unten bei "shop" eintragen (url = Payhip-Link der Stufe, price = Anzeige-Preis, z. B. "9,90 €").
    Leere url = Knopf wird nicht angezeigt. "alle" ist das Gesamtpaket A2–C1. */
-DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "38", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
+DE.PRO = { api: "https://oratio-zugang.oratiokoevi.workers.dev", base: "werkzeuge/fr_", ver: "39", key: "fr-code", course: "fr", levels: ["a2", "b1", "b2", "c1", "g", "r"],
   shop: { g: { url: "https://payhip.com/b/3yem0", price: "14,99 €" }, a2: { url: "https://payhip.com/b/T8qjt", price: "9,99 €" }, b1: { url: "https://payhip.com/b/smPrZ", price: "9,99 €" }, b2: { url: "https://payhip.com/b/w3n1m", price: "9,99 €" }, c1: { url: "https://payhip.com/b/p1wNg", price: "9,99 €" }, alle: { url: "https://payhip.com/b/Jaw4F", price: "39,99 €" } } };
 var proBusy = false, proBins = {}, proDone = {};
 function proNorm(c){ return String(c || "").replace(/[\s-]/g, "").toUpperCase(); }
